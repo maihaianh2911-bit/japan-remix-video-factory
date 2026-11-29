@@ -112,6 +112,38 @@ colourised copy too (`web:… colorized`, `カラー化`) and prefer it when it 
 (Before 29/11/2026 the one exception was the videos that explain a style of art, owner 26/11/2026: "Cho phép m dùng
 ảnh AI", then "Ảnh AI tìm kiếm thôi, k tạo".)
 
+## The plan of 29/11/2026: 14 channels on 9 topics — what this repo makes (owner)
+The owner moved the 14 channels onto the strongest topics for Japanese viewers of 35 and over ("Bây giờ sẽ đẩy 14 kênh
+của mình về 7 chủ đề mạnh nhất, giữ 1 kênh hoàng gia nhật và 1 kênh hoàng gia anh"). The whole plan, with the owner's
+words and what is still only Claude's proposal, is the first section of `docs/KENH-NHAT.md` in
+`maihaianh2911-bit/japan-video-factory`. **A chat knows only what is written on `main`**: the owner opens one chat a
+kind, so what a kind's chat learns is written into its section here (or its README) and pushed. This repo makes:
+
+| Topic of the plan | Here | State on 29/11/2026 |
+| --- | --- | --- |
+| British royal family (1 channel) | k10 | running |
+| The economy: the **economy news** channel | `tin-tuc/` | trial videos made, the owner has not judged them |
+| News (1 channel): **politics and society** | `tin-tuc/` | trial videos made, the owner has not judged them |
+| Shōwa–Heisei nostalgia, channel B | the drawn videos, `doodle/` | three videos |
+| Health and long life (1 channel) | `health-sign5/` | **new**: a 20-second sample only, a full trial first |
+
+- **`tin-tuc/` serves two channels** (owner, 29/11/2026: "Mấy kênh tin tức t nghĩ chỉ làm 1 kênh thôi, lấy đâu ra
+  nhiều tin tức mà làm 2 kênh", then "Tao tưởng kênh kinh tế sẽ làm 1 kênh tin tức kinh tế hiện nay"): the economy
+  news of the last days (prices, the yen, taxes, wages, shares: the key figure, what happened, what it does to
+  people's purse), and the news of politics and society (facts, figures, both sides' words, no opinion). A story goes
+  to one of the two, never both. The economy *explainer* ("why …?", "how much …?") is a third channel, made in
+  `japan-news-video-factory`.
+- **Health** (Claude's proposal, heard by the owner, not approved): 「〜のサイン5選」 in a full video of 61–65 s with
+  the voice 青山龍星; only what official guidance says (厚生労働省 and its e-ヘルスネット, the medical societies), the
+  sources in the caption; it ends by sending the viewer to a doctor, never a diagnosis or a cure. Wrong advice can
+  hurt a viewer: where the guidance is unclear, leave it out.
+- **The drawn videos as nostalgia B** (Claude's proposal; the owner had not said which channel the format is for):
+  the story of one person who made a thing all Japan uses, as the three made so far.
+- **Not among the 14 channels** — made only when the owner asks for one: the style-of-art videos (`gallery`),
+  `car-tips/`, the map trials (`anim/`).
+- The second British-royal account moves to another topic (Claude proposed business B; the owner has not settled
+  which account goes where).
+
 ## What this repo makes
 Vertical Japanese shorts (1080×1920, a little over 61 s) for **one channel, k10 (世界の王室)**. Until 26/11/2026 it made
 four (k8 芸能人3人, k9 ネット炎上, k10, k11 歴史のなぜ); the owner dropped three of them (26/11/2026: "tao đã bỏ cả 8 9 10
