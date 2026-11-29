@@ -252,7 +252,7 @@ const routes = [
   [[135.5, 34.69], [135.77, 35.01], [136.66, 36.56], [139.04, 37.92]],
 ].map(r => r.map(([lon, lat]) => geo(lon, lat)));
 const OKA = geo(133.93, 34.66);
-const JapanMap: React.FC<{dy?: number; spread: number; t: number}> = ({dy = 0, spread, t}) => (
+export const JapanMap: React.FC<{dy?: number; spread: number; t: number; oka?: boolean}> = ({dy = 0, spread, t, oka = true}) => (
   <g transform={`translate(0 ${dy})`}>
     {[HOKKAIDO, HONSHU, SHIKOKU, KYUSHU].map((d, i) => <path key={i} d={d} fill={i === 1 ? '#b8d48a' : '#a9c97f'} {...S()} />)}
     {routes.map((r, i) => {
@@ -263,8 +263,8 @@ const JapanMap: React.FC<{dy?: number; spread: number; t: number}> = ({dy = 0, s
       const line = pts.map(p => p.join(',')).join(' ');
       return pts.length > 1 ? <g key={i}><polyline points={line} fill="none" stroke={INK} strokeWidth={24} strokeLinecap="round" strokeLinejoin="round" /><polyline points={line} fill="none" stroke={YEL} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" /><polyline points={line} fill="none" stroke={YEL_L} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 12" /></g> : null;
     })}
-    <circle cx={OKA[0]} cy={OKA[1]} r={22 + Math.sin(t * 6) * 3} fill={RED} {...S({strokeWidth: 4})} />
-    <text x={OKA[0] - 20} y={OKA[1] - 44} textAnchor="middle" fontFamily={MARK} fontSize={48} fill={INK} stroke="#f6efdc" strokeWidth={10} paintOrder="stroke">岡山</text>
+    {oka && <circle cx={OKA[0]} cy={OKA[1]} r={22 + Math.sin(t * 6) * 3} fill={RED} {...S({strokeWidth: 4})} />}
+    {oka && <text x={OKA[0] - 20} y={OKA[1] - 44} textAnchor="middle" fontFamily={MARK} fontSize={48} fill={INK} stroke="#f6efdc" strokeWidth={10} paintOrder="stroke">岡山</text>}
   </g>
 );
 // a portrait with the black ribbons of mourning (遺影)

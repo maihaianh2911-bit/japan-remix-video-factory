@@ -88,12 +88,14 @@ GitHub release page and runs without Docker: `./run --host 127.0.0.1 --port 5002
 | 26/11/2026 | `shinkansen-uso` | 新幹線は、ひとつのウソから生まれた | Ông Sogō Shinji nói dối về ngân sách để làm được Shinkansen, rồi không được mời tới lễ xuất phát |
 | 26/11/2026 | `chikatetsu-horafuki` | 「ほら吹き」と笑われた男が、日本で最初の地下鉄をつくった | Ông Hayakawa Noritsugu bị cười là nói khoác, đếm người bằng hạt đậu, làm tàu điện ngầm đầu tiên, rồi bị đẩy khỏi nó |
 | 28/11/2026 | `tenji-block` | 目が見えなくなっていく友のために、男は自腹で道にでこぼこを並べた | Ông Miyake Seiichi tự bỏ tiền làm gạch dẫn đường cho người bạn đang mù dần, gần như không ai mua, ông mất trước khi nó có ở khắp thế giới |
+| 29/11/2026 | `mukade` | 「百足」なのに、百本足のムカデは一匹もいない | Video vẽ về con rết, kể lại bằng tiếng Nhật từ một video tiếng Việt chủ kênh gửi: bắt dơi, không con nào có đúng 100 chân, cắn bằng chân, rết mẹ ôm trứng, sơ cứu |
 
 ## Remotion: the way of the drawn videos since 27/11/2026 (`doodle/remotion/`)
 The owner saw the trial below and said "ổn hơn r, dựng lại 2 video kia theo cách này đi": both stories are drawn again
 whole with Remotion: `src/Subway.tsx` (`chikatetsu-horafuki`, 34 pictures) and `src/Shinkansen.tsx`
 (`shinkansen-uso`, 36 pictures); the third story was drawn this way from the start: `src/Tenji.tsx` (`tenji-block`, 35
-pictures, 28/11/2026; its hook is the second of three the owner was offered: "2"). All on the shared kit `src/kit.tsx`
+pictures, 28/11/2026; its hook is the second of three the owner was offered: "2"), and `src/Mukade.tsx` (`mukade`, 27
+pictures, 29/11/2026: the first drawn video retold from a source video, see below). All on the shared kit `src/kit.tsx`
 (people, with `shades` for dark glasses, Ginza, trains, labels, the finish, the
 `Movie` runner) and `src/parts.tsx` (the Shinkansen, the Diet, the egg and the rock, the three follies, the monument,
 the platform, calendars, confetti…). Each story file holds its pictures (`shots`, each starting at a moment of the
@@ -130,3 +132,19 @@ shots in `src/Trial.tsx`). The voice, the music and the small sounds are the sam
 
 About a minute for 16.5 s here. It is not on GitHub yet: Remotion renders on GitHub Actions in the 3D repo
 (`video.yml`), the same can be done here once the owner chooses this look.
+
+### A drawn video retold from a source video: `mukade` (29/11/2026)
+The owner sent a Vietnamese drawn animal explainer (a channel's video about centipedes, 2 min 7 s: flat cartoon, a
+host figure, the words on screen) and asked "dựng lại nội dung này bằng tiếng nhật đc ko ?"; the owner also said its
+drawing is "chưa đẹp lắm" (Claude agreed: clean but plain, empty backgrounds, little movement). The script was shown
+in the chat (Japanese, then the Vietnamese meaning), then "ok dựng đi". How it was retold:
+- our own words and order, about 65–70 s (the source is twice as long): the source's hook kept (a centipede that
+  catches bats in a cave, its relatives in the shoes at your door), then one fact a picture;
+- made for Japan: 百足 (the kanji says a hundred legs, yet none has a hundred), the rainy season 梅雨, the 2018 species
+  as a relative of トビズムカデ; the source's Vietnamese parts (its rainy season, centipede wine, "don't put leaves on
+  it") and its channel name and "subscribe" left out;
+- first aid only as Japan's poison centre says it (wash with soap and running water, cool it, hospital when breathing
+  is hard or one feels unwell); the facts checked: the 2018 PNAS study (3 g, 45 g, 30 s), the odd number of leg pairs.
+The centipede is drawn by `Centipede` in `src/Mukade.tsx` (seen from above, 21 pairs of legs that ripple as it walks,
+the fangs, numbers along the body for counting); it can be reused for other animal videos.
+

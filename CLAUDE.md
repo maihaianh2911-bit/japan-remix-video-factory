@@ -651,6 +651,10 @@ remix workflow leaves it alone) and a folder `renders/ve-<story>/` (`video.mp4`,
 `credits.txt`, `cover.jpg`, `status.json`) listed on `renders/ve.md`; the video is rendered in a session (no workflow
 runs Remotion here yet) and pushed to `renders` by hand. The weekly clean-up deletes such a folder 14 days after it was
 published (it has no story under `stories/`). Open points: the owner has not said which channel the format is for.
+**29/11/2026: the first drawn video retold from a source video the owner sent** (a Vietnamese animal explainer about
+centipedes: "dựng lại nội dung này bằng tiếng nhật đc ko ?", then "ok dựng đi"): `mukade` (69.3 s), retold in our own
+words as the remix rules ask, cut to the length, its Vietnamese parts changed for Japan (`doodle/README.md`). An animal
+video is not the nostalgia B of the plan: which channel it is for is open.
 
 ## The health channel trial (`health-sign5/`): a Remotion project of 27/11/2026, not a channel yet
 Owner, 27/11/2026: asked for a new Remotion project in `health-sign5/` for a Japanese health TikTok channel in the

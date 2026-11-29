@@ -1,0 +1,315 @@
+{
+  "title": "「百足」なのに、百本足のムカデは一匹もいない",
+  "voice": {
+    "speaker": "青山龍星",
+    "style": "ノーマル"
+  },
+  "pace": {
+    "speed": 1.2,
+    "line_pause": 0.1,
+    "scene_pause": 0.2
+  },
+  "music": {
+    "file": "music/k10-sao-truc.mp3",
+    "title": "竹笛",
+    "volume": 0.84
+  },
+  "sounds": [
+    {
+      "line": 0,
+      "at": "捕まえて",
+      "shift": -0.08,
+      "sound": "whoosh"
+    },
+    {
+      "line": 0,
+      "at": "捕まえて",
+      "shift": 0.1,
+      "sound": "thud"
+    },
+    {
+      "line": 1,
+      "sound": "whoosh"
+    },
+    {
+      "line": 1,
+      "at": "靴の中",
+      "shift": -0.08,
+      "sound": "whoosh"
+    },
+    {
+      "line": 1,
+      "at": "靴の中",
+      "shift": 0.6,
+      "sound": "pop"
+    },
+    {
+      "line": 2,
+      "sound": "whoosh"
+    },
+    {
+      "line": 2,
+      "at": "百足",
+      "shift": -0.1,
+      "sound": "pop"
+    },
+    {
+      "line": 2,
+      "at": "百足",
+      "shift": 0.25,
+      "sound": "pop"
+    },
+    {
+      "line": 3,
+      "sound": "whoosh"
+    },
+    {
+      "line": 3,
+      "at": "一匹も",
+      "sound": "pop"
+    },
+    {
+      "line": 4,
+      "sound": "pop"
+    },
+    {
+      "line": 5,
+      "sound": "whoosh"
+    },
+    {
+      "line": 5,
+      "at": "一組",
+      "sound": "pop"
+    },
+    {
+      "line": 5,
+      "at": "その組",
+      "shift": -0.08,
+      "sound": "whoosh"
+    },
+    {
+      "line": 5,
+      "at": "奇数",
+      "sound": "thud"
+    },
+    {
+      "line": 6,
+      "sound": "whoosh"
+    },
+    {
+      "line": 6,
+      "at": "五十組",
+      "sound": "pop"
+    },
+    {
+      "line": 6,
+      "at": "偶数",
+      "sound": "pop"
+    },
+    {
+      "line": 6,
+      "at": "ありえない",
+      "sound": "thud"
+    },
+    {
+      "line": 7,
+      "sound": "whoosh"
+    },
+    {
+      "line": 7,
+      "at": "牙",
+      "sound": "pop"
+    },
+    {
+      "line": 8,
+      "sound": "whoosh"
+    },
+    {
+      "line": 8,
+      "at": "いちばん前",
+      "sound": "pop"
+    },
+    {
+      "line": 8,
+      "at": "中を毒",
+      "shift": -0.08,
+      "sound": "whoosh"
+    },
+    {
+      "line": 9,
+      "sound": "whoosh"
+    },
+    {
+      "line": 9,
+      "at": "足で",
+      "sound": "thud"
+    },
+    {
+      "line": 10,
+      "sound": "whoosh"
+    },
+    {
+      "line": 10,
+      "at": "15倍",
+      "shift": -0.08,
+      "sound": "whoosh"
+    },
+    {
+      "line": 10,
+      "at": "15倍",
+      "sound": "pop"
+    },
+    {
+      "line": 10,
+      "at": "30秒",
+      "shift": -0.08,
+      "sound": "whoosh"
+    },
+    {
+      "line": 11,
+      "sound": "whoosh"
+    },
+    {
+      "line": 11,
+      "at": "トビズムカデ",
+      "sound": "pop"
+    },
+    {
+      "line": 12,
+      "sound": "whoosh"
+    },
+    {
+      "line": 12,
+      "at": "母親",
+      "sound": "pop"
+    },
+    {
+      "line": 12,
+      "at": "何週間も",
+      "shift": -0.08,
+      "sound": "whoosh"
+    },
+    {
+      "line": 13,
+      "sound": "whoosh"
+    },
+    {
+      "line": 13,
+      "at": "靴や布団",
+      "shift": -0.08,
+      "sound": "whoosh"
+    },
+    {
+      "line": 13,
+      "at": "布団",
+      "shift": 0.8,
+      "sound": "pop"
+    },
+    {
+      "line": 14,
+      "sound": "whoosh"
+    },
+    {
+      "line": 14,
+      "at": "冷やし",
+      "shift": -0.08,
+      "sound": "whoosh"
+    },
+    {
+      "line": 14,
+      "at": "息が",
+      "shift": -0.08,
+      "sound": "whoosh"
+    },
+    {
+      "line": 14,
+      "at": "すぐ",
+      "sound": "thud"
+    },
+    {
+      "line": 15,
+      "sound": "whoosh"
+    },
+    {
+      "line": 15,
+      "at": "足の組",
+      "sound": "pop"
+    },
+    {
+      "line": 16,
+      "sound": "whoosh"
+    },
+    {
+      "line": 16,
+      "at": "ぜったい",
+      "sound": "pop"
+    }
+  ],
+  "lines": [
+    {
+      "text": "南米の洞窟の天井からぶら下がり、飛んでいるコウモリを捕まえて食べるムカデがいます。"
+    },
+    {
+      "text": "その仲間が、あなたの玄関の靴の中にも、いるかもしれません。",
+      "end": true
+    },
+    {
+      "text": "ムカデは漢字で「百足」と書きます。",
+      "say": "ムカデは漢字で、ひゃくに、あしと書きます。",
+      "end": true
+    },
+    {
+      "text": "けれど、足がちょうど百本のムカデは、一匹もいません。"
+    },
+    {
+      "text": "なぜでしょう。",
+      "end": true
+    },
+    {
+      "text": "足は二本で一組。その組の数が、なぜかいつも奇数なんです。",
+      "say": "足は二本でひと組。その組の数が、なぜかいつも奇数なんです。"
+    },
+    {
+      "text": "百本なら五十組で、偶数。だから、ありえないのです。",
+      "end": true
+    },
+    {
+      "text": "口の前の、牙のような二本のかぎ。"
+    },
+    {
+      "text": "実はこれ、いちばん前の足が形を変えたもので、中を毒が通ります。"
+    },
+    {
+      "text": "つまりムカデは、足でかみつくのです。",
+      "end": true
+    },
+    {
+      "text": "2018年、中国の研究で、3グラムのムカデが、15倍も重いネズミをおよそ30秒で倒せることがわかりました。",
+      "say": "2018年、中国の研究で、3グラムのムカデが、じゅうごばいも重いネズミをおよそ30秒で倒せることがわかりました。"
+    },
+    {
+      "text": "これは、日本にもいるトビズムカデの仲間です。",
+      "end": true,
+      "say": "これは、にほんにもいるトビズムカデの仲間です。"
+    },
+    {
+      "text": "そんなムカデも、母親になると、卵を抱いて丸くなり、何週間もほとんど食べずに、卵をきれいにし続けます。",
+      "end": true
+    },
+    {
+      "text": "梅雨や大雨のあと、ムカデは乾いた場所を探して家に入り、靴や布団にもぐりこみます。",
+      "end": true
+    },
+    {
+      "text": "もしかまれたら、石けんと流水で洗って冷やし、息が苦しい、気分が悪いときは、すぐ病院へ。",
+      "end": true
+    },
+    {
+      "text": "次に家でムカデを見つけたら、足の組を数えてみてください。"
+    },
+    {
+      "text": "ただし、ぜったいに遠くから。",
+      "end": true
+    }
+  ]
+}
