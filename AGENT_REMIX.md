@@ -64,7 +64,9 @@ gh api "repos/$R/issues?state=open&labels=remix&per_page=50" --jq '[.[] | select
   one commit every week). Trust a folder only when its `status.json` has the commit you pushed.
 
 ## Owner's standing decisions
-- Real pictures only, never AI pictures. You look at every picture yourself.
+- AI pictures are allowed since 29/11/2026 (owner: "Bỏ luật cấm ảnh AI"; `CLAUDE.md`, the paragraph "Claude looks at every
+  picture"): a real person is still shown by a real photograph, and the caption says in a ※ note when AI pictures
+  are used. You look at every picture yourself.
 - **The edit is the Tin Nhật edit** (owner, 18/11/2026: "cho 4 kênh này học cách edit của kênh tin nhật đi, học tốt
   vào"): the story frame, the four effects, music, the hook, two pictures for a scene over 6 seconds, a move for every picture, a cut and
   a why for every scene, the picture review, only finished videos with their caption (`CLAUDE.md`, "The edit", with

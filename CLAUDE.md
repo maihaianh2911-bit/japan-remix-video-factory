@@ -103,15 +103,14 @@ The owner is Vietnamese and not technical: answer in short, simple Vietnamese, n
 "mày" (you); answer the same way, "tao" for yourself and "mày" for them. Their standing decisions are in
 `maihaianh2911-bit/japan-video-factory` → `docs/HANDOVER.md`, and the plan of their 14 Japanese channels with the
 decisions and risks of each, the script lessons and the hook rules in `docs/KENH-NHAT.md` of that repo (18/11/2026):
-read it before any work on a channel of this repo. Real pictures only (never AI pictures), Claude looks at every
-picture, quality is not traded for usage. **A colourised (restored) copy of a real black-and-white photo is a real
+read it before any work on a channel of this repo. Claude looks at every picture, quality is not traded for usage.
+**AI pictures are allowed** (owner, 29/11/2026: "Bỏ luật cấm ảnh AI"; until then: real pictures only, never a picture an image generator made up). Claude has no image generator: an AI picture is one found by a search (`web:`, `page:`) or one the owner makes from a prompt Claude writes. What stays, because common rule 9 stays (an event or a quote of a real person is never made up and told as a fact): **a real person is shown by a real photograph**, and an AI picture never stands for a real person in a moment that did not happen, nor passes as a press photo, a film still or a real work. AI pictures show what has no photograph: a scene of the past, an era, a mood, an object, an unnamed crowd. A video that carries one says so in a ※ note of its caption (「一部の画像はAIで生成したイメージです」), and the owner switches on the platform's AI-content label when posting a realistic one (TikTok and YouTube ask for it). Claude still looks at every picture itself. This holds for k10 and for every trial of this repo. **A colourised (restored) copy of a real black-and-white photo is a real
 picture and is welcome** (owner, 26/11/2026, after asking why the pictures were all black and white: "tìm ảnh phục
 dựng có màu đc ko", then "ảnh có màu ko tính là ảnh AI, ảnh AI tao nói đến là ảnh do chatgpt tạo ấy"): an "AI
-picture" is one an image generator made up (ChatGPT and the like), never used. For the old years search the
+picture" is one an image generator made up (ChatGPT and the like). For the old years search the
 colourised copy too (`web:… colorized`, `カラー化`) and prefer it when it is as sharp and shows the same moment.
-**One exception, and not for k10:** for the videos that explain a style of art (a trial, section "A trial: videos that
-explain a style of art") an AI picture found by a search may be used, never one made for the video (owner,
-26/11/2026: "Cho phép m dùng ảnh AI", then "Ảnh AI tìm kiếm thôi, k tạo").
+(Before 29/11/2026 the one exception was the videos that explain a style of art, owner 26/11/2026: "Cho phép m dùng
+ảnh AI", then "Ảnh AI tìm kiếm thôi, k tạo".)
 
 ## What this repo makes
 Vertical Japanese shorts (1080×1920, a little over 61 s) for **one channel, k10 (世界の王室)**. Until 26/11/2026 it made
@@ -240,7 +239,8 @@ asked "Đây là dạng nội dung gì? Dựng cho nhật đc ko? Có làm nhi�
   uses them, as told to the owner: an AI picture only shows the mood of a style, it is never named as a real work, a
   real film still or a real person (the source videos print "Đại gia Gatsby 2013" and "Guts – Kentaro Miura" on AI
   pictures: never here); what exists (a painting, a building) is shown by its real picture; when posting, a
-  realistic AI picture needs the platform's "AI content" label. k10 stays real pictures only.
+  realistic AI picture needs the platform's "AI content" label. (Since 29/11/2026 AI pictures are allowed on every
+  video, k10 too: the rule above "Claude looks at every picture".)
 - **The `gallery` frame** (`"style": "gallery"`, `news/render.py`), made for the trial. **Its second form, after
   the owner saw the first** (26/11/2026: "cái màn đen và chữ che mất nhiều tranh quá, k nên để màn đen nữa, còn chữ
   thì cho chạy dọc ở 1 bên (tùy theo ảnh, chọn bên nào ít chi tiết để chữ chạy)"; the first form had the text across
