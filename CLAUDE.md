@@ -235,6 +235,39 @@ iron rule 1). A new look is a change of the channel file and of the frame code, 
   5. The ending comes back to the opening (the ending is free on the other channels; for k10 this is what worked).
   When suggesting scripts, offer topics of this kind. The voice is 青山龍星 (iron rule 1; the hit video was made in it,
   with Nimrod) and the music the channel's flute.
+  **The script rules of 29/11/2026** (owner, in the chat that looked into the videos without views: of the day's
+  videos "0 video nào có view, tỉ lệ xem hết chỉ loanh quanh 8-10%, xem tb cũng ngắn". The owner had Claude write two
+  trial scripts for the Japanese imperial-family channel, corrected each draft, said "2 kịch bản vừa rồi ổn đấy" and
+  "Đẩy luật mới lên đi", then for this channel: "Đẩy luật lên cho cả kênh hoàng gia anh nữa, tương tự, đổi từ nhật
+  sang anh thôi"). The models are those two scripts, in `maihaianh2911-bit/japan-news-video-factory`:
+  `stories/2026-11-29-okinawa-kaenbin.json` and `stories/2026-11-29-hiza-hihan.json` (the same rules stand in block 1
+  of that repo's `CLAUDE.md`, with the owner's words on each draft). They win over the five points above where the
+  two differ (the hook, the ending); the topic (a royal the Japanese audience knows at once) and the first picture
+  stay:
+  1. **The story passes three questions**: is someone in a hard spot (pressure, loss, criticism, illness, a
+     choice)? is there one moment that answers it, a real line **or a real act**? does the first sentence leave a
+     question? Any member of the British royal family, the faces everyone knows first. (Only "a wife under pressure
+     and her husband's one line" was turned down as too narrow: "như thế thì làm đc 10 video là hết nội dung rồi".)
+  2. **Rumours may be used, a source need not be certain** (owner: "Đừng ép nguồn phải có dẫn chứng 100%, lời đồn
+     v..v cũng đc"). What is unconfirmed is said in the caption's ※ note, as k10 already does; Claude never makes
+     one up (rule changes 2 and 3 of 19/11/2026).
+  3. **The first sentence is one simple sentence**: the name everyone knows and the tensest point of the story (an
+     anger, a criticism, a shock). No second line that teases ("T thấy chỉ cần tn thôi"). A hook that opens on a
+     line nobody can place, with the name late and the strong word last, does not hold.
+  4. **The other side opens**: the anger of the people, the criticism; the video is then how the person answers it
+     (owner: "có thể cho phần tức giận của ng dân lên làm hook, còn thái tử xoa dịu cơn giận dữ ấy").
+  5. **Every sentence is something someone did or something someone said.** No sentence of the narrator that
+     explains, concludes, or only carries the story from one scene to the next (owner, of two such sentences: "Sao
+     cứ viết mấy câu vô thưởng vô phạt kiểu này? Nó mang ý nghĩa gì", "câu ngu xuẩn").
+  6. **One thread told as a story, never a report**: the hard spot, the moment, what the person did in answer, what
+     became of it years later; few figures and proper names.
+  7. **The last sentence is a picture**, not a conclusion.
+  8. **Before a script is shown, read it as a Japanese viewer scrolling past** (owner: "Nếu m là người nhật, m cảm
+     thấy hook như vậy có đủ để giữ chân m ko?"): a sentence that would not hold you is rewritten first. The
+     Vietnamese meaning shown to the owner reads as a story too: the owner judges the script by it.
+  9. **A little over 61 s, measured, not guessed** (iron rules 2 and 3): the estimate is made on the final text
+     before a number is given (owner: "Vẫn 64s à ?"), 12–15 sentences, and no `say` with a comma after every word
+     (it slows the voice and leaves room for only 9–10 sentences).
 
 ## A trial: videos that explain a style of art (the `gallery` frame) — not a channel yet
 Owner, 26/11/2026: sent three Vietnamese TikTok videos of one channel (each explains one style: Deco Noir, Art
