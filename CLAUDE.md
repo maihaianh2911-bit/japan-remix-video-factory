@@ -123,15 +123,19 @@ kind, so what a kind's chat learns is written into its section here (or its READ
 | --- | --- | --- |
 | British royal family (1 channel) | k10 | running |
 | The economy: the **economy news** channel | `tin-tuc/` | trial videos made, the owner has not judged them |
-| News (1 channel): **politics and society** | `tin-tuc/` | trial videos made, the owner has not judged them |
+| News (1 channel): **everyday life and society**, no politics | `tin-tuc/` | trial videos made, the owner has not judged them |
 | Shōwa–Heisei nostalgia, channel B | the drawn videos, `doodle/` | three videos |
 | Health and long life (1 channel) | `health-sign5/` | **new**: a 20-second sample only, a full trial first |
 
 - **`tin-tuc/` serves two channels** (owner, 29/11/2026: "Mấy kênh tin tức t nghĩ chỉ làm 1 kênh thôi, lấy đâu ra
   nhiều tin tức mà làm 2 kênh", then "Tao tưởng kênh kinh tế sẽ làm 1 kênh tin tức kinh tế hiện nay"): the economy
   news of the last days (prices, the yen, taxes, wages, shares: the key figure, what happened, what it does to
-  people's purse), and the news of politics and society (facts, figures, both sides' words, no opinion). A story goes
-  to one of the two, never both. The economy *explainer* ("why …?", "how much …?") is a third channel, made in
+  people's purse), and the news of everyday life and society with figures (education, population, tourism, health
+  and the like). **No politics and no celebrity news on either** (owner, 28/11/2026, in the tin-tuc chat: "bỏ dạng tin
+  tức nghệ sĩ", then "giảm xuống 2 tin, bỏ tin chính trị"; the plan of 29/11 first said "politics and society", Claude's
+  wording in another chat, corrected the same day; news about people's money counts as economy even when a party or
+  the government proposes it, `tin-tuc/README.md`). Claude's reading, not the owner's words: the two news a day of
+  28/11 are one for each of the two channels. A story goes to one of the two, never both. The economy *explainer* ("why …?", "how much …?") is a third channel, made in
   `japan-news-video-factory`.
 - **Health** (Claude's proposal, heard by the owner, not approved): 「〜のサイン5選」 in a full video of 61–65 s with
   the voice 青山龍星; only what official guidance says (厚生労働省 and its e-ヘルスネット, the medical societies), the
