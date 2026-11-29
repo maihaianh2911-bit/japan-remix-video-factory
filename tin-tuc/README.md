@@ -49,3 +49,17 @@ cd .. && python -m doodle.sound tin-tuc/stories/<tên>   # → out/video.mp4, su
 Cảnh nào bắt đầu ở chữ nào của giọng đọc: `at(câu, "chữ")` trong `src/videos/<Tên>.tsx`. Từ khóa tô đỏ trong phụ
 đề: `HOT`. Tin buồn về trẻ em (`ijime`): không dùng ảnh mặt trẻ em, không kể chi tiết tự tử, cuối video là số
 điện thoại tư vấn.
+
+**Đăng như các video khác** (chủ kênh, 29/11/2026: "Đẩy mấy video tin tức lên đây đi", gửi ảnh danh sách issue):
+mỗi video một issue `[Tin tức] <tiêu đề Nhật> — <ý chính tiếng Việt>` (không nhãn; tiêu đề không bắt đầu bằng `[K` nên
+workflow remix bỏ qua), và một thư mục `tin-<tên>/` trên nhánh `renders` (`video.mp4`, `caption.txt`, `subtitles.srt`,
+`credits.txt`, `cover.jpg`, `status.json`), có dòng trong `renders/tin-tuc.md`:
+
+```bash
+git fetch --depth 1 origin +refs/heads/renders:refs/remotes/origin/renders
+git worktree add --detach /tmp/rw origin/renders
+python3 tin-tuc/scripts/publish.py /tmp/rw <tên> <số issue> "<tiêu đề Nhật>"
+cd /tmp/rw && git add -A && git commit -m "tin tức: đăng tin-<tên>" && git push origin HEAD:renders
+```
+Thư mục bị xoá sau 14 ngày (`tools/renders_cleanup.py` đọc `published_utc`). Đã đăng 29/11/2026: #24 訪日客, #25 第3子,
+#26 いじめ, #27 関文科相 (ba video cũ được dựng lại với ảnh chuyển động trước khi đăng).
