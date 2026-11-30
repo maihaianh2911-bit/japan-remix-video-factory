@@ -63,3 +63,59 @@ cd /tmp/rw && git add -A && git commit -m "tin tức: đăng tin-<tên>" && git 
 ```
 Thư mục bị xoá sau 14 ngày (`tools/renders_cleanup.py` đọc `published_utc`). Đã đăng 29/11/2026: #24 訪日客, #25 第3子,
 #26 いじめ, #27 関文科相 (ba video cũ được dựng lại với ảnh chuyển động trước khi đăng).
+
+## Luật 2 kênh tin tức: xã hội và thể thao (chủ kênh duyệt 30/11/2026)
+
+Chủ kênh đi các bước (quét 4 video thử 28–29/11, chỉ 「訪日客」 có chút view; luật cũ; đề xuất; viết thử; sửa) rồi
+nói: *"viết theo dạng tin tức, ít câu cảm thán, nhưng mỗi câu đều phải có ý nghĩa"*, *"khả ổn, chau chuốt từ ngữ nữa là
+ổn hẳn"*, rồi với kịch bản thể thao *"ổn, chau chuốt hơn r đẩy lên, thế là xong 2 kênh tin tức"*. Luật này thắng mọi
+dòng cũ ở trên.
+
+**Chung cho 2 kênh**
+1. Viết như bản tin NHK: câu kể bình thường, ít câu cảm thán, không câu hỏi tu từ (「では、その穴を埋めたのは誰なの
+   か」 đã bị bỏ); câu nào cũng là một thông tin, không câu nào nói lại ý câu trước.
+2. Câu đầu là tin chính trong một câu (ai, ở đâu, chuyện gì, con số lớn nhất); câu thứ hai nói nguồn (「〜によりますと」).
+3. Sau đó: diễn biến theo thứ tự, vì sao, so với trước đây, rồi điều đang chờ hoặc điều đụng tới người xem.
+4. Con số: số tròn khi đọc lên dễ nhớ (およそ390万人); số chính xác chỉ khi chính con số là tin.
+5. Chỉ tin mới mấy ngày gần nhất; tìm theo danh sách "Cách tìm tin mỗi ngày" ở trên; đề xuất vài tin, chủ kênh chọn.
+6. 61–65 giây, đo bằng `tools/readings.py` của `japan-news-video-factory` (tốc độ 1.2, nghỉ 0.1 / 0.2): mấy video ngày
+   30/11 ra dài hơn số đo 1–2,5 giây, nên nhắm khoảng 62–63 giây. Tên người, tên đất đọc dễ sai thì viết `say`
+   (佐々木朗希 ささきろうき, 大河原町 おおがわらまち, 七ヶ宿町 しちかしゅくまち, 断る ことわる).
+
+**Tin xã hội** (`CLAUDE.md` của repo, đoạn tin-tuc): án mạng, cháy nhà, tai nạn đều là tin xã hội; chỉ nói điều cảnh sát
+và báo đã công bố; danh tính chưa xác nhận thì nói là chưa xác nhận; không nêu tên trẻ vị thành niên; ảnh thật người và
+hiện trường, che nửa giữa mặt bằng `tools/mask_faces.py`. Tin quá ít thông tin thì thêm số liệu thật cùng chủ đề (ví dụ
+số liệu cháy nhà của 消防庁), không thêm chi tiết không có trong tin.
+
+**Tin thể thao**: kết quả, kỷ lục, chuyển nhượng, khoảnh khắc mới nhất (大谷翔平, bóng chày, sumo, trượt băng, đội tuyển
+Nhật); chuyện tình, chuyện riêng của vận động viên là của kênh người nổi tiếng. Có con số so sánh (hợp đồng cũ, kỷ lục
+cũ) và nối với cầu thủ Nhật người xem biết (大谷). Tin còn chờ công bố chính thức thì nói rõ, và kiểm tra lại trước khi
+dựng.
+
+**Ba kịch bản mẫu ngày 30/11/2026** (chưa dựng; danh tính và công bố chính thức phải kiểm tra lại trước khi dựng):
+- 宮城の山林で2遺体 (xã hội, khoảng 64 giây): 横浜市の高校1年の女子生徒が行方不明になっている事件で、誘拐の疑いで逮捕
+  された男の車が向かった宮城県の山林から、2人の遺体が見つかりました。女子生徒は16歳。10月25日に自宅を出て、電車で
+  千葉県の柏駅に向かい、南口で男と落ち合ったとみられています。翌日、家族が行方不明の届けを出し、柏市の防犯カメラに
+  は、2人が乗ったとみられる車が写っていました。神奈川県警は今月18日、宮城県大河原町の33歳の男を、未成年者誘拐の疑い
+  で逮捕しました。男は、女子生徒のSNSの投稿に反応したのをきっかけに、周りからは見えないメッセージ機能でやり取りして
+  いたということです。女子生徒がいなくなった翌日も、男はいつも通り出勤していました。2人で、宮城県内の男の自宅に立ち
+  寄った可能性もあるとされています。遺体は27日、男の車が向かっていた七ヶ宿町の山林で見つかり、いずれも性別が分から
+  ない状態でした。警察は30日、司法解剖を行い、身元と死因の特定を進めています。このうち1人は、女子生徒の可能性がある
+  とみられています。もう1人が誰なのかは、まだ分かっていません。
+- 八潮市の住宅火災 (xã hội, khoảng 62 giây): 30日朝、埼玉県八潮市で木造2階建ての住宅が全焼し、焼け跡から2人の遺体が
+  見つかりました。八潮市は、東京の足立区と隣り合う街です。午前6時前、日の出前のまだ暗い時間に、近所の人から「1階から
+  火が噴き出している」と119番通報がありました。消防車10台が出て、火はおよそ1時間後に、ほぼ消し止められました。この家
+  には、50代の母親と20代の姉妹が暮らしていました。母親は逃げて無事でしたが、2階にいたとみられる姉妹と、連絡が取れて
+  いません。警察は、遺体は姉妹の可能性があるとみて身元の確認を急ぎ、出火の原因を調べています。消防庁によりますと、住宅
+  火災で亡くなる人は、全国で年間およそ1000人。そのおよそ半数が、逃げ遅れです。住宅用火災警報器は、2011年までに、すべ
+  ての住宅の寝室と階段への設置が義務づけられました。それでも、およそ6軒に1軒には、まだ付いていません。設置から10年が
+  たった警報器は、本体ごとの交換が勧められています。空気が乾燥するこれからの季節は、火の元に、いっそうの注意が必要です。
+- 鈴木誠也、パドレスと合意 (thể thao, khoảng 63 giây): カブスからフリーエージェントになっていた鈴木誠也選手が、パドレス
+  と5年総額およそ175億円の契約で合意したと、アメリカのメディアが伝えました。大リーグの公式サイトによりますと、契約は
+  5年1億1000万ドルで、球団はまだ正式に発表していません。鈴木選手は、カブスが示した1年契約を断り、今月、フリーエー
+  ジェントになっていました。2022年に広島からカブスに移った時の契約は、5年8500万ドル。今回は、それをおよそ2500万ドル
+  上回ります。去年は、ホームラン32本、103打点と、どちらもメジャーでの自己最多でした。この32本は、松井秀喜さんの31本を
+  上回る、日本選手では大谷翔平選手に次ぐ記録です。パドレスは4年前、鈴木選手が大リーグに挑戦した時にも、獲得を目指した
+  球団です。チームには、ダルビッシュ有投手と松井裕樹投手がいて、鈴木選手が加わると、日本選手は3人になります。そしてパ
+  ドレスは、大谷選手、山本由伸投手、佐々木朗希投手のいるドジャースと、同じ地区のライバルです。同じ地区のチームとは、1
+  シーズンに13試合を戦います。
