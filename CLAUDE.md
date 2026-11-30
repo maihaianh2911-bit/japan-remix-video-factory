@@ -131,6 +131,10 @@ first section of `docs/KENH-NHAT.md` in `maihaianh2911-bit/japan-video-factory`;
   (brought here on 30/11/2026; it reads the channel's pace; on the two k10 videos still published it was 0.4 and 0.9 s
   off). The scripts of `tin-tuc/` and `health-sign5/` are measured with the same tool of `japan-news-video-factory`
   (a measuring story with their lines and their pace).
+- **The files of a find folder, one by one** (never the whole `renders` branch): `tools/get_find.sh <story> <dir>`
+  takes `index.json`, `status.json` and the sheets, `tools/get_find.sh <story> <dir> 3-2.jpg …` the named files,
+  `tools/get_find.sh --picks stories/<story>.json <dir>` every file the story picks; the folder for `--pictures` is
+  `<dir>/<story>/find`.
 - **Make every video in its chat**: `remix-busy` on the issue while working, `remix-done` at the end. Whether GitHub
   can call a Claude task for this repo (the two secrets) was not checked on 30/11/2026; in `japan-news-video-factory` it
   cannot (the workflow says so on the issues).
