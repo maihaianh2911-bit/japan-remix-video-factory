@@ -131,6 +131,12 @@ first section of `docs/KENH-NHAT.md` in `maihaianh2911-bit/japan-video-factory`;
   (brought here on 30/11/2026; it reads the channel's pace; on the two k10 videos still published it was 0.4 and 0.9 s
   off). The scripts of `tin-tuc/` and `health-sign5/` are measured with the same tool of `japan-news-video-factory`
   (a measuring story with their lines and their pace).
+- **First thing in a new chat: `bash tools/setup_session.sh`** (k10), or `bash tools/setup_session.sh tin-tuc` /
+  `health` / `doodle` for the videos rendered in the session: it installs the fonts, ffmpeg, the Python packages, the
+  typeface, the project's node packages, and **fetches and starts the voice engine in the session**
+  (`tools/voicevox_session.sh`: VOICEVOX 0.26.1 on 127.0.0.1:50021, 1.9 GB from its GitHub release, about a minute;
+  `python -m doodle.voice` needs it). Tried on 30/11/2026: the engine answered, `doodle.voice` read a whole news story
+  (66.5 s) and `tin-tuc`'s stills rendered.
 - **The files of a find folder, one by one** (never the whole `renders` branch): `tools/get_find.sh <story> <dir>`
   takes `index.json`, `status.json` and the sheets, `tools/get_find.sh <story> <dir> 3-2.jpg …` the named files,
   `tools/get_find.sh --picks stories/<story>.json <dir>` every file the story picks; the folder for `--pictures` is
