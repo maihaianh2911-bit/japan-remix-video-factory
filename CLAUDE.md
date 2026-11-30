@@ -132,7 +132,15 @@ kind, so what a kind's chat learns is written into its section here (or its READ
   `tin-tuc/` now serves **sports news** (the latest of 大谷翔平, baseball, sumo, figure skating, the national teams: the
   match, the record, the moment; an athlete's love or private life belongs to the famous-people channel of
   `japan-news-video-factory`) and **society and everyday life** (as below). Neither has its own rules yet: the next chat
-  of tin-tuc follows the owner's steps for them. The whole list of the channels after 30/11/2026 is the first section of
+  of tin-tuc follows the owner's steps for them. **What the owner set for the society news on 30/11/2026**: (1) written
+  as news ("viết theo dạng tin tức, ít câu cảm thán, nhưng mỗi câu đều phải có ý nghĩa"): a plain report, no
+  exclamations or rhetorical questions, every sentence a fact, nothing said twice; (2) crimes, fires and accidents are
+  society news ("tin cháy nhà và án mạng, vụ án cũng đc mà, đấy là tin xã hội còn gì"): only what the police and the
+  press have made public, an unconfirmed identity said as unconfirmed, a minor never named; (3) real photographs of
+  the people and the scene with the middle of every face covered ("dùng ảnh người thật, hiện trường đc nhưng che mặt
+  đi, chỉ cần che phần giữa mặt, khoảng 1/2 là đc"): `python tools/mask_faces.py <pictures> --out <folder> --sheet`
+  lays a mosaic on the middle half of every face it finds and says how many; a face it misses is given with `--box`;
+  look at the sheet before using the pictures. The whole list of the channels after 30/11/2026 is the first section of
   `docs/KENH-NHAT.md` in `maihaianh2911-bit/japan-video-factory`. What follows was written before that day.
 - **`tin-tuc/` serves two channels** (owner, 29/11/2026: "Mấy kênh tin tức t nghĩ chỉ làm 1 kênh thôi, lấy đâu ra
   nhiều tin tức mà làm 2 kênh", then "Tao tưởng kênh kinh tế sẽ làm 1 kênh tin tức kinh tế hiện nay"): the economy
