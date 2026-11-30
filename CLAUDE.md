@@ -141,6 +141,9 @@ first section of `docs/KENH-NHAT.md` in `maihaianh2911-bit/japan-video-factory`;
   takes `index.json`, `status.json` and the sheets, `tools/get_find.sh <story> <dir> 3-2.jpg …` the named files,
   `tools/get_find.sh --picks stories/<story>.json <dir>` every file the story picks; the folder for `--pictures` is
   `<dir>/<story>/find`.
+- **Several chats push to `main` on the same day**: `git pull --rebase origin main` right before every push; a push
+  that is refused is pulled and pushed again, never forced. Touch only the files of your own video and your own
+  channel's notes (k10: `stories/`, `captions/`, `DA-LAM.md`; news: `tin-tuc/`; health: `health-sign5/`).
 - **Make every video in its chat**: `remix-busy` on the issue while working, `remix-done` at the end. Whether GitHub
   can call a Claude task for this repo (the two secrets) was not checked on 30/11/2026; in `japan-news-video-factory` it
   cannot (the workflow says so on the issues).
