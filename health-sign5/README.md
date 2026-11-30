@@ -5,6 +5,49 @@ Bản đang có: 20 giây đầu của 「睡眠不足のサイン5選」 (hook 
 
 Đây là **bản thử**, chưa phải một kênh của repo (không qua issue, không qua workflow dựng video).
 
+## Luật kênh sức khỏe (chủ kênh chốt 30/11/2026) — thắng mọi dòng cũ bên dưới
+
+Chủ kênh, 30/11/2026: kênh làm **dạng dấu hiệu** (「〜のサイン…選」); thấy hình của bản thử 20 giây *"chưa ổn"* (người mẫu trẻ,
+có người không phải người Nhật, ảnh không khớp dấu hiệu, cảnh nào cũng tối); gửi một tấm minh họa y khoa do AI tạo và hỏi
+*"dùng ảnh Ai tạo kiểu này đc ko"*; nghe hướng Claude đề xuất (dưới đây) rồi chốt: *"hợp lí rồi, chốt kênh sức khoẻ, t sẽ gửi
+kịch bản mẫu, m cho t biết cần những ảnh nào, t gửi cho m rồi m edit, chốt"*. Kênh làm ở chat riêng của nó.
+
+**Cách làm một video**
+1. Chủ kênh gửi kịch bản.
+2. Claude trả lời trong chat, một lần:
+   - kịch bản tiếng Nhật liền một mạch, rồi nghĩa tiếng Việt liền một mạch (kịch bản bằng tiếng khác thì dịch sang tiếng Nhật);
+   - **từng ý sức khỏe kiểm theo nguồn chính thức của Nhật** (厚生労働省 và e-ヘルスネット, các hội y khoa): ý nào sai hoặc có thể
+     làm hại người xem thì sửa hoặc bỏ, và nói rõ đã đổi gì. Kết video là lời khuyên đi khám, không bao giờ là chẩn đoán hay
+     cách chữa;
+   - độ dài 61–65 giây, đo bằng `tools/readings.py` của `japan-news-video-factory` trước khi nói con số;
+   - **danh sách ảnh đánh số**, mỗi ảnh một lời nhắc tiếng Anh để chủ kênh dán vào ChatGPT, kèm câu kịch bản mà ảnh đó đi cùng.
+3. Chủ kênh tạo ảnh và gửi lại trong chat. Claude xem từng ảnh (đúng luật ảnh dưới đây); ảnh nào hỏng thì nói số ảnh, lỗi gì,
+   và đưa lời nhắc sửa.
+4. Claude dựng video (giọng 青山龍星, như mọi kênh), viết caption, gửi video đã xong.
+
+**Luật ảnh** (ảnh AI được phép từ 29/11/2026, luật chung số 14)
+1. **Không chữ trong ảnh**: chữ trên màn hình do code viết; ảnh AI hay viết sai tiếng Nhật.
+2. **Không công thức hóa học, không biểu đồ, không con số**: AI bịa ra (tấm mẫu chủ kênh gửi có công thức tinh bột sai).
+3. **Đúng y học**: bộ phận nằm đúng chỗ, đúng hình; không hình gây hiểu sai (tấm mẫu vẽ lửa đốt mỡ ở cổ). Claude xem kỹ từng ảnh.
+4. **Ảnh dọc.** ChatGPT cho ảnh 1024×1536 (2:3); khi dựng ảnh được cắt về 9:16, nên vật chính đặt ở giữa, nửa trên khung
+   (nửa dưới là chỗ của chữ).
+5. **Mỗi ảnh một ý; cả video, cả kênh một kiểu vẽ** (cùng nét, cùng màu).
+6. **Hai loại ảnh trộn với nhau**: ảnh minh họa cơ thể (bộ phận đang nói tới sáng lên đúng chỗ) và ảnh người Nhật bình thường
+   40–60 tuổi đang gặp dấu hiệu đó (sáng dậy mệt, đứng lên chóng mặt…), không phải người mẫu, không phải người có thật, không
+   ảnh triệu chứng gây sốc (máu, vết thương). Thêm một **nhân vật bác sĩ** dùng chung cho mọi video (cùng một gương mặt), và
+   bảng đánh dấu ✔ các dấu hiệu, vẽ bằng code.
+7. Caption có dòng 「※一部の画像はAIで生成したイメージです」; khi đăng, chủ kênh bật nhãn nội dung AI của TikTok và YouTube.
+
+**Đuôi cố định của lời nhắc** (dán sau phần mô tả cảnh, giống nhau ở mọi ảnh cùng loại, để cả kênh một kiểu):
+- ảnh người: `vertical 9:16 portrait, realistic photograph, natural soft daylight, warm clean colours, ordinary Japanese
+  home or town, main subject in the centre of the upper half of the frame, no text, no watermark`
+- ảnh cơ thể: `vertical 9:16 portrait, clean soft 3D medical illustration, anatomically correct, the organ glowing gently
+  in warm red, plain soft blue background, main subject in the centre of the upper half of the frame, no text, no labels,
+  no numbers, no charts, no watermark`
+
+**Chưa chốt**: cách viết (học từ kịch bản mẫu chủ kênh gửi), khung hình (khung hiện có của `src/` là điểm bắt đầu; chủ kênh
+xem video đầu rồi nói), số dấu hiệu mỗi video, tên kênh. Ảnh Pexels và các bước tìm ảnh bên dưới là của bản thử 27/11.
+
 ## Chạy
 
 ```bash

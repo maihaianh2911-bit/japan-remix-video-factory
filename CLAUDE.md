@@ -125,7 +125,7 @@ kind, so what a kind's chat learns is written into its section here (or its READ
 | ~~The economy: the economy news channel~~ **Sports news** (since 30/11/2026) | `tin-tuc/` | new: no rules, no video yet |
 | News (1 channel): **everyday life and society**, no politics | `tin-tuc/` | trial videos made, the owner has not judged them |
 | Shōwa–Heisei nostalgia, channel B | the drawn videos, `doodle/` | three videos |
-| Health and long life (1 channel) | `health-sign5/` | **confirmed on 30/11/2026**; a 20-second sample only, a full trial first |
+| Health and long life (1 channel) | `health-sign5/` | **confirmed on 30/11/2026**, its pictures and way of working set (`health-sign5/README.md`); the writing waits for the owner's model script |
 
 - **30/11/2026: the economy news channel is dropped, sports news takes its place** (owner: "bỏ tin kinh tế, thay bằng
   tin nào đc nhỉ", then, of Claude's proposal: "chốt 3 kênh, 1 kênh sức khoẻ, 2 kênh tin tức về thể thao và xã hội").
@@ -155,6 +155,15 @@ kind, so what a kind's chat learns is written into its section here (or its READ
   the government proposes it, `tin-tuc/README.md`). Claude's reading, not the owner's words: the two news a day of
   28/11 are one for each of the two channels. A story goes to one of the two, never both. The economy *explainer* ("why …?", "how much …?") was a third channel (dropped by the owner on 30/11/2026), made in
   `japan-news-video-factory`.
+- **Health: the way of working and the pictures were set by the owner on 30/11/2026** ("hợp lí rồi, chốt kênh sức
+  khoẻ, t sẽ gửi kịch bản mẫu, m cho t biết cần những ảnh nào, t gửi cho m rồi m edit, chốt"): the signs format; the
+  owner sends the script, Claude returns it in Japanese with its Vietnamese meaning, every health point checked against
+  official Japanese guidance, and a numbered list of English prompts, one a picture; **the owner makes the AI pictures
+  and sends them**, Claude checks each and edits the video. The pictures: no text, no formulas, charts or figures in
+  them, medically correct, vertical, one idea each and one style, body illustrations mixed with ordinary Japanese people
+  of 40–60 showing the sign, one doctor character for every video, the AI ※ note in the caption. The whole of it, with
+  the fixed prompt tails, is the section "Luật kênh sức khỏe" at the top of `health-sign5/README.md`; it wins over the
+  older lines here. The writing waits for the owner's model script. What follows was written before that day.
 - **Health** (confirmed as a channel by the owner on 30/11/2026: "1 kênh sức khoẻ"; Claude's proposal for how it is made, heard by the owner, not approved): 「〜のサイン5選」 in a full video of 61–65 s with
   the voice 青山龍星; only what official guidance says (厚生労働省 and its e-ヘルスネット, the medical societies), the
   sources in the caption; it ends by sending the viewer to a doctor, never a diagnosis or a cure. Wrong advice can
@@ -707,7 +716,9 @@ centipedes: "dựng lại nội dung này bằng tiếng nhật đc ko ?", then 
 words as the remix rules ask, cut to the length, its Vietnamese parts changed for Japan (`doodle/README.md`). An animal
 video is not the nostalgia B of the plan: which channel it is for is open.
 
-## The health channel trial (`health-sign5/`): a Remotion project of 27/11/2026, not a channel yet
+## The health channel (`health-sign5/`): a Remotion project of 27/11/2026, a channel since 30/11/2026
+**Its rules of 30/11/2026 are the first section of `health-sign5/README.md`** and win over this section, which tells
+how the 20-second sample was made.
 Owner, 27/11/2026: asked for a new Remotion project in `health-sign5/` for a Japanese health TikTok channel in the
 format 「〜のサイン5選」 (real photographs filling the frame, text and frames made by code), with the first 20 seconds
 of 「睡眠不足のサイン5選」 as `out/intro.mp4` (a 20-second sample, so iron rule 2 does not apply to it). **Read
