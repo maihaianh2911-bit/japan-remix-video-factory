@@ -118,13 +118,28 @@ rules and the rule changes above, then **its own channel's rules only**. The who
 first section of `docs/KENH-NHAT.md` in `maihaianh2911-bit/japan-video-factory`; ten of them are made in
 `japan-news-video-factory` (its `CLAUDE.md` has the same table).
 
-| # | Channel | Its rules | How a video is made | What the owner sends |
+| # | Channel | Its rules | How a video is made (issue title = its label) | What the owner sends |
 | --- | --- | --- | --- | --- |
-| 2 | British royal family (k10) | "The rules and risks of the channel" below: the script rules of 29/11/2026 | issue `[K10] …`, the workflow (`AGENT_REMIX.md`) | a source video, or nothing (Claude proposes) |
-| 10 | Sports news | "Luật 2 kênh tin tức" at the end of `tin-tuc/README.md` | Remotion in a session (`tin-tuc/`), issue `[Tin tức] …`, `tin-tuc/scripts/publish.py` | nothing: the owner starts the chat each day |
-| 11 | Society news | the same section of `tin-tuc/README.md`; faces covered with `tools/mask_faces.py` | the same | the same |
-| 12 | Health (the signs format) | "Luật kênh sức khỏe" at the top of `health-sign5/README.md` | Remotion in a session (`health-sign5/`) | **the script**, then **the AI pictures** made from Claude's prompts |
+| 2 | British royal family (k10) | "The rules and risks of the channel" below: the script rules of 29/11/2026 | issue `[2. Hoàng gia Anh] …`, the workflow (`AGENT_REMIX.md`) | a source video, or nothing (Claude proposes) |
+| 10 | Sports news | "Luật 2 kênh tin tức" at the end of `tin-tuc/README.md` | Remotion in a session (`tin-tuc/`), issue `[10. Tin thể thao] …`, `tin-tuc/scripts/publish.py` | nothing: the owner starts the chat each day |
+| 11 | Society news | the same section of `tin-tuc/README.md`; faces covered with `tools/mask_faces.py` | the same, issue `[11. Tin xã hội] …` | the same |
+| 12 | Health (the signs format) | "Luật kênh sức khỏe" at the top of `health-sign5/README.md` | Remotion in a session (`health-sign5/`), issue `[12. Sức khỏe] …`, `health-sign5/scripts/publish.py` | **the script**, then **the AI pictures** made from Claude's prompts |
 
+- **Every video has one issue, opened with `tools/video_issue.py`, its title starting with the exact name of its
+  channel** (owner, 30/11/2026, looking at GitHub's "Created by me" list: "Làm cách nào để tất cả video mai làm đều đc đẩy
+  lên phần created by me, và phần tên kênh chính xác (cẩn thận nhầm)"). As soon as the owner approves the script, before
+  any story file is pushed or a video is published: `python tools/video_issue.py <2|10|11|12> "<Japanese title>" "<the
+  idea in Vietnamese>"`. It writes the title `[<number>. <channel name>] <Japanese title> — <the idea in Vietnamese>`
+  (the names of `docs/KENH-NHAT.md`), puts the channel's label (the same words) and `remix-busy` on it (channel 2 also
+  `remix`, `k10`, `remix-plan`, which `AGENT_REMIX.md` reads), prints its number, and refuses a channel of the other repo
+  or a GitHub account that is not the owner's (the issue would not stand in "Created by me"). **Sports and society news
+  are two channels**: 10 for sports, 11 for society, never one `[Tin tức]` for both; `tin-tuc/scripts/publish.py`
+  publishes only on an issue of channel 10 or 11, `health-sign5/scripts/publish.py` only on one of channel 12. Never type a
+  title by hand, never use an old one: this wins over every older title in this file and the READMEs (`[K10]`,
+  `[Tin tức]`). The workflow's opening step runs only for titles starting with `[K` (the k10 form): in a chat nothing is
+  lost, the tool gives the labels that step gave, and the find and render steps move the step labels by the story's
+  `"issue"`, whatever the title. `python tools/video_issue.py --list` shows the 14 channels and the repo of each;
+  `--check <issue> <channel>` says whether an issue is one of that channel.
 - **Not channels** (made only when the owner asks): the drawn videos (`doodle/`: four made, and the animal kind tried on
   30/11/2026 was not taken: "ko ổn lắm"), the style-of-art videos (`gallery`), `car-tips/`, the map trials.
 - **The length is measured before a number is given**: `python tools/readings.py stories/<name>.json` for a k10 story
@@ -569,13 +584,11 @@ The owner sends someone else's short or video (a file or a link) for channel 10 
      and spaces not counted). Under 61 s add true details of the same story (never encyclopedic padding such as
      numbers of trees or treaty years); longer, cut to the main thread and its most gripping details.
    - Tell the owner in the chat what you added or left out, and why.
-3. **Open the issue** in this repo: title `[K<n>] <Japanese title> — <main idea in Vietnamese>`, body with the
-   sections of the channel's issue form (`.github/ISSUE_TEMPLATE/k<n>.yml`): `### Video gốc (bắt buộc)` = the link,
-   or "đã gửi trong chat"; `### Lời của video gốc (không bắt buộc)` = the source words as you read them;
-   `### Ghi chú (không bắt buộc)` = the owner's wishes and "kịch bản đã viết lại bằng lời của mình (biến tấu)"
-   (`_No response_` when empty). No labels: the workflow adds `remix`, the channel label and `remix-plan`. **Right
-   after creating it, add `remix-busy`** (the workflow wakes the Claude task at the same time; the label keeps it off
-   this issue), then do the steps of `AGENT_REMIX.md` for that issue right away. Keep `remix-busy` while you work and
+3. **Open the issue** with `python tools/video_issue.py 2 "<Japanese title>" "<main idea in Vietnamese>" --note "<the
+   source link or 'đã gửi trong chat', the source words, the owner's wishes, 'kịch bản đã viết lại bằng lời của mình
+   (biến tấu)'>"` (since 30/11/2026: the title `[2. Hoàng gia Anh] …`, "The 14 channels after 30/11/2026"; before, `[K10]
+   …` from the issue form). The tool puts `remix`, `k10`, `remix-plan`, the channel's label and `remix-busy` on it,
+   then do the steps of `AGENT_REMIX.md` for that issue right away. Keep `remix-busy` while you work and
    wait in the chat: for an issue with a fresh `remix-busy` (added less than 2 hours ago) the workflow does not call
    the Claude task after a machine step. On a longer chat remove and add it again; remove it after the closing
    comment. While a machine step runs, say so in one line and wait; if the owner does not want to wait, stop right

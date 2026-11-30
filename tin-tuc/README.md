@@ -51,9 +51,19 @@ Cảnh nào bắt đầu ở chữ nào của giọng đọc: `at(câu, "chữ")
 điện thoại tư vấn.
 
 **Đăng như các video khác** (chủ kênh, 29/11/2026: "Đẩy mấy video tin tức lên đây đi", gửi ảnh danh sách issue):
-mỗi video một issue `[Tin tức] <tiêu đề Nhật> — <ý chính tiếng Việt>` (không nhãn; tiêu đề không bắt đầu bằng `[K` nên
-workflow remix bỏ qua), và một thư mục `tin-<tên>/` trên nhánh `renders` (`video.mp4`, `caption.txt`, `subtitles.srt`,
+mỗi video một issue, và một thư mục `tin-<tên>/` trên nhánh `renders` (`video.mp4`, `caption.txt`, `subtitles.srt`,
 `credits.txt`, `cover.jpg`, `status.json`), có dòng trong `renders/tin-tuc.md`:
+
+**Issue: mở bằng máy, ghi đúng tên kênh** (chủ kênh, 30/11/2026: "tất cả video mai làm đều đc đẩy lên phần created by me, và
+phần tên kênh chính xác (cẩn thận nhầm)"). Tin thể thao là **kênh 10**, tin xã hội là **kênh 11**: hai kênh, không bao giờ
+chung một `[Tin tức]` như trước. Ngay khi chủ kênh duyệt kịch bản:
+
+```bash
+python3 tools/video_issue.py 10 "<tiêu đề Nhật>" "<ý chính tiếng Việt>"   # tin thể thao → [10. Tin thể thao] …
+python3 tools/video_issue.py 11 "<tiêu đề Nhật>" "<ý chính tiếng Việt>"   # tin xã hội   → [11. Tin xã hội] …
+```
+Máy in ra số issue; issue có nhãn của kênh và `remix-busy` (bỏ `remix-busy` khi xong). `publish.py` dừng lại nếu số issue
+đưa vào không phải của kênh 10 hay 11, và ghi tên kênh vào dòng của video trong `renders/tin-tuc.md`.
 
 ```bash
 git fetch --depth 1 origin +refs/heads/renders:refs/remotes/origin/renders

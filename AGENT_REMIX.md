@@ -9,7 +9,8 @@
 > (3) **Vertical and short, a little over 61 seconds** (owner, 19/11/2026: "tất cả video, giảm xuống, luật chỉ còn
 > tối thiểu 61s thôi", replacing 80–160 s): write the script for about 63–70 s, gripping, never padded.
 
-The owner (Vietnamese, not technical) opens an issue `[K10] …` (channels 8, 9 and 11 were dropped on 26/11/2026) with someone else's
+Since 30/11/2026 the issue is opened in a chat with `python tools/video_issue.py 2 …` (title `[2. Hoàng gia Anh] …`, labels `remix`,
+`k10`, `remix-plan`; `CLAUDE.md`, "The 14 channels after 30/11/2026"). Before, the owner (Vietnamese, not technical) opened an issue `[K10] …` (channels 8, 9 and 11 were dropped on 26/11/2026) with someone else's
 video (a link or a file, sometimes its words). The result is a vertical short (1080×1920, a little over 61 s) of that channel:
 the same story retold in our own words in Japanese, real pictures, the channel's VOICEVOX voice, captions timed to the
 voice, edited exactly as the Tin Nhật channel edits (`CLAUDE.md`, "The edit" and "The hook"). The channels, their

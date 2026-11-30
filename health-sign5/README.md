@@ -3,7 +3,8 @@
 Khuôn video TikTok cho kênh sức khỏe tiếng Nhật: ảnh thật phủ kín màn hình + chữ, huy hiệu, hộp giải thích dựng bằng code.
 Bản đang có: 20 giây đầu của 「睡眠不足のサイン5選」 (hook → tiêu đề → サイン1 → サイン2), 1080×1920, 30 fps, H.264 CRF 18.
 
-Đây là **bản thử**, chưa phải một kênh của repo (không qua issue, không qua workflow dựng video).
+Từ 30/11/2026 đây là **kênh 12 (Sức khỏe)**: mỗi video một issue `[12. Sức khỏe] …` (mở bằng `tools/video_issue.py`), dựng
+trong chat (không qua workflow dựng video), đăng lên nhánh `renders` bằng `scripts/publish.py` (bước 5 dưới đây).
 
 ## Luật kênh sức khỏe (chủ kênh chốt 30/11/2026) — thắng mọi dòng cũ bên dưới
 
@@ -23,7 +24,19 @@ kịch bản mẫu, m cho t biết cần những ảnh nào, t gửi cho m rồi
    - **danh sách ảnh đánh số**, mỗi ảnh một lời nhắc tiếng Anh để chủ kênh dán vào ChatGPT, kèm câu kịch bản mà ảnh đó đi cùng.
 3. Chủ kênh tạo ảnh và gửi lại trong chat. Claude xem từng ảnh (đúng luật ảnh dưới đây); ảnh nào hỏng thì nói số ảnh, lỗi gì,
    và đưa lời nhắc sửa.
-4. Claude dựng video (giọng 青山龍星, như mọi kênh), viết caption, gửi video đã xong.
+4. Ngay khi chủ kênh duyệt kịch bản, Claude mở issue của video (chủ kênh, 30/11/2026: "tất cả video mai làm đều đc đẩy lên
+   phần created by me, và phần tên kênh chính xác (cẩn thận nhầm)"), từ thư mục gốc của repo:
+   `python3 tools/video_issue.py 12 "<tiêu đề Nhật>" "<ý chính tiếng Việt>"` → issue `[12. Sức khỏe] …`, nhãn `12. Sức khỏe` và
+   `remix-busy`; không bao giờ gõ tiêu đề bằng tay.
+5. Claude dựng video (giọng 青山龍星, như mọi kênh), viết caption vào `stories/<tên>/caption.txt` (có dòng ※ ảnh AI), đăng lên
+   nhánh `renders` rồi gửi video đã xong và comment link trên issue, bỏ `remix-busy`:
+   ```bash
+   git fetch --depth 1 origin +refs/heads/renders:refs/remotes/origin/renders
+   git worktree add --detach /tmp/rw origin/renders
+   python3 health-sign5/scripts/publish.py /tmp/rw <tên> <số issue>     # → renders/suc-khoe-<tên>/, dòng trong suc-khoe.md
+   cd /tmp/rw && git add -A && git commit -m "sức khỏe: đăng suc-khoe-<tên>" && git push origin HEAD:renders
+   ```
+   `publish.py` dừng lại nếu issue không phải của kênh 12, nếu video là bản thử, hoặc caption thiếu dòng ảnh AI.
 
 **Luật ảnh** (ảnh AI được phép từ 29/11/2026, luật chung số 14)
 1. **Không chữ trong ảnh**: chữ trên màn hình do code viết; ảnh AI hay viết sai tiếng Nhật.
