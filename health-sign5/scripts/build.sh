@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Một video sức khỏe từ đầu đến cuối:  bash scripts/build.sh <tên>      (stories/<tên>/story.json + src/script.ts)
+#   1. giọng đọc 青山龍星 (cần máy đọc giọng: bash ../tools/voicevox_session.sh) → stories/<tên>/out/voice.wav, timing.json
+#   2. chép timing.json vào src/timing.json: mọi mốc thời gian của src/script.ts lấy từ đó (src/timeline.ts)
+#   3. STILLS=1: chỉ chụp các frame kiểm tra (out/stills/sheet.jpg) rồi dừng; không thì dựng hình
+#   4. ghép giọng, nhạc, tiếng động → stories/<tên>/out/video.mp4, subtitles.srt, cover.jpg
+# Dùng lại giọng đã có (chỉ sửa hình): VOICE=0 bash scripts/build.sh <tên>
+set -euo pipefail
+cd "$(dirname "$0")/.."
+NAME=${1:?tên video: thư mục trong stories/}
+STORY=health-sign5/stories/$NAME
+FLAGS=${REMOTION_FLAGS:-"--browser-executable=/usr/bin/google-chrome --chrome-mode=chrome-for-testing"}
+if [ "${VOICE:-1}" = "1" ]; then (cd .. && python3 -m doodle.voice "$STORY"); fi
+cp "stories/$NAME/out/timing.json" src/timing.json
+npx tsc --noEmit
+if [ "${STILLS:-0}" = "1" ]; then
+  mkdir -p out/stills && rm -f out/stills/s_*.png
+  python3 - "$NAME" <<'PY' > out/stills/.seconds
+import json, sys
+timing = json.load(open(f"stories/{sys.argv[1]}/out/timing.json"))
+print(" ".join(f"{line['start'] + (line['end'] - line['start']) * 0.8:.2f}" for line in timing["lines"]))
+PY
+  for sec in $(cat out/stills/.seconds); do
+    frame=$(python3 -c "print(int(round($sec*30)))")
+    npx remotion still Video "out/stills/s_$(printf '%06.2f' "$sec").png" --frame="$frame" $FLAGS --log=error >/dev/null
+  done
+  python3 - <<'PY'
+from PIL import Image, ImageDraw
+import glob
+files = sorted(glob.glob("out/stills/s_*.png")); cols, w, h = 6, 270, 480
+sheet = Image.new("RGB", (cols * w, ((len(files) + cols - 1) // cols) * h), "black")
+for i, name in enumerate(files):
+    im = Image.open(name).convert("RGB").resize((w, h)); ImageDraw.Draw(im).text((6, 6), name.split("_")[-1][:-4] + " s", fill="yellow")
+    sheet.paste(im, ((i % cols) * w, (i // cols) * h))
+sheet.save("out/stills/sheet.jpg", quality=85); print(len(files), "frames → health-sign5/out/stills/sheet.jpg")
+PY
+  exit 0
+fi
+npx remotion render Video "stories/$NAME/out/picture.mp4" --muted --concurrency=2 $FLAGS --log=error
+(cd .. && python3 -m doodle.sound "$STORY")

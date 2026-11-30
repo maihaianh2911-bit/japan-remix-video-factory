@@ -2,7 +2,7 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { ExplainBox } from '../components/ExplainBox';
 import { Headline } from '../components/Headline';
-import { KenBurnsImage } from '../components/KenBurnsImage';
+import { Pictures, picturesOf } from '../components/Pictures';
 import { SafeFrame } from '../components/SafeFrame';
 import { Scrim } from '../components/Scrim';
 import { Sfx } from '../components/Sfx';
@@ -20,7 +20,7 @@ export const SignScene: React.FC<Props> = ({ scene, script, durationInFrames }) 
 
   return (
     <AbsoluteFill>
-      <KenBurnsImage src={scene.image} position={scene.imagePosition} zoom={scene.imageZoom} durationInFrames={durationInFrames} />
+      <Pictures pictures={picturesOf(scene)} durationInFrames={durationInFrames} />
       <Scrim />
       <SafeFrame style={{ justifyContent: 'space-between' }}>
         <div style={{ paddingTop: 34 }}>

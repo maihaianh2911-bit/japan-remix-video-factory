@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile } from 'remotion';
 import { SafeAreaGuide } from './components/SafeFrame';
 import { SceneTransition } from './components/SceneTransition';
 import { useFonts } from './fonts';
+import { CheckScene } from './scenes/CheckScene';
 import { HookScene } from './scenes/HookScene';
 import { SignScene } from './scenes/SignScene';
 import { TitleScene } from './scenes/TitleScene';
@@ -24,6 +25,8 @@ const renderScene = (scene: Scene, script: VideoScript, durationInFrames: number
       return <TitleScene scene={scene} script={script} durationInFrames={durationInFrames} />;
     case 'sign':
       return <SignScene scene={scene} script={script} durationInFrames={durationInFrames} />;
+    case 'check':
+      return <CheckScene scene={scene} script={script} durationInFrames={durationInFrames} />;
   }
 };
 
@@ -36,6 +39,7 @@ const allText = (script: VideoScript): string =>
       s.headline,
       s.type === 'title' ? s.sub : '',
       ...(s.type === 'sign' ? s.explain.map((p) => p.text) : []),
+      ...(s.type === 'check' ? [...s.items.map((p) => p.text), '✓'] : []),
     ]),
   ].join('');
 

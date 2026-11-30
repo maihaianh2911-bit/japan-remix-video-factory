@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Headline } from '../components/Headline';
-import { KenBurnsImage } from '../components/KenBurnsImage';
+import { Pictures, picturesOf } from '../components/Pictures';
 import { SafeFrame } from '../components/SafeFrame';
 import { Scrim } from '../components/Scrim';
 import { Sfx } from '../components/Sfx';
@@ -25,7 +25,7 @@ export const TitleScene: React.FC<Props> = ({ scene, script, durationInFrames })
 
   return (
     <AbsoluteFill>
-      <KenBurnsImage src={scene.image} position={scene.imagePosition} zoom={scene.imageZoom} durationInFrames={durationInFrames} />
+      <Pictures pictures={picturesOf(scene)} durationInFrames={durationInFrames} />
       <Scrim dim={0.38} />
       <SafeFrame style={{ justifyContent: 'flex-end' }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 44, marginBottom: 70 }}>

@@ -48,6 +48,32 @@ kịch bản mẫu, m cho t biết cần những ảnh nào, t gửi cho m rồi
 **Chưa chốt**: cách viết (học từ kịch bản mẫu chủ kênh gửi), khung hình (khung hiện có của `src/` là điểm bắt đầu; chủ kênh
 xem video đầu rồi nói), số dấu hiệu mỗi video, tên kênh. Ảnh Pexels và các bước tìm ảnh bên dưới là của bản thử 27/11.
 
+## Dựng một video (từ 30/11/2026: giọng đọc tự canh giờ)
+
+```bash
+bash tools/setup_session.sh health                    # một lần mỗi chat: gói, phông, máy đọc giọng trong phiên
+cd health-sign5
+STILLS=1 bash scripts/build.sh <tên>                  # giọng đọc + các frame kiểm tra → out/stills/sheet.jpg
+VOICE=0 bash scripts/build.sh <tên>                   # dựng hình + ghép tiếng → stories/<tên>/out/video.mp4
+```
+
+- **Lời đọc**: `stories/<tên>/story.json` (như `stories/suimin-thu/`): `lines` = từng câu (`{"text", "say"?, "end"?}`;
+  `"end": true` ở câu cuối mỗi cảnh cho quãng nghỉ dài hơn), `voice` 青山龍星, `pace`, `music` (không bắt buộc),
+  `"trial": true` cho bản thử dưới 61 giây. Đo độ dài trước bằng `tools/readings.py` của `japan-news-video-factory`.
+- **Cảnh**: `src/script.ts`. Mỗi cảnh ghi `lines: [số thứ tự các câu của nó]`; **không ghi mốc thời gian**:
+  `src/timeline.ts` lấy giờ thật từ giọng đọc (`src/timing.json`, `scripts/build.sh` chép vào). Chữ chính, dòng phụ,
+  từng cụm giải thích, từng mục ✔ hiện đúng lúc chữ đó được đọc, nên **chữ trên màn hình phải có nguyên văn trong câu
+  đọc** (không có thì chia đều trong cảnh).
+- **Nhiều ảnh một cảnh**: `image` rồi `images: [{ src, position?, zoom? }, …]`, chia đều thời gian của cảnh, ảnh sau mờ
+  dần đè lên ảnh trước (mỗi ảnh nên đứng 2–3 giây). Ảnh chủ kênh gửi chép vào `public/images/<tên>/<số>.jpg`.
+- **Các kiểu cảnh**: `hook`, `title` (cũng dùng làm cảnh kết: chữ chính + dòng lời khuyên đi khám trên nền vàng),
+  `sign` (huy hiệu サインN, `totalSigns` = số chấm), `check` (bảng ✔ nhắc lại các dấu hiệu).
+- `scripts/build.sh` dựng hình không tiếng rồi `python -m doodle.sound` ghép giọng, nhạc và viết `subtitles.srt`,
+  `cover.jpg` (tiếng pop/whoosh trong `src/` chỉ nghe khi xem bằng `npm run studio`; muốn có trong video thì ghi
+  `"sounds"` trong `story.json` như `tin-tuc/`).
+- Đã thử ngày 30/11/2026 với `suimin-thu` (2 dấu hiệu + bảng ✔ + cảnh kết, 26,4 giây): chạy trọn từ giọng đọc đến
+  `video.mp4`. Chưa có: nhân vật bác sĩ (một ảnh chủ kênh tạo, dùng như ảnh của cảnh kết), khung chưa được chủ kênh duyệt.
+
 ## Chạy
 
 ```bash
@@ -112,7 +138,7 @@ npx remotion render Intro out/intro.mp4 --codec=h264 --crf=18 $REMOTION_FLAGS
 6. **Kiểm tra rồi mới render**: `npm run stills`, mở 4 ảnh trong `out/stills/`.
    `SAFE=1 npm run stills` tô đỏ vùng cấm đặt chữ (380 px dưới cùng, 140 px mép phải). Chụp frame khác: `bash scripts/stills.sh 100 420`.
 
-## Thêm giọng đọc
+## Thêm giọng đọc (cách cũ, ghi mốc bằng tay; nay dùng `scripts/build.sh` ở trên)
 
 1. Đặt file giọng vào `public/voice.mp3` (đọc theo các dòng `narration` trong `script.ts`).
 2. Trong `src/script.ts` đổi `voiceFile: null` thành `voiceFile: 'voice.mp3'`. Âm lượng: `voiceVolume`; tiếng pop/whoosh: `sfxVolume`.
