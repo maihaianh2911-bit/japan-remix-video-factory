@@ -1,0 +1,38 @@
+{
+  "channel": "k10",
+  "stage": "find",
+  "trial": true,
+  "title": "【試し・画像検索のみ】鈴木誠也、パドレスと5年175億円で合意（ニュース tin-tuc/ の写真さがし）",
+  "date": "2026-11-30",
+  "searches": [
+    "wiki:鈴木誠也",
+    "web:鈴木誠也 パドレス 合意 => a Japanese baseball player Seiya Suzuki, photograph",
+    "web:鈴木誠也 カブス ホームラン 2026 => a baseball player in a Chicago Cubs uniform swinging a bat",
+    "web:鈴木誠也 カブス 入団会見 2022 => Seiya Suzuki at his Chicago Cubs introduction press conference in 2022",
+    "web:鈴木誠也 広島カープ 2021 => Seiya Suzuki in a Hiroshima Carp uniform",
+    "web:ペトコ・パーク 球場 サンディエゴ => Petco Park baseball stadium in San Diego",
+    "web:パドレス ユニフォーム 本拠地 ファン => San Diego Padres fans at Petco Park",
+    "web:松井裕樹 パドレス 投球 => Yuki Matsui pitching for the San Diego Padres",
+    "web:ダルビッシュ有 パドレス リハビリ 2026 => Yu Darvish of the San Diego Padres",
+    "web:大谷翔平 山本由伸 佐々木朗希 ドジャース 3人 => Shohei Ohtani, Yoshinobu Yamamoto and Roki Sasaki together in Dodgers uniforms",
+    "web:ドジャース パドレス 試合 ドジャースタジアム => a Dodgers vs Padres baseball game",
+    "web:鈴木誠也 クオリファイングオファー 拒否 => Seiya Suzuki in a Cubs uniform",
+    "web:MLB 労使交渉 ロックアウト 2026 => a news photo about the MLB labor talks and lockout",
+    "page:https://www.daily.co.jp/mlb/2026/11/30/0021088464.shtml",
+    "page:https://news.web.nhk/newsweb/na/nd-20261130de83507",
+    "page:https://www.chunichi.co.jp/article/1346602",
+    "page:https://www.chunichi.co.jp/article/1346902",
+    "page:https://www.tokyo-sports.co.jp/articles/-/411681",
+    "web:鈴木誠也 カブス 2026 打席 => Seiya Suzuki batting for the Cubs in 2026",
+    "web:パドレス 鈴木誠也 ニュース => a TV news image about Seiya Suzuki joining the Padres"
+  ],
+  "scenes": [
+    {
+      "label": "鈴木誠也",
+      "headline": "鈴木誠也\nパドレスと合意",
+      "lines": [
+        {"text": "鈴木誠也選手が、パドレスと5年総額およそ175億円の契約で合意したと、アメリカのメディアが伝えました。", "quote": true}
+      ]
+    }
+  ]
+}

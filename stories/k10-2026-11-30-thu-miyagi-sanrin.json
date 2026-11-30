@@ -1,0 +1,41 @@
+{
+  "channel": "k10",
+  "stage": "find",
+  "trial": true,
+  "title": "【試し・画像検索のみ】宮城の山林で2遺体、1人は不明の横浜の女子生徒（ニュース tin-tuc/ の写真さがし）",
+  "date": "2026-11-30",
+  "searches": [
+    "wiki:七ヶ宿町",
+    "wiki:柏駅",
+    "web:七ヶ宿町 山中 遺体 捜索 警察 => police officers searching a forested mountain slope in Japan, news photo",
+    "web:宮城 2遺体 七ヶ宿 現場 => police at a mountain forest site in Miyagi, news photo",
+    "web:女子高校生 誘拐 容疑者 送検 宮城 => a suspect being transported by police in Japan, news photo",
+    "web:神奈川県警 泉警察署 合同捜査本部 => the Izumi police station in Yokohama",
+    "web:神奈川県警察本部 庁舎 => the Kanagawa Prefectural Police headquarters building",
+    "web:柏駅 南口 => Kashiwa station south exit in Chiba",
+    "web:柏駅 防犯カメラ 女子高校生 ニュース => a TV news image of CCTV footage near a station",
+    "web:七ヶ宿町 山林 風景 => a mountain forest landscape in Shichikashuku Miyagi",
+    "web:大河原町 宮城 => the town of Ogawara in Miyagi",
+    "web:スマホ SNS メッセージ 手元 イメージ => close-up of hands holding a smartphone with a messaging app, photograph",
+    "web:司法解剖 遺体 搬送 警察 => police vehicles carrying remains, news photo",
+    "page:https://www.tokyo-np.co.jp/article/531771",
+    "page:https://www.chunichi.co.jp/article/1347060",
+    "page:https://373news.com/news/national/detail/2026113001001930/",
+    "page:https://www.nikkei.com/article/DGXZQOUD27BSR0X21C26A1000000/",
+    "page:https://news.yahoo.co.jp/articles/a9c10a1a6d33c89ad608a67d81c0877274303a9a",
+    "page:https://news.yahoo.co.jp/articles/7edf534f1132f58196620918f43869ee79bcab22",
+    "page:https://news.yahoo.co.jp/articles/f430b0b63a6b591d6892f73676a4a53baf66b9d1",
+    "page:https://news.ksb.co.jp/ann/article/17093141",
+    "web:宮城 山中 2遺体 女子高校生 => a TV news image about two bodies found in the mountains of Miyagi",
+    "web:規制線 山道 パトカー 宮城 => a police cordon on a mountain road with a patrol car"
+  ],
+  "scenes": [
+    {
+      "label": "宮城2遺体",
+      "headline": "宮城の山林で\n2遺体",
+      "lines": [
+        {"text": "宮城県七ヶ宿町の山林で見つかった2人の遺体のうち1人が、行方不明になっていた横浜市の高校1年の女子生徒と確認されました。", "quote": true}
+      ]
+    }
+  ]
+}
