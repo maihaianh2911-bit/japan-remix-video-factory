@@ -140,7 +140,10 @@ kind, so what a kind's chat learns is written into its section here (or its READ
   the people and the scene with the middle of every face covered ("dùng ảnh người thật, hiện trường đc nhưng che mặt
   đi, chỉ cần che phần giữa mặt, khoảng 1/2 là đc"): `python tools/mask_faces.py <pictures> --out <folder> --sheet`
   lays a mosaic on the middle half of every face it finds and says how many; a face it misses is given with `--box`;
-  look at the sheet before using the pictures. The whole list of the channels after 30/11/2026 is the first section of
+  look at the sheet before using the pictures. **The rules of both news channels, society and sports, with three
+  model scripts, were approved the same day** ("ổn, chau chuốt hơn r đẩy lên, thế là xong 2 kênh tin tức"): the
+  section "Luật 2 kênh tin tức" at the end of `tin-tuc/README.md`; it wins over the older lines about tin-tuc here and
+  there. The whole list of the channels after 30/11/2026 is the first section of
   `docs/KENH-NHAT.md` in `maihaianh2911-bit/japan-video-factory`. What follows was written before that day.
 - **`tin-tuc/` serves two channels** (owner, 29/11/2026: "Mấy kênh tin tức t nghĩ chỉ làm 1 kênh thôi, lấy đâu ra
   nhiều tin tức mà làm 2 kênh", then "Tao tưởng kênh kinh tế sẽ làm 1 kênh tin tức kinh tế hiện nay"): the economy
