@@ -112,6 +112,32 @@ colourised copy too (`web:… colorized`, `カラー化`) and prefer it when it 
 (Before 29/11/2026 the one exception was the videos that explain a style of art, owner 26/11/2026: "Cho phép m dùng
 ảnh AI", then "Ảnh AI tìm kiếm thôi, k tạo".)
 
+## The 14 channels after 30/11/2026 — the four this repo makes (start here)
+The owner went through every channel on 30/11/2026 and opens **one chat for each channel**. A chat reads the iron
+rules and the rule changes above, then **its own channel's rules only**. The whole list of the 14 channels is the
+first section of `docs/KENH-NHAT.md` in `maihaianh2911-bit/japan-video-factory`; ten of them are made in
+`japan-news-video-factory` (its `CLAUDE.md` has the same table).
+
+| # | Channel | Its rules | How a video is made | What the owner sends |
+| --- | --- | --- | --- | --- |
+| 2 | British royal family (k10) | "The rules and risks of the channel" below: the script rules of 29/11/2026 | issue `[K10] …`, the workflow (`AGENT_REMIX.md`) | a source video, or nothing (Claude proposes) |
+| 10 | Sports news | "Luật 2 kênh tin tức" at the end of `tin-tuc/README.md` | Remotion in a session (`tin-tuc/`), issue `[Tin tức] …`, `tin-tuc/scripts/publish.py` | nothing: the owner starts the chat each day |
+| 11 | Society news | the same section of `tin-tuc/README.md`; faces covered with `tools/mask_faces.py` | the same | the same |
+| 12 | Health (the signs format) | "Luật kênh sức khỏe" at the top of `health-sign5/README.md` | Remotion in a session (`health-sign5/`) | **the script**, then **the AI pictures** made from Claude's prompts |
+
+- **Not channels** (made only when the owner asks): the drawn videos (`doodle/`: four made, and the animal kind tried on
+  30/11/2026 was not taken: "ko ổn lắm"), the style-of-art videos (`gallery`), `car-tips/`, the map trials.
+- **The length is measured before a number is given**: `python tools/readings.py stories/<name>.json` for a k10 story
+  (brought here on 30/11/2026; it reads the channel's pace; on the two k10 videos still published it was 0.4 and 0.9 s
+  off). The scripts of `tin-tuc/` and `health-sign5/` are measured with the same tool of `japan-news-video-factory`
+  (a measuring story with their lines and their pace).
+- **Make every video in its chat**: `remix-busy` on the issue while working, `remix-done` at the end. Whether GitHub
+  can call a Claude task for this repo (the two secrets) was not checked on 30/11/2026; in `japan-news-video-factory` it
+  cannot (the workflow says so on the issues).
+
+The section below is the plan as it stood on 29/11/2026 with the changes of 30/11 written into it. Where it differs
+from the table above, the table wins.
+
 ## The plan of 29/11/2026: 14 channels on 9 topics — what this repo makes (owner)
 The owner moved the 14 channels onto the strongest topics for Japanese viewers of 35 and over ("Bây giờ sẽ đẩy 14 kênh
 của mình về 7 chủ đề mạnh nhất, giữ 1 kênh hoàng gia nhật và 1 kênh hoàng gia anh"). The whole plan, with the owner's
