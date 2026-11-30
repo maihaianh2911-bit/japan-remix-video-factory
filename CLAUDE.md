@@ -135,7 +135,7 @@ kind, so what a kind's chat learns is written into its section here (or its READ
   tức nghệ sĩ", then "giảm xuống 2 tin, bỏ tin chính trị"; the plan of 29/11 first said "politics and society", Claude's
   wording in another chat, corrected the same day; news about people's money counts as economy even when a party or
   the government proposes it, `tin-tuc/README.md`). Claude's reading, not the owner's words: the two news a day of
-  28/11 are one for each of the two channels. A story goes to one of the two, never both. The economy *explainer* ("why …?", "how much …?") is a third channel, made in
+  28/11 are one for each of the two channels. A story goes to one of the two, never both. The economy *explainer* ("why …?", "how much …?") was a third channel (dropped by the owner on 30/11/2026), made in
   `japan-news-video-factory`.
 - **Health** (Claude's proposal, heard by the owner, not approved): 「〜のサイン5選」 in a full video of 61–65 s with
   the voice 青山龍星; only what official guidance says (厚生労働省 and its e-ヘルスネット, the medical societies), the
