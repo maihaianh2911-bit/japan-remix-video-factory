@@ -34,7 +34,13 @@
     "web:Union flag half mast Buckingham Palace Diana funeral 1997 => the Union flag at half-mast over Buckingham Palace in 1997",
     "web:Buckingham Palace flowers Queen death September 2022 => flowers laid outside the gates of Buckingham Palace after the Queen's death in 2022",
     "web:Buckingham Palace flag half mast September 2022 Queen death => the Union flag at half-mast over Buckingham Palace in September 2022",
-    "web:Queen Elizabeth II Balmoral 2022 last photo => Queen Elizabeth II at Balmoral in 2022"
+    "web:Queen Elizabeth II Balmoral 2022 last photo => Queen Elizabeth II at Balmoral in 2022",
+    "page:https://metro.co.uk/2017/08/23/how-the-queen-broke-protocol-in-the-seven-days-after-princess-dianas-death-6870817/",
+    "page:https://www.thesun.co.uk/news/4367724/how-we-covered-a-country-in-mourning/",
+    "web:Daily Express front page 1997 Show us you care => newspaper front page with the headline Show us you care",
+    "web:The Sun front page 1997 Where is our Queen => newspaper front page with the headline Where is our Queen Where is her flag",
+    "page:https://www.thesun.co.uk/royals/19752484/only-time-queen-broke-royal-protocol/",
+    "web:Queen Elizabeth live broadcast 1997 Diana Buckingham Palace => Queen Elizabeth II speaking on live television in 1997 with crowds behind her"
   ],
   "scenes": [
     {
