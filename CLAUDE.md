@@ -122,11 +122,18 @@ kind, so what a kind's chat learns is written into its section here (or its READ
 | Topic of the plan | Here | State on 29/11/2026 |
 | --- | --- | --- |
 | British royal family (1 channel) | k10 | running |
-| The economy: the **economy news** channel | `tin-tuc/` | trial videos made, the owner has not judged them |
+| ~~The economy: the economy news channel~~ **Sports news** (since 30/11/2026) | `tin-tuc/` | new: no rules, no video yet |
 | News (1 channel): **everyday life and society**, no politics | `tin-tuc/` | trial videos made, the owner has not judged them |
 | Shōwa–Heisei nostalgia, channel B | the drawn videos, `doodle/` | three videos |
-| Health and long life (1 channel) | `health-sign5/` | **new**: a 20-second sample only, a full trial first |
+| Health and long life (1 channel) | `health-sign5/` | **confirmed on 30/11/2026**; a 20-second sample only, a full trial first |
 
+- **30/11/2026: the economy news channel is dropped, sports news takes its place** (owner: "bỏ tin kinh tế, thay bằng
+  tin nào đc nhỉ", then, of Claude's proposal: "chốt 3 kênh, 1 kênh sức khoẻ, 2 kênh tin tức về thể thao và xã hội").
+  `tin-tuc/` now serves **sports news** (the latest of 大谷翔平, baseball, sumo, figure skating, the national teams: the
+  match, the record, the moment; an athlete's love or private life belongs to the famous-people channel of
+  `japan-news-video-factory`) and **society and everyday life** (as below). Neither has its own rules yet: the next chat
+  of tin-tuc follows the owner's steps for them. The whole list of the channels after 30/11/2026 is the first section of
+  `docs/KENH-NHAT.md` in `maihaianh2911-bit/japan-video-factory`. What follows was written before that day.
 - **`tin-tuc/` serves two channels** (owner, 29/11/2026: "Mấy kênh tin tức t nghĩ chỉ làm 1 kênh thôi, lấy đâu ra
   nhiều tin tức mà làm 2 kênh", then "Tao tưởng kênh kinh tế sẽ làm 1 kênh tin tức kinh tế hiện nay"): the economy
   news of the last days (prices, the yen, taxes, wages, shares: the key figure, what happened, what it does to
@@ -137,7 +144,7 @@ kind, so what a kind's chat learns is written into its section here (or its READ
   the government proposes it, `tin-tuc/README.md`). Claude's reading, not the owner's words: the two news a day of
   28/11 are one for each of the two channels. A story goes to one of the two, never both. The economy *explainer* ("why …?", "how much …?") was a third channel (dropped by the owner on 30/11/2026), made in
   `japan-news-video-factory`.
-- **Health** (Claude's proposal, heard by the owner, not approved): 「〜のサイン5選」 in a full video of 61–65 s with
+- **Health** (confirmed as a channel by the owner on 30/11/2026: "1 kênh sức khoẻ"; Claude's proposal for how it is made, heard by the owner, not approved): 「〜のサイン5選」 in a full video of 61–65 s with
   the voice 青山龍星; only what official guidance says (厚生労働省 and its e-ヘルスネット, the medical societies), the
   sources in the caption; it ends by sending the viewer to a doctor, never a diagnosis or a cure. Wrong advice can
   hurt a viewer: where the guidance is unclear, leave it out.
