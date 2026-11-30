@@ -1,0 +1,136 @@
+{
+  "channel": "k10",
+  "issue": 29,
+  "stage": "find",
+  "title": "空っぽの旗ざお ダイアナ妃の死とエリザベス女王の5日間",
+  "date": "2026-11-30",
+  "searches": [
+    "wiki:Elizabeth II",
+    "wiki:Diana, Princess of Wales",
+    "wiki:Death of Diana, Princess of Wales",
+    "wiki:Funeral of Diana, Princess of Wales",
+    "wiki:Balmoral Castle",
+    "wiki:Buckingham Palace",
+    "wiki:Death and state funeral of Elizabeth II",
+    "file:stories/media/library/k10-2026-11-27-diana-last-call/11-11.jpg",
+    "file:stories/media/library/k10-2026-11-27-diana-last-call/10-7.jpg",
+    "file:stories/media/library/k10-2026-11-27-diana-last-call/16-10.jpg",
+    "file:stories/media/library/k10-2026-11-27-diana-last-call/9-4.jpg",
+    "web:Queen Elizabeth 1997 Diana flowers Buckingham Palace => Queen Elizabeth II in black looking at flowers left for Princess Diana in 1997",
+    "web:エリザベス女王 1997年 ダイアナ妃 献花 => Queen Elizabeth II looking at flowers for Princess Diana in 1997",
+    "web:Queen Elizabeth September 1997 Diana sad face => close-up of a sad Queen Elizabeth II in September 1997",
+    "web:Prince William Prince Harry Balmoral 1997 flowers Crathie church => Prince William and Prince Harry looking at flowers at Balmoral in 1997",
+    "web:Buckingham Palace flowers Diana 1997 => thousands of flowers outside Buckingham Palace in 1997",
+    "web:Buckingham Palace empty flagpole 1997 Diana => the empty flagpole on the roof of Buckingham Palace in 1997",
+    "web:The Sun front page 1997 Where is our Queen Where is her flag => the front page of The Sun newspaper in 1997 asking where is our Queen",
+    "web:British newspaper front pages Queen Diana 1997 Show us you care => British newspaper front pages criticising the Queen in 1997",
+    "web:Queen Prince Philip view flowers Buckingham Palace 5 September 1997 => Queen Elizabeth II and Prince Philip looking at floral tributes outside Buckingham Palace in 1997",
+    "web:Queen Elizabeth televised address Diana 5 September 1997 => Queen Elizabeth II giving a live televised address in 1997",
+    "web:エリザベス女王 テレビ演説 1997 ダイアナ => Queen Elizabeth II speaking on television in 1997",
+    "web:Princess Diana smiling with William and Harry => Princess Diana smiling with her two sons William and Harry",
+    "web:Queen bows head Diana coffin Buckingham Palace 1997 => Queen Elizabeth II bowing her head as Diana's coffin passes Buckingham Palace",
+    "web:royal family outside Buckingham Palace gates Diana funeral 1997 => the royal family standing at the Buckingham Palace gates as Diana's funeral cortege passes",
+    "web:Diana coffin gun carriage passes Buckingham Palace 1997 => Diana's coffin on a gun carriage passing Buckingham Palace",
+    "web:Union flag half mast Buckingham Palace Diana funeral 1997 => the Union flag at half-mast over Buckingham Palace in 1997",
+    "web:Buckingham Palace flowers Queen death September 2022 => flowers laid outside the gates of Buckingham Palace after the Queen's death in 2022",
+    "web:Buckingham Palace flag half mast September 2022 Queen death => the Union flag at half-mast over Buckingham Palace in September 2022",
+    "web:Queen Elizabeth II Balmoral 2022 last photo => Queen Elizabeth II at Balmoral in 2022"
+  ],
+  "scenes": [
+    {
+      "label": "国民の怒り",
+      "era": "1997年9月",
+      "headline": "怒りの矛先は\n女王に",
+      "lines": [
+        {
+          "text": "ダイアナ妃が亡くなったとき、イギリス国民の怒りは、エリザベス女王に向けられました。",
+          "quote": true
+        }
+      ]
+    },
+    {
+      "label": "バルモラル城",
+      "era": "1997年8月31日",
+      "headline": "孫のそばを\n離れなかった女王",
+      "lines": [
+        "1997年の夏、女王は、スコットランドのバルモラル城で、母を失った15歳のウィリアム王子と、12歳のハリー王子のそばを離れませんでした。"
+      ]
+    },
+    {
+      "label": "花の山",
+      "era": "1997年9月",
+      "headline": "空っぽの\n旗ざお",
+      "lines": [
+        "ロンドンの宮殿の前には、花束が山のように積まれていくのに、バッキンガム宮殿の旗ざおは、空っぽのままでした。"
+      ]
+    },
+    {
+      "label": "新聞の一面",
+      "era": "1997年9月4日",
+      "headline": "「女王は\nどこにいるのか」",
+      "lines": [
+        "新聞は書き立てます。",
+        {
+          "text": "「私たちの女王はどこにいるのか。女王の旗はどこにあるのか」。",
+          "quote": true
+        }
+      ]
+    },
+    {
+      "label": "宮殿の門",
+      "era": "1997年9月5日",
+      "headline": "門の外へ",
+      "lines": [
+        "5日後、ロンドンに戻った女王は、宮殿の門の外に出て、人々が手向けた花を見て回りました。"
+      ]
+    },
+    {
+      "label": "生放送",
+      "era": "1997年9月5日",
+      "headline": "女王として、\n祖母として",
+      "lines": [
+        "その夜、女王は生放送で、国民に語りかけます。",
+        {
+          "text": "「いま、女王として、そして祖母として、心からお話しします」。",
+          "quote": true
+        }
+      ]
+    },
+    {
+      "label": "二人の息子",
+      "era": "1997年9月5日",
+      "headline": "二人の息子への\n愛情",
+      "lines": [
+        "「彼女は、類いまれな才能に恵まれた人でした」。",
+        "「私は彼女を尊敬していました。とりわけ、二人の息子に注いだ愛情を」。"
+      ]
+    },
+    {
+      "label": "葬儀の日",
+      "era": "1997年9月6日",
+      "headline": "棺に\n頭を下げて",
+      "lines": [
+        {
+          "text": "翌日、ダイアナ妃の棺が宮殿の前を通ると、女王は門の前で、静かに頭を下げました。",
+          "say": "翌日、ダイアナ妃のひつぎが宮殿の前を通ると、女王は門の前で、静かに頭を下げました。"
+        }
+      ]
+    },
+    {
+      "label": "半旗",
+      "era": "1997年9月6日",
+      "headline": "初めての\n半旗",
+      "lines": [
+        "宮殿の上には、初めて、半旗が揚がっていました。"
+      ]
+    },
+    {
+      "label": "25年後",
+      "era": "2022年9月",
+      "headline": "25年後",
+      "lines": [
+        "25年後、女王が同じバルモラル城で亡くなると、宮殿の門の前には、今度は女王への花束が、山のように積まれていきました。"
+      ]
+    }
+  ]
+}
