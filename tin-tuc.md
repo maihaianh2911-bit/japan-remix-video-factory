@@ -5,6 +5,7 @@ video; **caption** là lời giới thiệu để đăng kèm video.
 
 Video bị xoá khỏi đây sau 14 ngày: hãy tải về sớm.
 
+- 2026-12-01 · kênh 10. Tin thể thao · **りくりゅうが流行語年間大賞、フィギュア界から20年ぶり** (1:03) · phiếu #37 — [video](tin-ryukogo/video.mp4) · [caption](tin-ryukogo/caption.txt) · [phụ đề](tin-ryukogo/subtitles.srt) · [nguồn](tin-ryukogo/credits.txt)
 - 2026-12-01 · kênh 11. Tin xã hội · **「死刑になれば母親に会える」馬喰町駅突き落とし、20歳中国人容疑者の供述** (1:02) · phiếu #35 — [video](tin-bakurocho2/video.mp4) · [caption](tin-bakurocho2/caption.txt) · [phụ đề](tin-bakurocho2/subtitles.srt) · [nguồn](tin-bakurocho2/credits.txt)
 - 2026-12-01 · kênh 11. Tin xã hội · **馬喰町駅で19歳女子大学生が突き落とされ死亡　男「ホームドアのない駅を選んだ」** (1:04) · phiếu #33 — [video](tin-bakurocho/video.mp4) · [caption](tin-bakurocho/caption.txt) · [phụ đề](tin-bakurocho/subtitles.srt) · [nguồn](tin-bakurocho/credits.txt)
 - 2026-12-01 · kênh 10. Tin thể thao · **佐藤輝明がカブス入団会見、背番号はまだ空欄** (1:02) · phiếu #34 — [video](tin-satocubs/video.mp4) · [caption](tin-satocubs/caption.txt) · [phụ đề](tin-satocubs/subtitles.srt) · [nguồn](tin-satocubs/credits.txt)
