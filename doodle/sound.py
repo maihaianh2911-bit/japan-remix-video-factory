@@ -55,7 +55,8 @@ def loudness(path, seconds):
     """Integrated loudness (LUFS) of the first `seconds` of a file."""
     done = subprocess.run(["ffmpeg", "-hide_banner", "-t", str(seconds), "-i", str(path), "-af",
                            "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True)
-    return float(json.loads(done.stderr[done.stderr.rindex("{"):])["input_i"])
+    # the JSON block only: newer ffmpeg builds (11/2026) print a stats line after it
+    return float(json.loads(done.stderr[done.stderr.rindex("{"):done.stderr.rindex("}") + 1])["input_i"])
 
 
 def srt_time(seconds):
