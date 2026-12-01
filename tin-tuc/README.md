@@ -33,6 +33,7 @@ ngày, Claude đi đủ danh sách này rồi mới đề xuất, không tìm th
 | `daisanshi` | 第3子生まれたら1000万円 (自民提言) | 66 s | テレ朝/ABEMA 27–28/11/2026, 人口動態統計 2025 |
 | `bakurocho` | 馬喰町駅で19歳女子大学生が突き落とされ死亡 (kênh 11, #33; bản 2: cảnh quay ở trên, tiêu đề dưới) | 64 s | 毎日, 朝日, 時事, テレ朝, TBS, 産経 30/11–1/12/2026 |
 | `satocubs` | 佐藤輝明がカブス入団会見、背番号はまだ空欄 (kênh 10, #34) | 63 s | báo thể thao 27/11–1/12/2026 |
+| `ryukogo` | りくりゅうが流行語年間大賞、フィギュア界から20年ぶり (kênh 10, #37; khung `ClipFrame`) | 63 s | 報知, スポニチ, ANN, 東スポ, 時事 1/12/2026 |
 | `bakurocho2` | 「死刑になれば母親に会える」馬喰町駅突き落とし、20歳中国人容疑者の供述 (kênh 11, #35) | 62 s | 産経, 読売, FNN, 集英社オンライン, ポストセブン 1/12/2026 |
 
 Mỗi video: `stories/<tên>/story.json` (lời đọc, nhạc, tiếng động), `caption.txt`, `music/`; ảnh trong
@@ -117,7 +118,10 @@ thử của video 佐藤輝明: "kiểu 2 ổn đấy", rồi "luôn mở kiểu
 - **tem đỏ** con số chính của tin (「6年190億円」) ở chân ảnh từ khung hình đầu, tem thứ hai (đen) khi giọng đọc tới chữ
   của nó; ảnh hook đứng tới khoảng giây thứ 5, rồi tới ảnh thật của sự kiện;
 - caption có dòng ※ nói ảnh đầu là ảnh ghép (「※冒頭の画像は、…の写真と…の写真を合成したものです。」).
-Video đầu tiên làm theo kiểu này: `satocubs` (phiếu #34).
+Video đầu tiên làm theo kiểu này: `satocubs` (phiếu #34). **Khung**: tin thể thao dùng được cả khung mẩu báo (`NewsFrame`, `satocubs`) và khung hình trên – tiêu đề dưới
+của tin xã hội (`ClipFrame` với `tag="スポーツ"`, `ryukogo`; chủ kênh, 2/12/2026: "dùng khung mới của kênh tin xã hội ấy");
+ảnh hook cho `ClipFrame` làm ngang: `hook.py … --size 1620x1143`, chừa khoảng trên đầu (`--top 0.12`). Ảnh dọc (một người
+nâng người kia) để trong khung ngang thì mất mặt: lấy ảnh ngang.
 
 **Ba kịch bản mẫu ngày 30/11/2026** (chưa dựng; danh tính và công bố chính thức phải kiểm tra lại trước khi dựng):
 - 宮城の山林で2遺体 (xã hội, khoảng 64 giây): 横浜市の高校1年の女子生徒が行方不明になっている事件で、誘拐の疑いで逮捕

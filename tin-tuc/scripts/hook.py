@@ -1,15 +1,16 @@
 """The hook picture of a sports video (kênh 10): a fitting sports background + the person of the news, cut out.
 
     python tin-tuc/scripts/hook.py <background.jpg> <person.jpg> <out.jpg> [--crop x0,y0,x1,y1] [--height 0.96]
-                                   [--x R|0.5] [--top 0.05] [--dim 0.95] [--cut <person.png>]
+                                   [--x R|0.5] [--top 0.05] [--dim 0.95] [--size 1240x1200] [--parts 1] [--cut <person.png>]
 
 Owner, 1/12/2026, of three trials on 佐藤輝明 (`stories/satocubs`): "kiểu 2 ổn đấy", then "luôn mở kiểu này". The person
 is cut out of a press photograph (rembg, model `isnet-general-use`, 179 MB from GitHub the first time:
 `pip install rembg`), only the largest part of the mask is kept, the edges where the photograph itself cut the body
 (its left, right or bottom border) fade out, and a thin white edge and a soft shadow lift the person off the
 background. The background (a stadium, a rink, a ring: the place of the news) is cut to `--crop` (fractions of the
-picture), lightly blurred and dimmed (`--dim`). The picture is 1240×1200, the shape of the clipping card of the news
-frame (`Clipping` in `src/kit.tsx`). `--height` is the person's height as a part of the picture, `--x` the centre of
+picture), lightly blurred and dimmed (`--dim`). The picture is 1240×1200 by default, the shape of the clipping card
+of the news frame (`Clipping` in `src/kit.tsx`); `--size 1620x1143` gives the shape of the footage of the other frame
+(`ClipFrame` in `src/clipframe.tsx`, 1080×762). `--parts 2` keeps two people who do not touch in the photograph. `--height` is the person's height as a part of the picture, `--x` the centre of
 the person (or `R`: against the right edge), `--top` where the head starts. Keep the face in the upper half and clear
 of the red stamp at the foot. `--cut` saves the cut-out too (a transparent PNG), to try other layouts quickly.
 """
@@ -19,16 +20,17 @@ import cv2
 import numpy as np
 from PIL import Image, ImageEnhance, ImageFilter
 
-W, H = 1240, 1200
+W, H = 1240, 1200   # --size changes them
 
 
-def cut_out(photo):
+def cut_out(photo, parts=1):
     from rembg import new_session, remove
     rgba = np.array(remove(photo, session=new_session("isnet-general-use")))
     alpha = rgba[:, :, 3].astype(np.float32) / 255
     count, labels, stats, _ = cv2.connectedComponentsWithStats((alpha > 0.5).astype(np.uint8))
     if count > 1:   # the person, without stray bits of the backdrop
-        main = (labels == 1 + np.argmax(stats[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
+        biggest = 1 + np.argsort(stats[1:, cv2.CC_STAT_AREA])[::-1][:parts]
+        main = np.isin(labels, biggest).astype(np.uint8)
         alpha *= cv2.dilate(main, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
     return np.array(photo), cv2.GaussianBlur(alpha, (3, 3), 0)
 
@@ -43,8 +45,12 @@ def main():
     parser.add_argument("--x", default="R")
     parser.add_argument("--top", type=float, default=0.05)
     parser.add_argument("--dim", type=float, default=0.95)
+    parser.add_argument("--size", default="1240x1200")
+    parser.add_argument("--parts", type=int, default=1)
     parser.add_argument("--cut")
     args = parser.parse_args()
+    global W, H
+    W, H = map(int, args.size.lower().split("x"))
 
     x0, y0, x1, y1 = map(float, args.crop.split(","))
     bg = Image.open(args.background).convert("RGB")
@@ -53,7 +59,7 @@ def main():
     bg = ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(1.6))).enhance(args.dim)
     canvas = np.array(bg).astype(np.float32)
 
-    rgb, alpha = cut_out(Image.open(args.person).convert("RGB"))
+    rgb, alpha = cut_out(Image.open(args.person).convert("RGB"), args.parts)
     if args.cut:
         Image.fromarray(np.dstack([rgb, (alpha * 255).astype(np.uint8)]), "RGBA").save(args.cut)
     ph, pw = alpha.shape

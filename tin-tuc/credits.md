@@ -131,3 +131,29 @@ Kênh 11 (Tin xã hội), phiếu #35. Khung chung `src/clipframe.tsx` (cảnh q
 | `bakurocho/keishicho.jpg` | 4-1 | 2499×1845 | https://commons.wikimedia.org/wiki/File:Keishicho.jpg (CC BY-SA 3.0) |
 
 Nhạc: Erik Satie, Gymnopédie No.1, Wikimedia Commons, Public domain (file của `ijime`).
+
+## 「りくりゅうが流行語年間大賞、フィギュア界から20年ぶり」 (`stories/ryukogo`)
+
+Kênh 10. Tin thể thao, phiếu #37. Khung `ClipFrame` (hình ở trên, tiêu đề dưới), chỉ ảnh tĩnh. Tìm trong phiên chat bằng
+`web_search` / `page_pictures` của `news/find.py`. Ảnh web: không rõ giấy phép, ghi tên trang.
+Ảnh hook `hook.jpg` là ảnh ghép: hai người ở lễ trao giải tách nền (rembg `isnet-general-use`, ảnh của サンスポ) đặt lên
+ảnh sân Milano Ice Skating Arena (`tin-tuc/scripts/hook.py --size 1620x1143`).
+
+| File | Pick | Cỡ | Trang |
+| --- | --- | --- | --- |
+| `ryukogo/hook.jpg` | ghép | 1620×1143 | https://www.sanspo.com/article/20261201-2O6FYBZ7FFBZNGYITNYK7FIBD4/ ・ https://news.airbnb.com/unveiling-26-olympian-and-paralympian-experiences-for-milano-cortina-2026 |
+| `ryukogo/kaijo.jpg` | web | 1200×800 | https://encount.press/archives/1108057/ |
+| `ryukogo/inabauer.jpg` | web | 1200×828 | https://jmagazine.myjcom.jp/category/sports/post001655/ (資料写真) |
+| `ryukogo/pose.jpg` | web | 1800×1525 | https://www.sanspo.com/article/20261201-2O6FYBZ7FFBZNGYITNYK7FIBD4/ |
+| `ryukogo/free.jpg` | web | 1200×800 | https://www.chunichi.co.jp/article/1210247 |
+| `ryukogo/kisscry.jpg` | web | 1800×938 | https://figureskatersonline.com/news/2026/02/17/miura-and-kihara-rise-from-fifth-place-with-record-free-skate-to-win-japans-first-olympic-pairs-gold-medal/ |
+| `ryukogo/medal.jpg` | web | 1800×1200 | https://x.com/i/trending/2127632191538487485 |
+| `ryukogo/intai.jpg` | web | 1800×1267 | https://www.sanspo.com/article/20260428-TQ2EJVDEQVPL3OR3Z6FWKYYGJ4/ |
+| `ryukogo/speech.jpg` | web | 996×1200 | https://news.yahoo.co.jp/articles/3c5628a22fefc4d19964ffca98b6a4f54ecfd5a9 |
+| `ryukogo/early.jpg` | web | 1200×796 | https://number.bunshun.jp/articles/-/870298 (資料写真) |
+| `ryukogo/hug.jpg` | web | 1200×934 | https://www.chunichi.co.jp/article/1347291 |
+| `ryukogo/laugh.jpg` | web | 1200×871 | https://article.auone.jp/3d42b9a3-579d-4116-97fd-9ce3d2d2443b |
+| `ryukogo/top10.jpg` | web | 1200×771 | https://www.sankei.com/article/20261201-6F3S4MASURINVISMCWTKWBQOIM/ |
+| `ryukogo/spiral.jpg` | web | 1800×1200 | https://sports.inquirer.net/663319/japan-hails-new-chapter-with-first-olympic-pairs-skating-gold |
+
+Nhạc: Claude Debussy, 2nd Arabesque (JMC, Han), Wikimedia Commons, CC BY-SA 4.0 (file của `hounichi`).
