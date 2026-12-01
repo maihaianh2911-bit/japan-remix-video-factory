@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile } from 'remotion';
 import { SafeAreaGuide } from './components/SafeFrame';
 import { SceneTransition } from './components/SceneTransition';
 import { useFonts } from './fonts';
+import { CardScene } from './scenes/CardScene';
 import { CheckScene } from './scenes/CheckScene';
 import { HookScene } from './scenes/HookScene';
 import { SignScene } from './scenes/SignScene';
@@ -27,6 +28,8 @@ const renderScene = (scene: Scene, script: VideoScript, durationInFrames: number
       return <SignScene scene={scene} script={script} durationInFrames={durationInFrames} />;
     case 'check':
       return <CheckScene scene={scene} script={script} durationInFrames={durationInFrames} />;
+    case 'card':
+      return <CardScene scene={scene} durationInFrames={durationInFrames} />;
   }
 };
 
@@ -36,7 +39,7 @@ const allText = (script: VideoScript): string =>
     script.source,
     'サイン0123456789',
     ...script.scenes.flatMap((s) => [
-      s.headline,
+      s.type === 'card' ? s.subs.map((line) => line.text).join('') : s.headline,
       s.type === 'title' ? s.sub : '',
       ...(s.type === 'sign' ? s.explain.map((p) => p.text) : []),
       ...(s.type === 'check' ? [...s.items.map((p) => p.text), '✓'] : []),

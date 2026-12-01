@@ -92,6 +92,19 @@ export const resolve = (input: ScriptInput): VideoScript => {
           headline: scene.headline,
           items: timed(scene.items, scene.lines, start + 0.8, end),
         };
+      case 'card':
+        return {
+          ...base,
+          type: 'card',
+          keywords: scene.keywords,
+          subs:
+            scene.subs ??
+            (scene.lines ?? []).map((index) => {
+              const line = timing.lines[index];
+              if (!line) throw new Error(`scene "${scene.id}": line ${index} is not in src/timing.json`);
+              return { text: line.text, start: line.start, chars: line.chars };
+            }),
+        };
     }
   });
   return { ...input, scenes };

@@ -1,12 +1,17 @@
 import React from 'react';
-import { Composition } from 'remotion';
-import { script } from './script';
+import { Composition, getInputProps } from 'remotion';
 import { theme } from './theme';
 import { resolve } from './timeline';
 import { Video, type VideoProps } from './Video';
+import { DEFAULT_VIDEO, videos } from './videos';
+
+/** Video được chọn (scripts/build.sh truyền `--props '{"video":"<tên>"}'`) */
+const name = String((getInputProps() as { video?: string }).video ?? DEFAULT_VIDEO);
+const chosen = videos[name];
+if (!chosen) throw new Error(`no video "${name}" in src/videos/index.ts (${Object.keys(videos).join(', ')})`);
 
 /** Kịch bản với đủ mốc thời gian (lấy từ giọng đọc) */
-const timed = resolve(script);
+const timed = resolve(chosen);
 const totalSeconds = timed.scenes[timed.scenes.length - 1].end;
 
 export const Root: React.FC = () => {

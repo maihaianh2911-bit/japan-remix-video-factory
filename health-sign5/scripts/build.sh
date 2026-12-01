@@ -10,6 +10,8 @@ cd "$(dirname "$0")/.."
 NAME=${1:?tên video: thư mục trong stories/}
 STORY=health-sign5/stories/$NAME
 FLAGS=${REMOTION_FLAGS:-"--browser-executable=/usr/bin/google-chrome --chrome-mode=chrome-for-testing"}
+# the video of src/videos/index.ts with the same name as the story folder
+PROPS="{\"video\":\"$NAME\"}"
 if [ "${VOICE:-1}" = "1" ]; then (cd .. && python3 -m doodle.voice "$STORY"); fi
 cp "stories/$NAME/out/timing.json" src/timing.json
 npx tsc --noEmit
@@ -22,7 +24,7 @@ print(" ".join(f"{line['start'] + (line['end'] - line['start']) * 0.8:.2f}" for 
 PY
   for sec in $(cat out/stills/.seconds); do
     frame=$(python3 -c "print(int(round($sec*30)))")
-    npx remotion still Video "out/stills/s_$(printf '%06.2f' "$sec").png" --frame="$frame" $FLAGS --log=error >/dev/null
+    npx remotion still Video "out/stills/s_$(printf '%06.2f' "$sec").png" --frame="$frame" --props="$PROPS" $FLAGS --log=error >/dev/null
   done
   python3 - <<'PY'
 from PIL import Image, ImageDraw
@@ -36,5 +38,5 @@ sheet.save("out/stills/sheet.jpg", quality=85); print(len(files), "frames → he
 PY
   exit 0
 fi
-npx remotion render Video "stories/$NAME/out/picture.mp4" --muted --concurrency=2 $FLAGS --log=error
+npx remotion render Video "stories/$NAME/out/picture.mp4" --muted --concurrency=2 --props="$PROPS" $FLAGS --log=error
 (cd .. && python3 -m doodle.sound "$STORY")

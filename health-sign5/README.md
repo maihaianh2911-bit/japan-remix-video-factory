@@ -73,19 +73,39 @@ VOICE=0 bash scripts/build.sh <tên>                   # dựng hình + ghép ti
 - **Lời đọc**: `stories/<tên>/story.json` (như `stories/suimin-thu/`): `lines` = từng câu (`{"text", "say"?, "end"?}`;
   `"end": true` ở câu cuối mỗi cảnh cho quãng nghỉ dài hơn), `voice` 青山龍星, `pace`, `music` (không bắt buộc),
   `"trial": true` cho bản thử dưới 61 giây. Đo độ dài trước bằng `tools/readings.py` của `japan-news-video-factory`.
-- **Cảnh**: `src/script.ts`. Mỗi cảnh ghi `lines: [số thứ tự các câu của nó]`; **không ghi mốc thời gian**:
+- **Cảnh**: từ 01/12/2026 mỗi video một file `src/videos/<tên>.ts` (tên trùng thư mục `stories/<tên>/`), khai trong
+  `src/videos/index.ts`; `scripts/build.sh <tên>` chọn video đó (`--props '{"video":"<tên>"}'`), không ghi thì là bản thử
+  `suimin-thu`. `src/script.ts` chỉ còn các kiểu cảnh. Mỗi cảnh ghi `lines: [số thứ tự các câu của nó]`; **không ghi mốc thời gian**:
   `src/timeline.ts` lấy giờ thật từ giọng đọc (`src/timing.json`, `scripts/build.sh` chép vào). Chữ chính, dòng phụ,
   từng cụm giải thích, từng mục ✔ hiện đúng lúc chữ đó được đọc, nên **chữ trên màn hình phải có nguyên văn trong câu
   đọc** (không có thì chia đều trong cảnh).
 - **Nhiều ảnh một cảnh**: `image` rồi `images: [{ src, position?, zoom? }, …]`, chia đều thời gian của cảnh, ảnh sau mờ
   dần đè lên ảnh trước (mỗi ảnh nên đứng 2–3 giây). Ảnh chủ kênh gửi chép vào `public/images/<tên>/<số>.jpg`.
 - **Các kiểu cảnh**: `hook`, `title` (cũng dùng làm cảnh kết: chữ chính + dòng lời khuyên đi khám trên nền vàng),
-  `sign` (huy hiệu サインN, `totalSigns` = số chấm), `check` (bảng ✔ nhắc lại các dấu hiệu).
+  `sign` (huy hiệu サインN, `totalSigns` = số chấm), `check` (bảng ✔ nhắc lại các dấu hiệu), và từ 01/12/2026 `card`:
+  một tranh vuông đã có sẵn chữ (tiêu đề + chú thích, chủ kênh làm) hiện nguyên vẹn ở giữa (870 px, trong vùng an toàn),
+  trên nền mờ tối của chính nó, câu đọc chạy bên dưới làm phụ đề (64 px, mờ rồi sáng lên đúng lúc từng chữ được đọc,
+  `keywords` tô vàng, chỉ xuống dòng giữa hai cụm từ nhờ BudouX). Dùng khi tranh có chữ của nó, như video gốc kiểu
+  "bác sĩ + tranh minh họa" chủ kênh gửi.
 - `scripts/build.sh` dựng hình không tiếng rồi `python -m doodle.sound` ghép giọng, nhạc và viết `subtitles.srt`,
   `cover.jpg` (tiếng pop/whoosh trong `src/` chỉ nghe khi xem bằng `npm run studio`; muốn có trong video thì ghi
   `"sounds"` trong `story.json` như `tin-tuc/`).
 - Đã thử ngày 30/11/2026 với `suimin-thu` (2 dấu hiệu + bảng ✔ + cảnh kết, 26,4 giây): chạy trọn từ giọng đọc đến
   `video.mp4`. Chưa có: nhân vật bác sĩ (một ảnh chủ kênh tạo, dùng như ảnh của cảnh kết), khung chưa được chủ kênh duyệt.
+
+### Các video đã làm
+- **01/12/2026 `earthing`** (issue #36, 「最強の炎症止めは足の下に？アーシングの真相」): chủ kênh gửi một video TikTok tiếng Việt
+  ("Tiếp đất là giải pháp chống viêm mạnh nhất", không có tiếng, chữ chạy từng từ) cùng **14 tranh tiếng Nhật chủ kênh đã
+  làm bằng ChatGPT từ tranh của video gốc** (vuông 1254 px, có tiêu đề và chú thích; Claude đọc từng chữ, đều đúng), rồi
+  tranh 15 (bác sĩ xem bàn chân, theo lời nhắc của Claude). Tranh có chữ nên dựng bằng kiểu cảnh `card`, mỗi tranh một câu.
+  Kịch bản: bản đầu của Claude giảng giải từng ý một cách dè dặt, chủ kênh: "kịch bản của m ko còn gì hay nữa rồi"; bản
+  thứ hai giữ các nhịp gây tò mò của video gốc (thuốc dưới chân, thủ phạm là đôi giày, gốc tự do cướp electron, mặt đất
+  mang điện âm, ảnh nhiệt đỏ thành xanh, hồng cầu tách nhau), kể điều chưa chứng minh là "người ta nói / có báo cáo", chỉ
+  hai câu lật (chỉ nhìn màu thì chưa nói được; nghiên cứu chỉ 10 người), kết bằng câu hỏi bỏ ngỏ và lời khuyên (người
+  tiểu đường đừng đi chân trần, đau sưng kéo dài thì đi khám); chủ kênh: "ok ổn hơn r, dựng đi". Bỏ các ý sai của video
+  gốc ("họ muốn bạn dùng thuốc tây", "gốc tự do mang điện dương", "thiếu điện làm máu đặc"). Giọng 62,9 giây, tốc độ 1,2,
+  nhạc sáo trúc của chủ kênh (`music/k10-sao-truc.mp3`, 0,7). Cùng ngày, một video về 金縛り (bóng đè) đang chờ chủ kênh
+  làm ảnh: kịch bản 63,8 giây đã gửi trong chat, chưa chốt.
 
 ## Chạy
 
@@ -119,6 +139,9 @@ npx remotion render Intro out/intro.mp4 --codec=h264 --crf=18 $REMOTION_FLAGS
 | `scripts/use-picks.mjs` | Chép ảnh đã chọn vào `public/images/` và ghi `credits.md` |
 
 ## Đổi chủ đề: chỉ sửa `src/script.ts` và thay ảnh
+
+*(Từ 01/12/2026: kịch bản của mỗi video ở `src/videos/<tên>.ts`, xem "Dựng một video"; phần dưới đây là cách của bản
+thử 27/11, các khóa của cảnh vẫn như vậy.)*
 
 1. **Sửa `src/script.ts`.** Mỗi cảnh là một mục trong `scenes`:
    - `headline`: chữ chính. `{từ khóa}` = tô vàng, `\n` = xuống dòng (tự ngắt dòng cho đẹp, mỗi dòng khoảng 5–8 chữ).

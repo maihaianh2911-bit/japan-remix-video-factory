@@ -1,6 +1,7 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  KỊCH BẢN VIDEO — đổi chủ đề thì CHỈ sửa file này + thay ảnh.
+ *  CÁC KIỂU CẢNH CỦA KỊCH BẢN. Kịch bản của từng video nằm ở src/videos/<tên>.ts (từ 01/12/2026),
+ *  tên trùng thư mục stories/<tên>/, khai trong src/videos/index.ts; scripts/build.sh <tên> chọn video.
  * ─────────────────────────────────────────────────────────────
  *
  * Quy ước viết chữ trên màn hình:
@@ -93,7 +94,21 @@ export type CheckScene = SceneBase & {
   items: CheckItem[];
 };
 
-export type Scene = HookScene | TitleScene | SignScene | CheckScene;
+/** Một câu đọc của cảnh tranh, với giờ thật của từng chữ (src/timing.json). */
+export type SubLine = { text: string; start: number; chars: number[][] };
+
+/**
+ * Cảnh tranh (từ 01/12/2026, video アーシング): một tranh vuông có sẵn chữ (tiêu đề + chú thích do chủ kênh làm)
+ * hiện nguyên vẹn ở giữa, trên nền mờ của chính nó; câu đọc chạy bên dưới làm phụ đề, sáng dần đúng lúc được đọc.
+ */
+export type CardScene = SceneBase & {
+  type: 'card';
+  /** Những cụm trong câu đọc tô vàng khi được đọc */
+  keywords?: string[];
+  subs: SubLine[];
+};
+
+export type Scene = HookScene | TitleScene | SignScene | CheckScene | CardScene;
 
 type Opt<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
 type Loose<T extends SceneBase> = Opt<T, 'start' | 'end' | 'narration'>;
@@ -102,7 +117,8 @@ export type SceneInput =
   | Loose<HookScene>
   | Opt<Loose<TitleScene>, 'subAt'>
   | (Omit<Loose<SignScene>, 'explain'> & { explain: Opt<ExplainPhrase, 'at'>[] })
-  | (Omit<Loose<CheckScene>, 'items'> & { items: Opt<CheckItem, 'at'>[] });
+  | (Omit<Loose<CheckScene>, 'items'> & { items: Opt<CheckItem, 'at'>[] })
+  | Opt<Loose<CardScene>, 'subs'>;
 
 export type VideoScript = {
   /** Số dấu hiệu của cả video (số chấm tiến độ) */
@@ -121,78 +137,3 @@ export type VideoScript = {
 };
 
 export type ScriptInput = Omit<VideoScript, 'scenes'> & { scenes: SceneInput[] };
-
-export const script: ScriptInput = {
-  totalSigns: 2,
-  source: '出典:厚生労働省「健康づくりのための睡眠ガイド2023」',
-  voiceFile: null,
-  voiceVolume: 1,
-  sfxVolume: 0.55,
-
-  scenes: [
-    {
-      type: 'hook',
-      id: 'hook',
-      lines: [0],
-      image: 'images/hook.jpg',
-      imageQuery: ['web:pexels asian woman tired rubbing eyes => an Asian woman rubbing her tired eyes, photograph'],
-      imagePosition: '50% 100%',
-      imageZoom: 1.15,
-      headline: 'その眠気、\n{ただの疲れ}\nじゃないかも…?',
-    },
-    {
-      type: 'title',
-      id: 'title',
-      lines: [1, 2],
-      image: 'images/title.jpg',
-      imageQuery: ['web:眠れない 夜 ベッド 女性 フリー写真素材 => an Asian woman lying awake in bed at night, photograph'],
-      imagePosition: '50% 100%',
-      imageZoom: 1.18,
-      headline: '{睡眠不足}の\nサイン',
-      sub: 'あなたはいくつ当てはまる?',
-    },
-    {
-      type: 'sign',
-      id: 'sign1',
-      number: 1,
-      lines: [3, 4, 5],
-      image: 'images/sign1.jpg',
-      images: [{ src: 'images/title.jpg', position: '50% 100%', zoom: 1.18 }],
-      imageQuery: ['web:pexels asian woman sleeping in bed morning sunlight => an Asian person sleeping in bed in a bright sunlit bedroom, photograph'],
-      imagePosition: '50% 30%',
-      headline: '休日に{長く}\n{寝て}しまう',
-      explain: [{ text: 'この“寝だめ”は、\n' }, { text: '慢性的な睡眠不足の' }, { text: 'サイン' }],
-    },
-    {
-      type: 'sign',
-      id: 'sign2',
-      number: 2,
-      lines: [6, 7, 8],
-      image: 'images/sign2.jpg',
-      imageQuery: ['web:pexels asian office worker sleepy at desk laptop => an Asian office worker dozing at a desk with a laptop, photograph'],
-      imagePosition: '50% 35%',
-      headline: '日中に{強い}\n{眠気}がある',
-      explain: [{ text: '強い眠気が続くときは\n' }, { text: '医療機関に相談を' }],
-    },
-    {
-      type: 'check',
-      id: 'check',
-      lines: [9, 10],
-      image: 'images/hook.jpg',
-      imagePosition: '50% 100%',
-      imageZoom: 1.15,
-      headline: 'あなたは{いくつ}?',
-      items: [{ text: '休日の寝だめ' }, { text: '日中の強い眠気' }],
-    },
-    {
-      type: 'title',
-      id: 'ending',
-      lines: [11],
-      image: 'images/sign1.jpg',
-      imagePosition: '50% 30%',
-      headline: '続くときは\n{早めに相談}を',
-      sub: '医療機関に相談してください',
-    },
-  ],
-};
-

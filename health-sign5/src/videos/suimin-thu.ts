@@ -1,0 +1,77 @@
+/** Bản thử 30/11/2026 (stories/suimin-thu): 2 dấu hiệu thiếu ngủ + bảng ✔ + cảnh kết. */
+import type { ScriptInput } from '../script';
+
+export const script: ScriptInput = {
+  totalSigns: 2,
+  source: '出典:厚生労働省「健康づくりのための睡眠ガイド2023」',
+  voiceFile: null,
+  voiceVolume: 1,
+  sfxVolume: 0.55,
+
+  scenes: [
+    {
+      type: 'hook',
+      id: 'hook',
+      lines: [0],
+      image: 'images/hook.jpg',
+      imageQuery: ['web:pexels asian woman tired rubbing eyes => an Asian woman rubbing her tired eyes, photograph'],
+      imagePosition: '50% 100%',
+      imageZoom: 1.15,
+      headline: 'その眠気、\n{ただの疲れ}\nじゃないかも…?',
+    },
+    {
+      type: 'title',
+      id: 'title',
+      lines: [1, 2],
+      image: 'images/title.jpg',
+      imageQuery: ['web:眠れない 夜 ベッド 女性 フリー写真素材 => an Asian woman lying awake in bed at night, photograph'],
+      imagePosition: '50% 100%',
+      imageZoom: 1.18,
+      headline: '{睡眠不足}の\nサイン',
+      sub: 'あなたはいくつ当てはまる?',
+    },
+    {
+      type: 'sign',
+      id: 'sign1',
+      number: 1,
+      lines: [3, 4, 5],
+      image: 'images/sign1.jpg',
+      images: [{ src: 'images/title.jpg', position: '50% 100%', zoom: 1.18 }],
+      imageQuery: ['web:pexels asian woman sleeping in bed morning sunlight => an Asian person sleeping in bed in a bright sunlit bedroom, photograph'],
+      imagePosition: '50% 30%',
+      headline: '休日に{長く}\n{寝て}しまう',
+      explain: [{ text: 'この“寝だめ”は、\n' }, { text: '慢性的な睡眠不足の' }, { text: 'サイン' }],
+    },
+    {
+      type: 'sign',
+      id: 'sign2',
+      number: 2,
+      lines: [6, 7, 8],
+      image: 'images/sign2.jpg',
+      imageQuery: ['web:pexels asian office worker sleepy at desk laptop => an Asian office worker dozing at a desk with a laptop, photograph'],
+      imagePosition: '50% 35%',
+      headline: '日中に{強い}\n{眠気}がある',
+      explain: [{ text: '強い眠気が続くときは\n' }, { text: '医療機関に相談を' }],
+    },
+    {
+      type: 'check',
+      id: 'check',
+      lines: [9, 10],
+      image: 'images/hook.jpg',
+      imagePosition: '50% 100%',
+      imageZoom: 1.15,
+      headline: 'あなたは{いくつ}?',
+      items: [{ text: '休日の寝だめ' }, { text: '日中の強い眠気' }],
+    },
+    {
+      type: 'title',
+      id: 'ending',
+      lines: [11],
+      image: 'images/sign1.jpg',
+      imagePosition: '50% 30%',
+      headline: '続くときは\n{早めに相談}を',
+      sub: '医療機関に相談してください',
+    },
+  ],
+};
+
