@@ -39,4 +39,11 @@ PY
   exit 0
 fi
 npx remotion render Video "stories/$NAME/out/picture.mp4" --muted --concurrency=2 --props="$PROPS" $FLAGS --log=error
+# GitHub refuses a file over 100 MB: a picture over 80 MB (the detailed pictures of 01/12/2026 came out at 151 MB) is
+# encoded again with its bitrate capped (10 Mbit/s: about 80 MB a minute at most, still sharp on a phone)
+PIC="stories/$NAME/out/picture.mp4"
+if [ "$(stat -c %s "$PIC")" -gt 80000000 ]; then
+  ffmpeg -v error -y -i "$PIC" -c:v libx264 -preset slow -crf 20 -maxrate 10M -bufsize 20M -pix_fmt yuv420p -an "$PIC.small.mp4"
+  mv "$PIC.small.mp4" "$PIC"
+fi
 (cd .. && python3 -m doodle.sound "$STORY")
