@@ -48,7 +48,7 @@ export const Ryukogo: React.FC = () => (
     <ClipFrame time={time} shots={SHOTS} foot="" clips={{}} headline={HEADLINE} sources={SOURCES} hot={HOT} date="2026年12月2日" tag="スポーツ" />
     {/* tem: con số chính từ khung hình đầu, rồi theo giọng đọc */}
     <Sequence from={0} durationInFrames={F(at(0, '年間大賞'))} layout="none">
-      <Stamp text="年間大賞" x={40} y={V.y + 470} size={92} angle={-6} />
+      <Stamp text="年間大賞" x={40} y={V.y + 180} size={92} angle={-6} />
     </Sequence>
     <Sequence from={F(at(1, '20年ぶり'))} durationInFrames={F(s(2) - at(1, '20年ぶり'))} layout="none">
       <Stamp text="20年ぶり" x={600} y={V.y + 470} size={92} angle={6} />
