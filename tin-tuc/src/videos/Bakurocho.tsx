@@ -1,13 +1,10 @@
 // JR馬喰町駅で19歳女子大学生が突き落とされ死亡（2026年11月30日夕方）— kênh 11 Tin xã hội, phiếu #33.
 //
-// Bản 2 (chủ kênh, 1/12/2026, gửi một video tiếng Việt về cùng vụ: "làm như thế này đc ko, chuyển thành khung nhật, che
-// tên kênh đi", chọn "giữ bố cục, đổi sang Nhật", rồi "cho màu đậm hơn, và cái phần khung xanh đổi thành của mình nhé,
-// vẫn giữ bố cục đấy"): cảnh quay chuyển động chạy ở trên (1080×762, như video nguồn), tiêu đề to đứng yên ở dưới,
-// nhưng là khung của mình: đầu bản tin đen, giấy kem, chữ đen đỏ của 「数字で読むニュース」. Cảnh quay lấy từ video
-// chủ kênh gửi (public/clips/bakurocho/foot.mp4: cắt vùng hình, xoá chữ TruongThonJP bằng delogo, màu đậm hơn); nhãn
-// địa điểm ở góc trên phải phủ đúng chỗ chữ ấy. Chỉ dùng các đoạn không thấy mặt người (sân ga, tàu, biển ga, lưng
-// cảnh sát, chân người đi); không dùng đoạn phóng viên, ảnh chụp bài báo, đoạn có chữ 「20代くらいの女性」.
-// Bản 1 (khung mẩu báo, ảnh tĩnh) nằm trong lịch sử git. Không nêu tên nạn nhân và nghi phạm.
+// Bản 2 (chủ kênh, 1/12/2026): cảnh quay chuyển động chạy ở trên (1080×762), tiêu đề to đứng yên ở dưới, khung của
+// mình: đầu bản tin đen, giấy kem, chữ đen đỏ của 「数字で読むニュース」, màu đậm hơn. Cảnh quay do chủ kênh cung cấp
+// (public/clips/bakurocho/foot.mp4); nhãn địa điểm ở góc trên phải. Chỉ dùng các đoạn không thấy mặt người (sân ga,
+// tàu, biển ga, lưng cảnh sát, chân người đi). Bản 1 (khung mẩu báo, ảnh tĩnh) nằm trong lịch sử git. Không nêu tên
+// nạn nhân và nghi phạm.
 import React from 'react';
 import { AbsoluteFill, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import { useFonts } from '../fonts';
@@ -105,7 +102,7 @@ const Footage: React.FC<{ shot: Shot; dur: number }> = ({ shot, dur }) => {
   );
 };
 
-/** Nhãn địa điểm ở góc trên phải của cảnh quay (phủ đúng chỗ chữ của kênh nguồn). */
+/** Nhãn địa điểm ở góc trên phải của cảnh quay. */
 const Badge: React.FC<{ text: string }> = ({ text }) => (
   <div style={{ position: 'absolute', right: 18, top: V.y + 96, height: 62, display: 'flex', alignItems: 'stretch', boxShadow: '0 4px 0 rgba(0,0,0,0.35)' }}>
     <div style={{ width: 12, background: C.red }} />

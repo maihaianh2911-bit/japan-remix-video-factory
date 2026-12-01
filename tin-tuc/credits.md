@@ -72,7 +72,7 @@ Nhạc: Robert Schumann, Träumerei (Kinderszenen op. 15 số 7), Wikimedia Comm
 
 ## 「馬喰町駅で19歳女子大学生が突き落とされ死亡」 (`stories/bakurocho`)
 
-Kênh 11 (Tin xã hội), phiếu #33. **Bản 2** (1/12/2026): bố cục của video tiếng Việt chủ kênh gửi trong chat (cảnh quay ở trên, tiêu đề to ở dưới), khung của mình. Cảnh quay chuyển động lấy từ video đó (kênh TikTok 「Trưởng Thôn Japan」, chủ kênh dặn che tên kênh): `public/clips/bakurocho/foot.mp4` = vùng hình 1080×762 của video, chữ TruongThonJP xoá bằng delogo và phủ nhãn địa điểm, màu đậm hơn; chỉ dùng các đoạn không thấy mặt người. Ảnh tĩnh: tìm bằng story `stories/k10-2026-12-01-thu-bakurocho.json`; ảnh lớp học và điện thoại là ảnh minh họa (イメージ). Bản 1 (khung mẩu báo, ảnh tĩnh: hook, scene, police, platform, train) nằm trong lịch sử git.
+Kênh 11 (Tin xã hội), phiếu #33. **Bản 2** (1/12/2026): cảnh quay chuyển động ở trên, tiêu đề to ở dưới, khung của mình. Cảnh quay: `public/clips/bakurocho/foot.mp4` (chủ kênh cung cấp; màu đậm hơn), chỉ các đoạn không thấy mặt người. Ảnh tĩnh: tìm bằng story `stories/k10-2026-12-01-thu-bakurocho.json`; ảnh lớp học và điện thoại là ảnh minh họa (イメージ). Bản 1 (khung mẩu báo, ảnh tĩnh) nằm trong lịch sử git.
 
 | File | Pick | Cỡ | Trang |
 | --- | --- | --- | --- |
@@ -82,7 +82,7 @@ Kênh 11 (Tin xã hội), phiếu #33. **Bản 2** (1/12/2026): bố cục của
 | `bakurocho/keishicho.jpg` | 4-1 | 2499×1845 | https://commons.wikimedia.org/wiki/File:Keishicho.jpg (CC BY-SA 3.0) |
 | `bakurocho/nodoor.jpg` | 8-5 | 1350×900 | https://ekikabe.net/jo21 |
 | `bakurocho/doors.jpg` | 16-1 | 1200×801 | https://www.watch.impress.co.jp/docs/news/1667193.html |
-| `clips/bakurocho/foot.mp4` | — | 1080×762, 67 s | 元動画 (video chủ kênh gửi trong chat, TikTok) |
+| `clips/bakurocho/foot.mp4` | — | 1080×762, 67 s | chủ kênh cung cấp |
 
 Nhạc: Erik Satie, Gymnopédie No.1, Wikimedia Commons, Public domain (file của `ijime`).
 
