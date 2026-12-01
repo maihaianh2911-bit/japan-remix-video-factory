@@ -72,21 +72,17 @@ Nhạc: Robert Schumann, Träumerei (Kinderszenen op. 15 số 7), Wikimedia Comm
 
 ## 「馬喰町駅で19歳女子大学生が突き落とされ死亡」 (`stories/bakurocho`)
 
-Kênh 11 (Tin xã hội), phiếu #33. Tìm bằng story `stories/k10-2026-12-01-thu-bakurocho.json`. Khung bản tin NHK, ảnh FNN (người xem quay), ảnh TBS: không rõ giấy phép, ghi tên trang. Mặt người trong ảnh thật được che nửa giữa (`tools/mask_faces.py`); không dùng ảnh nạn nhân. Ảnh lớp học và điện thoại là ảnh minh họa (イメージ). Ảnh biển ga (NHK) cắt bỏ dòng chữ của bản tin; ảnh FNN cắt bỏ nhãn 視聴者撮影; ảnh TBS cắt bỏ logo.
+Kênh 11 (Tin xã hội), phiếu #33. **Bản 2** (1/12/2026): bố cục của video tiếng Việt chủ kênh gửi trong chat (cảnh quay ở trên, tiêu đề to ở dưới), khung của mình. Cảnh quay chuyển động lấy từ video đó (kênh TikTok 「Trưởng Thôn Japan」, chủ kênh dặn che tên kênh): `public/clips/bakurocho/foot.mp4` = vùng hình 1080×762 của video, chữ TruongThonJP xoá bằng delogo và phủ nhãn địa điểm, màu đậm hơn; chỉ dùng các đoạn không thấy mặt người. Ảnh tĩnh: tìm bằng story `stories/k10-2026-12-01-thu-bakurocho.json`; ảnh lớp học và điện thoại là ảnh minh họa (イメージ). Bản 1 (khung mẩu báo, ảnh tĩnh: hook, scene, police, platform, train) nằm trong lịch sử git.
 
 | File | Pick | Cỡ | Trang |
 | --- | --- | --- | --- |
-| `bakurocho/hook.jpg` | 6-14 | 1920×1080 | https://news.web.nhk/newsweb/na/nd-20261201de84638 |
-| `bakurocho/scene.jpg` | 6-5 | 1280×720 | https://www.fnn.jp/articles/-/1162465 |
-| `bakurocho/police.jpg` | 9-1 | 1920×1080 | https://newsdig.tbs.co.jp/articles/gallery/3123582 |
-| `bakurocho/platform.jpg` | 1-16 | 2816×2112 | https://commons.wikimedia.org/wiki/File:JREast-Bakurocho-station-platform.jpg (LERK, CC BY 3.0) |
 | `bakurocho/flowers.jpg` | 7-1 | 1536×2048 | https://x.com/i/status/2127636758900908371 |
 | `bakurocho/school.jpg` | 14-7 | 2400×1784 | https://www.studyjapan.info/SchoolList.aspx (ảnh minh họa) |
 | `bakurocho/phone.jpg` | 15-20 | 2400×1600 | https://publicdomainq.net/businessman-smartphone-0053604/ (ảnh minh họa) |
-| `bakurocho/train.jpg` | 11-2 | 1920×1080 | https://news.yahoo.co.jp/expert/articles/7e2bf047ee1f0115b11897f07330f0412e5cf98c |
 | `bakurocho/keishicho.jpg` | 4-1 | 2499×1845 | https://commons.wikimedia.org/wiki/File:Keishicho.jpg (CC BY-SA 3.0) |
 | `bakurocho/nodoor.jpg` | 8-5 | 1350×900 | https://ekikabe.net/jo21 |
 | `bakurocho/doors.jpg` | 16-1 | 1200×801 | https://www.watch.impress.co.jp/docs/news/1667193.html |
+| `clips/bakurocho/foot.mp4` | — | 1080×762, 67 s | 元動画 (video chủ kênh gửi trong chat, TikTok) |
 
 Nhạc: Erik Satie, Gymnopédie No.1, Wikimedia Commons, Public domain (file của `ijime`).
 

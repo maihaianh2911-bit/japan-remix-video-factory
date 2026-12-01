@@ -31,7 +31,7 @@ ngày, Claude đi đủ danh sách này rồi mới đề xuất, không tìm th
 | `ijime` | いじめ79万件で過去最多、性的いじめ初調査8158件 | 70 s | 文部科学省, công bố 26/11/2026 |
 | `seki` | 関文科相の問責決議案、4票差で否決 (政治) | 70 s | 参院本会議 27/11/2026 (共同, ロイター) |
 | `daisanshi` | 第3子生まれたら1000万円 (自民提言) | 66 s | テレ朝/ABEMA 27–28/11/2026, 人口動態統計 2025 |
-| `bakurocho` | 馬喰町駅で19歳女子大学生が突き落とされ死亡 (kênh 11, #33) | 64 s | 毎日, 朝日, 時事, テレ朝, TBS, 産経 30/11–1/12/2026 |
+| `bakurocho` | 馬喰町駅で19歳女子大学生が突き落とされ死亡 (kênh 11, #33; bản 2: cảnh quay ở trên, tiêu đề dưới) | 64 s | 毎日, 朝日, 時事, テレ朝, TBS, 産経 30/11–1/12/2026 |
 | `satocubs` | 佐藤輝明がカブス入団会見、背番号はまだ空欄 (kênh 10, #34) | 63 s | báo thể thao 27/11–1/12/2026 |
 
 Mỗi video: `stories/<tên>/story.json` (lời đọc, nhạc, tiếng động), `caption.txt`, `music/`; ảnh trong
