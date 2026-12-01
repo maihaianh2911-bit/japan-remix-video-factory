@@ -112,3 +112,22 @@ sân Wrigley về đêm của MLB.com (`tin-tuc/scripts/hook.py`).
 | `satocubs/back2.jpg` | web | 1800×1447 | https://www.sankei.com/gallery/20261201-5QYK2HXJ35BKVACMM43HS327RI/ |
 
 Nhạc: Claude Debussy, 2nd Arabesque (JMC, Han), Wikimedia Commons, CC BY-SA 4.0.
+
+
+## 「「死刑になれば母親に会える」馬喰町駅突き落とし、20歳中国人容疑者の供述」 (`stories/bakurocho2`)
+
+Kênh 11 (Tin xã hội), phiếu #35. Khung chung `src/clipframe.tsx` (cảnh quay ở trên, tiêu đề dưới), cảnh quay `public/clips/bakurocho/foot.mp4` như `bakurocho`. Ảnh hook: nghi phạm tách nền (rembg, isnet-general-use) từ ảnh TBS, ghép lên biển ga trong khung hình NHK (đã xoá chữ bản tin). Người thật chỉ che một dải nhỏ ngang mắt. Ảnh điện thoại, ban công là ảnh minh họa (イメージ).
+
+| File | Pick | Cỡ | Trang |
+| --- | --- | --- | --- |
+| `bakurocho2/hook.jpg` | 9-1 + 6-14 | 1530×1080 | https://newsdig.tbs.co.jp/articles/gallery/3123582 ・ https://news.web.nhk/newsweb/na/nd-20261201de84638 |
+| `bakurocho2/suspect2.jpg` | 9-1 | 1920×1080 | https://newsdig.tbs.co.jp/articles/gallery/3123582 |
+| `bakurocho2/suspect.jpg` | 9-4 | 1920×1080 | https://newsdig.tbs.co.jp/articles/gallery/3123582 |
+| `bakurocho2/balcony.jpg` | 15-5 | 638×479 | https://www.nikkei.com/article/DGXZQOUD09C2K0Z01C26A0000000/ (ảnh minh họa) |
+| `bakurocho2/sns.jpg` | 15-7 | 900×563 | https://gahag.net/004844-smartphone-hand/ (ảnh minh họa) |
+| `bakurocho/flowers.jpg` | 7-1 | 1536×2048 | https://x.com/i/status/2127636758900908371 |
+| `bakurocho/school.jpg` | 14-7 | 2400×1784 | https://www.studyjapan.info/SchoolList.aspx (ảnh minh họa) |
+| `bakurocho/phone.jpg` | 15-20 | 2400×1600 | https://publicdomainq.net/businessman-smartphone-0053604/ (ảnh minh họa) |
+| `bakurocho/keishicho.jpg` | 4-1 | 2499×1845 | https://commons.wikimedia.org/wiki/File:Keishicho.jpg (CC BY-SA 3.0) |
+
+Nhạc: Erik Satie, Gymnopédie No.1, Wikimedia Commons, Public domain (file của `ijime`).
