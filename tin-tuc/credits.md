@@ -68,3 +68,30 @@ Tìm bằng story `stories/k10-2026-11-28-thu-daisanshi.json`. Khung bản tin F
 | `daisanshi/takaichi.jpg` | (= seki/takaichi.jpg) | | https://www.tokyo-np.co.jp/article/523022 (資料写真) |
 
 Nhạc: Robert Schumann, Träumerei (Kinderszenen op. 15 số 7), Wikimedia Commons, Public domain.
+
+## 「佐藤輝明がカブス入団会見、背番号はまだ空欄」 (`stories/satocubs`)
+
+Kênh 10. Tin thể thao, phiếu #34. Tìm trong phiên chat bằng `web_search` / `page_pictures` của `news/find.py` (Yahoo! JAPAN;
+không cần story tìm ảnh), ảnh của bộ ảnh 産経新聞 lấy bản 2400 px. Ảnh web: không rõ giấy phép, ghi tên trang.
+Ảnh hook `hook.jpg` là ảnh ghép: 佐藤輝明 tách nền (rembg `isnet-general-use`) từ ảnh hội nghị của 産経新聞, đặt lên ảnh
+sân Wrigley về đêm của MLB.com (`tin-tuc/scripts/hook.py`).
+
+| File | Pick | Cỡ | Trang |
+| --- | --- | --- | --- |
+| `satocubs/hook.jpg` | ghép | 1240×1200 | https://www.sankei.com/gallery/20261201-5QYK2HXJ35BKVACMM43HS327RI/ ・ https://www.mlb.com/cubs/guide/wrigley-field-renovations-history |
+| `satocubs/kaiken.jpg` | web | 1800×1335 | https://www.sankei.com/gallery/20261201-5QYK2HXJ35BKVACMM43HS327RI/ |
+| `satocubs/tewatashi.jpg` | web | 1800×1287 | https://www.sankei.com/gallery/20261201-5QYK2HXJ35BKVACMM43HS327RI/ |
+| `satocubs/back.jpg` | web | 1800×1241 | https://www.sankei.com/gallery/20261201-5QYK2HXJ35BKVACMM43HS327RI/ |
+| `satocubs/hanshin8.jpg` | web | 1121×1200 | https://www.chunichi.co.jp/article/1058547 (資料写真) |
+| `satocubs/happ.jpg` | web | 1800×1204 | https://www.chicagotribune.com/2025/04/05/chicago-cubs-ian-happ-1000-games/ (資料写真) |
+| `satocubs/happ-suzuki.jpg` | web | 1800×1013 | https://news.yahoo.co.jp/expert/articles/bfb42fc38540add884a28ce8584a9878cceb708d (資料写真) |
+| `satocubs/talk.jpg` | web | 1800×1394 | https://www.sankei.com/gallery/20261201-5QYK2HXJ35BKVACMM43HS327RI/ |
+| `satocubs/handshake.jpg` | web | 1800×1430 | https://www.sankei.com/gallery/20261201-5QYK2HXJ35BKVACMM43HS327RI/ |
+| `satocubs/crown-bat.jpg` | web | 1200×1192 | https://www.sponichi.co.jp/baseball/news/2026/04/22/kiji/20260422s00001173017000c.html |
+| `satocubs/crown.jpg` | web | 1200×1003 | https://www.sponichi.co.jp/baseball/news/2026/06/15/kiji/20260615s00001173317000c.html |
+| `satocubs/pca-back.jpg` | web | 1200×900 | https://www.si.com/mlb/cubs/onsi/news/how-solidified-is-pete-crow-armstrong-mvp-campaign-more-than-you-think (資料写真) |
+| `satocubs/pca.jpg` | web | 1200×1165 | https://hochi.news/articles/20251114-OHT1T51099.html (資料写真) |
+| `satocubs/snow.jpg` | web | 1350×1800 | https://www.reddit.com/r/chicago/comments/10muzol/heavy_snow_at_wrigley_brief_but_beautiful/ (資料写真) |
+| `satocubs/back2.jpg` | web | 1800×1447 | https://www.sankei.com/gallery/20261201-5QYK2HXJ35BKVACMM43HS327RI/ |
+
+Nhạc: Claude Debussy, 2nd Arabesque (JMC, Han), Wikimedia Commons, CC BY-SA 4.0.

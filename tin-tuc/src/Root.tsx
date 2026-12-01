@@ -9,6 +9,8 @@ import hounichi from './videos/hounichi.timing.json';
 import ijime from './videos/ijime.timing.json';
 import seki from './videos/seki.timing.json';
 import daisanshi from './videos/daisanshi.timing.json';
+import { Satocubs } from './videos/Satocubs';
+import satocubs from './videos/satocubs.timing.json';
 
 // Mỗi video tin một Composition (id = tên trong stories/).
 export const Root: React.FC = () => (
@@ -17,5 +19,6 @@ export const Root: React.FC = () => (
     <Composition id="ijime" component={Ijime} durationInFrames={Math.ceil(ijime.duration * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="seki" component={Seki} durationInFrames={Math.ceil(seki.duration * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="daisanshi" component={Daisanshi} durationInFrames={Math.ceil(daisanshi.duration * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="satocubs" component={Satocubs} durationInFrames={Math.ceil(satocubs.duration * FPS)} fps={FPS} width={1080} height={1920} />
   </>
 );
