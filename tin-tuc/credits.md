@@ -68,3 +68,66 @@ Tìm bằng story `stories/k10-2026-11-28-thu-daisanshi.json`. Khung bản tin F
 | `daisanshi/takaichi.jpg` | (= seki/takaichi.jpg) | | https://www.tokyo-np.co.jp/article/523022 (資料写真) |
 
 Nhạc: Robert Schumann, Träumerei (Kinderszenen op. 15 số 7), Wikimedia Commons, Public domain.
+
+
+## 「馬喰町駅で19歳女子大学生が突き落とされ死亡」 (`stories/bakurocho`)
+
+Kênh 11 (Tin xã hội), phiếu #33. **Bản 2** (1/12/2026): cảnh quay chuyển động ở trên, tiêu đề to ở dưới, khung của mình. Cảnh quay: `public/clips/bakurocho/foot.mp4` (chủ kênh cung cấp; màu đậm hơn), chỉ các đoạn không thấy mặt người. Ảnh tĩnh: tìm bằng story `stories/k10-2026-12-01-thu-bakurocho.json`; ảnh lớp học và điện thoại là ảnh minh họa (イメージ). Bản 1 (khung mẩu báo, ảnh tĩnh) nằm trong lịch sử git.
+
+| File | Pick | Cỡ | Trang |
+| --- | --- | --- | --- |
+| `bakurocho/flowers.jpg` | 7-1 | 1536×2048 | https://x.com/i/status/2127636758900908371 |
+| `bakurocho/school.jpg` | 14-7 | 2400×1784 | https://www.studyjapan.info/SchoolList.aspx (ảnh minh họa) |
+| `bakurocho/phone.jpg` | 15-20 | 2400×1600 | https://publicdomainq.net/businessman-smartphone-0053604/ (ảnh minh họa) |
+| `bakurocho/keishicho.jpg` | 4-1 | 2499×1845 | https://commons.wikimedia.org/wiki/File:Keishicho.jpg (CC BY-SA 3.0) |
+| `bakurocho/nodoor.jpg` | 8-5 | 1350×900 | https://ekikabe.net/jo21 |
+| `bakurocho/doors.jpg` | 16-1 | 1200×801 | https://www.watch.impress.co.jp/docs/news/1667193.html |
+| `clips/bakurocho/foot.mp4` | — | 1080×762, 67 s | chủ kênh cung cấp |
+
+Nhạc: Erik Satie, Gymnopédie No.1, Wikimedia Commons, Public domain (file của `ijime`).
+
+## 「佐藤輝明がカブス入団会見、背番号はまだ空欄」 (`stories/satocubs`)
+
+Kênh 10. Tin thể thao, phiếu #34. Tìm trong phiên chat bằng `web_search` / `page_pictures` của `news/find.py` (Yahoo! JAPAN;
+không cần story tìm ảnh), ảnh của bộ ảnh 産経新聞 lấy bản 2400 px. Ảnh web: không rõ giấy phép, ghi tên trang.
+Ảnh hook `hook.jpg` là ảnh ghép: 佐藤輝明 tách nền (rembg `isnet-general-use`) từ ảnh hội nghị của 産経新聞, đặt lên ảnh
+sân Wrigley về đêm của MLB.com (`tin-tuc/scripts/hook.py`).
+
+| File | Pick | Cỡ | Trang |
+| --- | --- | --- | --- |
+| `satocubs/hook.jpg` | ghép | 1240×1200 | https://www.sankei.com/gallery/20261201-5QYK2HXJ35BKVACMM43HS327RI/ ・ https://www.mlb.com/cubs/guide/wrigley-field-renovations-history |
+| `satocubs/kaiken.jpg` | web | 1800×1335 | https://www.sankei.com/gallery/20261201-5QYK2HXJ35BKVACMM43HS327RI/ |
+| `satocubs/tewatashi.jpg` | web | 1800×1287 | https://www.sankei.com/gallery/20261201-5QYK2HXJ35BKVACMM43HS327RI/ |
+| `satocubs/back.jpg` | web | 1800×1241 | https://www.sankei.com/gallery/20261201-5QYK2HXJ35BKVACMM43HS327RI/ |
+| `satocubs/hanshin8.jpg` | web | 1121×1200 | https://www.chunichi.co.jp/article/1058547 (資料写真) |
+| `satocubs/happ.jpg` | web | 1800×1204 | https://www.chicagotribune.com/2025/04/05/chicago-cubs-ian-happ-1000-games/ (資料写真) |
+| `satocubs/happ-suzuki.jpg` | web | 1800×1013 | https://news.yahoo.co.jp/expert/articles/bfb42fc38540add884a28ce8584a9878cceb708d (資料写真) |
+| `satocubs/talk.jpg` | web | 1800×1394 | https://www.sankei.com/gallery/20261201-5QYK2HXJ35BKVACMM43HS327RI/ |
+| `satocubs/handshake.jpg` | web | 1800×1430 | https://www.sankei.com/gallery/20261201-5QYK2HXJ35BKVACMM43HS327RI/ |
+| `satocubs/crown-bat.jpg` | web | 1200×1192 | https://www.sponichi.co.jp/baseball/news/2026/04/22/kiji/20260422s00001173017000c.html |
+| `satocubs/crown.jpg` | web | 1200×1003 | https://www.sponichi.co.jp/baseball/news/2026/06/15/kiji/20260615s00001173317000c.html |
+| `satocubs/pca-back.jpg` | web | 1200×900 | https://www.si.com/mlb/cubs/onsi/news/how-solidified-is-pete-crow-armstrong-mvp-campaign-more-than-you-think (資料写真) |
+| `satocubs/pca.jpg` | web | 1200×1165 | https://hochi.news/articles/20251114-OHT1T51099.html (資料写真) |
+| `satocubs/snow.jpg` | web | 1350×1800 | https://www.reddit.com/r/chicago/comments/10muzol/heavy_snow_at_wrigley_brief_but_beautiful/ (資料写真) |
+| `satocubs/back2.jpg` | web | 1800×1447 | https://www.sankei.com/gallery/20261201-5QYK2HXJ35BKVACMM43HS327RI/ |
+
+Nhạc: Claude Debussy, 2nd Arabesque (JMC, Han), Wikimedia Commons, CC BY-SA 4.0.
+
+
+## 「「死刑になれば母親に会える」馬喰町駅突き落とし、20歳中国人容疑者の供述」 (`stories/bakurocho2`)
+
+Kênh 11 (Tin xã hội), phiếu #35. Khung chung `src/clipframe.tsx` (cảnh quay ở trên, tiêu đề dưới), cảnh quay `public/clips/bakurocho/foot.mp4` như `bakurocho`. Ảnh hook: nghi phạm tách nền (rembg, isnet-general-use) từ ảnh TBS, ghép lên biển ga trong khung hình NHK (đã xoá chữ bản tin). Người thật chỉ che một dải nhỏ ngang mắt. Ảnh điện thoại, ban công là ảnh minh họa (イメージ).
+
+| File | Pick | Cỡ | Trang |
+| --- | --- | --- | --- |
+| `bakurocho2/hook.jpg` | 9-1 + 6-14 | 1530×1080 | https://newsdig.tbs.co.jp/articles/gallery/3123582 ・ https://news.web.nhk/newsweb/na/nd-20261201de84638 |
+| `bakurocho2/suspect2.jpg` | 9-1 | 1920×1080 | https://newsdig.tbs.co.jp/articles/gallery/3123582 |
+| `bakurocho2/suspect.jpg` | 9-4 | 1920×1080 | https://newsdig.tbs.co.jp/articles/gallery/3123582 |
+| `bakurocho2/balcony.jpg` | 15-5 | 638×479 | https://www.nikkei.com/article/DGXZQOUD09C2K0Z01C26A0000000/ (ảnh minh họa) |
+| `bakurocho2/sns.jpg` | 15-7 | 900×563 | https://gahag.net/004844-smartphone-hand/ (ảnh minh họa) |
+| `bakurocho/flowers.jpg` | 7-1 | 1536×2048 | https://x.com/i/status/2127636758900908371 |
+| `bakurocho/school.jpg` | 14-7 | 2400×1784 | https://www.studyjapan.info/SchoolList.aspx (ảnh minh họa) |
+| `bakurocho/phone.jpg` | 15-20 | 2400×1600 | https://publicdomainq.net/businessman-smartphone-0053604/ (ảnh minh họa) |
+| `bakurocho/keishicho.jpg` | 4-1 | 2499×1845 | https://commons.wikimedia.org/wiki/File:Keishicho.jpg (CC BY-SA 3.0) |
+
+Nhạc: Erik Satie, Gymnopédie No.1, Wikimedia Commons, Public domain (file của `ijime`).

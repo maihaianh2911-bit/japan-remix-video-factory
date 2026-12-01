@@ -1,0 +1,345 @@
+{
+  "channel": "k10",
+  "issue": 32,
+  "stage": "render",
+  "title": "地雷原を歩いた母と息子 ダイアナ妃とハリー王子",
+  "date": "2026-12-01",
+  "searches": [
+    "wiki:Diana, Princess of Wales",
+    "wiki:Prince Harry, Duke of Sussex",
+    "wiki:Huambo",
+    "wiki:Ottawa Treaty",
+    "wiki:HALO Trust",
+    "web:Princess Diana minefield Angola 1997 => Princess Diana wearing a protective visor and body armour walking through a minefield",
+    "web:ダイアナ妃 地雷原 アンゴラ 1997 => Princess Diana in body armour in a minefield in Angola",
+    "web:Princess Diana Angola 1997 arrival => Princess Diana arriving in Angola in 1997",
+    "web:Princess Diana Sandra Tigica 1997 => Princess Diana sitting with a young Angolan girl who lost a leg",
+    "web:Princess Diana Angola landmine victims children 1997 => Princess Diana with child landmine victims in Angola",
+    "web:Princess Diana loose cannon newspaper landmines 1997 => a British newspaper front page about Princess Diana and landmines",
+    "web:Princess Diana Angola reporters interview 1997 => Princess Diana speaking to reporters in Angola",
+    "web:Kensington Palace flowers Diana 1997 => a sea of flowers at Kensington Palace in 1997",
+    "web:Ottawa landmine treaty signing December 1997 => delegates signing the landmine ban treaty in Ottawa in 1997",
+    "web:Prince Harry Angola minefield 2019 body armour => Prince Harry wearing body armour walking through a minefield in Angola",
+    "web:ヘンリー王子 アンゴラ 地雷原 2019 => Prince Harry in a minefield in Angola",
+    "web:Prince Harry Sandra Tigica 2019 => Prince Harry meeting an Angolan woman who lost a leg to a landmine",
+    "web:Prince Harry Huambo street Diana walked 2019 => Prince Harry walking along a street in Huambo where his mother once walked",
+    "web:Huambo Angola street today => a busy street in Huambo Angola with shops and people",
+    "web:Prince Harry Huambo 2019 children => Prince Harry with Angolan children in Huambo",
+    "web:Princess Diana 1997 smiling => a portrait of Princess Diana smiling in 1997",
+    "page:https://www.hellomagazine.com/royalty/2019092778356/prince-harry-retraces-princess-diana-footsteps-huambo/",
+    "page:https://www.hellomagazine.com/royalty/20190927127976/princess-diana-1997-angola-trip-changed-world/",
+    "page:https://time.com/5682006/princess-diana-landmines/"
+  ],
+  "scenes": [
+    {
+      "label": "地雷原",
+      "era": "1997年1月",
+      "headline": "地雷原を\n歩いた妃",
+      "lines": [
+        {
+          "text": "ダイアナ妃は、地雷原を歩いたことで、イギリスの大臣から「何をしでかすかわからない人」と呼ばれました。",
+          "say": "ダイアナ妃は、じらいげんを歩いたことで、イギリスの大臣から「何をしでかすかわからない人」と呼ばれました。",
+          "quote": true
+        }
+      ],
+      "photo": [
+        {
+          "pick": "6-14",
+          "focus": [
+            0.5,
+            0.22
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "6-5",
+          "focus": [
+            0.3,
+            0.3
+          ],
+          "move": "pan-right"
+        }
+      ],
+      "why": "Mở đầu: Diana cười trong áo giáp bảo hộ ở Angola (ảnh nổi tiếng), rồi Diana đội kính chắn cạnh biển báo mìn. Câu mở đầu in to."
+    },
+    {
+      "label": "アンゴラ",
+      "era": "1997年1月",
+      "headline": "内戦の国\nアンゴラへ",
+      "lines": [
+        "1997年1月、ダイアナ妃は、地雷が埋まったままのアフリカの国、アンゴラを訪ねます。"
+      ],
+      "photo": [
+        {
+          "pick": "8-1",
+          "focus": [
+            0.5,
+            0.3
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "8-2",
+          "focus": [
+            0.5,
+            0.1
+          ],
+          "move": "hold"
+        }
+      ],
+      "cut": "page",
+      "why": "Nơi mới: Diana được chào đón bằng điệu múa ở Angola, rồi phát biểu khi đến nơi."
+    },
+    {
+      "label": "少女",
+      "era": "1997年1月",
+      "headline": "片足を\n失った少女",
+      "lines": [
+        "病院では、地雷で片足を失った13歳の少女の隣に座り、話を聞きました。"
+      ],
+      "photo": [
+        {
+          "pick": "6-17",
+          "focus": [
+            0.6,
+            0.25
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "fade",
+      "why": "Diana ngồi cạnh bé Sandra mất một chân: đẩy vào gần hai người."
+    },
+    {
+      "label": "一人で",
+      "era": "1997年1月",
+      "headline": "たった\n一人で",
+      "lines": [
+        {
+          "text": "そして防護服を身につけ、地雷原に切り開かれた細い道を、たった一人で歩きます。",
+          "say": "そして防護服を身につけ、じらいげんに切り開かれた細い道を、たった一人で歩きます。"
+        }
+      ],
+      "photo": [
+        {
+          "pick": "7-11",
+          "focus": [
+            0.5,
+            0.15
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "6-2",
+          "focus": [
+            0.62,
+            0.3
+          ],
+          "move": "pan-right"
+        }
+      ],
+      "cut": "fade",
+      "why": "Diana một mình bước trên lối đi giữa bãi mìn, giữa các biển báo đỏ."
+    },
+    {
+      "label": "批判",
+      "era": "1997年1月",
+      "headline": "政府の\n批判",
+      "lines": [
+        "写真が世界に流れると、地雷の禁止に慎重だった政府の大臣は、「彼女は事情をわかっていない」と批判します。"
+      ],
+      "photo": [
+        {
+          "pick": "8-3",
+          "fit": "contain",
+          "move": "push-in"
+        },
+        {
+          "pick": "11-7",
+          "fit": "contain",
+          "depth": false,
+          "move": "push-in"
+        }
+      ],
+      "cut": "hard",
+      "why": "Ảnh Diana trước đám đông phóng viên ở Angola (ảnh lan khắp thế giới), rồi trang báo Anh 1997 'Các bộ trưởng nổi giận với Di nổi loạn'. Cắt gắt vì là lời chê."
+    },
+    {
+      "label": "答え",
+      "era": "1997年1月",
+      "headline": "「政治家では\nありません」",
+      "lines": [
+        "ダイアナ妃は、記者にこう答えます。",
+        "「私は政治家ではありません。人道のために動く人間です」。"
+      ],
+      "photo": [
+        {
+          "pick": "12-5",
+          "focus": [
+            0.55,
+            0.15
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "12-2",
+          "move": "push-in",
+          "fit": "contain"
+        }
+      ],
+      "cut": "fade",
+      "why": "Diana ở Angola và lúc trả lời phỏng vấn: đẩy vào khuôn mặt."
+    },
+    {
+      "label": "死",
+      "era": "1997年8月",
+      "headline": "パリの\n事故",
+      "lines": [
+        "その年の8月、彼女はパリの事故で亡くなります。"
+      ],
+      "photo": [
+        {
+          "pick": "13-9",
+          "focus": [
+            0.5,
+            0.35
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "dip",
+      "why": "Biển hoa trước điện Kensington sau khi Diana mất: chuyển tối vì là cái chết."
+    },
+    {
+      "label": "条約",
+      "era": "1997年12月",
+      "headline": "122か国が\n署名",
+      "lines": [
+        "12月、地雷を禁止する条約に、イギリスを含む122か国が署名しました。"
+      ],
+      "photo": [
+        {
+          "pick": "14-10",
+          "focus": [
+            0.68,
+            0.35
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "14-5",
+          "move": "pull-back",
+          "fit": "contain"
+        }
+      ],
+      "cut": "page",
+      "why": "Hội nghị Ottawa 12/1997 ký hiệp ước cấm mìn, cái bắt tay khi ký."
+    },
+    {
+      "label": "息子",
+      "era": "2019年9月",
+      "headline": "22年後の\n息子",
+      "lines": [
+        {
+          "text": "22年後、防護服を着てアンゴラの地雷原を歩いたのは、息子のハリー王子でした。",
+          "say": "22年後、防護服を着てアンゴラのじらいげんを歩いたのは、息子のハリー王子でした。"
+        }
+      ],
+      "photo": [
+        {
+          "pick": "15-3",
+          "focus": [
+            0.5,
+            0.12
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "15-4",
+          "focus": [
+            0.25,
+            0.3
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "dip",
+      "why": "22 năm sau (chuyển tối vì nhảy thời gian): Harry mặc áo bảo hộ đi giữa bãi mìn Angola 2019."
+    },
+    {
+      "label": "再会",
+      "era": "2019年9月",
+      "headline": "あの日の\n少女",
+      "lines": [
+        "王子は、あの日、母の隣にいた少女にも会いに行きます。"
+      ],
+      "photo": [
+        {
+          "pick": "18-7",
+          "move": "push-in",
+          "fit": "contain"
+        }
+      ],
+      "cut": "fade",
+      "why": "Ảnh đôi: Diana và bé Sandra 1997, Harry và Sandra 2019; hiện cả ảnh để thấy hai lần gặp cạnh nhau."
+    },
+    {
+      "label": "足跡",
+      "era": "2019年9月",
+      "headline": "母の\n足跡",
+      "lines": [
+        "母が歩いた道に立つと、王子はこう語りました。",
+        "「22年ぶりに母の足跡をたどるのは、胸に迫るものがありました」。"
+      ],
+      "photo": [
+        {
+          "pick": "18-2",
+          "focus": [
+            0.62,
+            0.55
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "18-9",
+          "focus": [
+            0.65,
+            0.7
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "fade",
+      "why": "Harry đi trên con phố ở Huambo nơi mẹ từng đi qua bãi mìn, rồi lúc anh phát biểu."
+    },
+    {
+      "label": "通り",
+      "era": "2019年9月",
+      "headline": "地雷原は\n通りに",
+      "lines": [
+        {
+          "text": "母がたった一人で歩いた地雷原は、学校と商店が並び、子どもたちが行き交う通りになっていました。",
+          "say": "母がたった一人で歩いたじらいげんは、学校と商店が並び、子どもたちが行き交う通りになっていました。"
+        }
+      ],
+      "photo": [
+        {
+          "pick": "18-1",
+          "move": "push-in",
+          "fit": "contain"
+        },
+        {
+          "pick": "18-5",
+          "focus": [
+            0.6,
+            0.55
+          ],
+          "move": "pull-back"
+        }
+      ],
+      "cut": "fade",
+      "why": "Kết: ảnh đôi bãi mìn 1997 và con phố 2019 hiện cả ảnh; rồi kéo rộng ra con phố đông học sinh."
+    }
+  ],
+  "review": "21/21"
+}

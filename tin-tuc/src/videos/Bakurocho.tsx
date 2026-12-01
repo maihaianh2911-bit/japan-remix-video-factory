@@ -1,0 +1,78 @@
+// JR馬喰町駅で19歳女子大学生が突き落とされ死亡（2026年11月30日夕方）— kênh 11 Tin xã hội, phiếu #33.
+//
+// Bản 2 (chủ kênh, 1/12/2026): cảnh quay chuyển động chạy ở trên (1080×762), tiêu đề to đứng yên ở dưới, khung của
+// mình: đầu bản tin đen, giấy kem, chữ đen đỏ của 「数字で読むニュース」, màu đậm hơn. Cảnh quay do chủ kênh cung cấp
+// (public/clips/bakurocho/foot.mp4); nhãn địa điểm ở góc trên phải. Chỉ dùng các đoạn không thấy mặt người (sân ga,
+// tàu, biển ga, lưng cảnh sát, chân người đi). Bản 1 (khung mẩu báo, ảnh tĩnh) nằm trong lịch sử git. Không nêu tên
+// nạn nhân và nghi phạm.
+import React from 'react';
+import { makeTime } from '../time';
+import timing from './bakurocho.timing.json';
+import { ClipFrame, ClipShot } from '../clipframe';
+
+const time = makeTime(timing);
+const { s, at } = time;
+
+/** Các đoạn của video nguồn dùng được (giây trong foot.mp4). */
+export const CLIP = {
+  sign: [64.1, 66.9],      // biển 馬喰町駅 (ngang)
+  arrive: [0.15, 1.45],    // tàu vào sân ga
+  pass: [1.5, 3.74],       // tàu chạy sát vạch vàng
+  police: [3.85, 5.95],    // lưng cảnh sát điều tra ở cầu thang
+  signv: [6.05, 7.45],     // biển ga dọc, buổi tối
+  arrive2: [20.62, 21.95],
+  pass2: [22.0, 24.2],
+  police2: [31.6, 33.9],   // lưng cảnh sát điều tra
+  stairs: [38.0, 40.3],    // cầu thang vắng
+  crowd: [40.4, 43.7],     // chân và lưng người trên sân ga
+  arrive3: [50.25, 51.45],
+  pass3: [51.5, 54.35],
+  tunnel: [54.4, 56.95],   // tàu ra khỏi đường hầm
+} as const;
+
+const SHOTS: ClipShot[] = [
+  // ── Hook: cảnh quay thật từ khung hình đầu ──
+  { from: 0, to: at(0, '19歳'), clip: 'sign', badge: '東京・中央区 JR馬喰町駅' },
+  { from: at(0, '19歳'), to: at(0, 'ホームから'), clip: 'arrive', badge: '東京・中央区 JR馬喰町駅' },
+  { from: at(0, 'ホームから'), to: at(0, '電車に'), clip: 'pass', badge: '東京・中央区 JR馬喰町駅' },
+  { from: at(0, '電車に'), to: s(1), clip: 'police', badge: '東京・中央区 JR馬喰町駅' },
+  // ── Lời khai ──
+  { from: s(1), to: at(1, '中国籍'), clip: 'police2', badge: '警視庁が捜査' },
+  { from: at(1, '中国籍'), to: at(1, '「'), clip: 'signv', badge: 'JR馬喰町駅' },
+  { from: at(1, '「'), to: at(1, '選んだ'), clip: 'arrive3', badge: 'ホームドアのないホーム' },
+  { from: at(1, '選んだ'), to: s(2), clip: 'pass3', badge: 'ホームドアのないホーム' },
+  // ── Cách xảy ra ──
+  { from: s(2), to: at(2, 'すぐ後ろ'), clip: 'crowd', badge: 'JR馬喰町駅 ホーム' },
+  { from: at(2, 'すぐ後ろ'), to: at(2, '両手'), clip: 'arrive2', badge: 'JR馬喰町駅 ホーム' },
+  { from: at(2, '両手'), to: s(3), clip: 'pass2', badge: 'JR馬喰町駅 ホーム' },
+  { from: s(3), to: at(3, '小学校'), clip: 'stairs', badge: 'JR馬喰町駅' },
+  { from: at(3, '小学校'), to: s(4), still: 'bakurocho/flowers', focus: [0.55, 0.45], badge: '駅に手向けられた花' },
+  // ── Người đàn ông ──
+  { from: s(4), to: s(5), still: 'bakurocho/school', focus: [0.5, 0.6], badge: 'イメージ' },
+  { from: s(5), to: s(6), still: 'bakurocho/phone', focus: [0.6, 0.6], badge: 'イメージ' },
+  { from: s(6), to: at(6, '電車を'), clip: 'tunnel', badge: '総武快速線' },
+  { from: at(6, '電車を'), to: s(7), clip: 'pass2', badge: '総武快速線' },
+  { from: s(7), to: at(7, '簡単に'), clip: 'crowd', badge: 'JR馬喰町駅 ホーム' },
+  { from: at(7, '簡単に'), to: at(7, '警視庁'), clip: 'pass', badge: 'JR馬喰町駅 ホーム' },
+  { from: at(7, '警視庁'), to: s(8), still: 'bakurocho/keishicho', focus: [0.45, 0.5], badge: '警視庁' },
+  // ── Cửa chắn sân ga ──
+  { from: s(8), to: at(8, '馬喰町駅'), clip: 'arrive', badge: 'JR馬喰町駅' },
+  { from: at(8, '馬喰町駅'), to: s(9), still: 'bakurocho/nodoor', focus: [0.4, 0.6], badge: 'JR馬喰町駅 2番線' },
+  { from: s(9), to: at(9, '4000'), still: 'bakurocho/doors', focus: [0.5, 0.5], badge: 'ホームドア（別の駅）' },
+  { from: at(9, '4000'), to: 999, clip: 'sign', badge: '東京・中央区 JR馬喰町駅' },
+];
+
+/** Tiêu đề đứng yên: mỗi phần tử một dòng (ngắt ở chỗ tự nhiên), `{…}` tô đỏ. */
+const HEADLINE = [
+  'JR{馬喰町駅}のホームで、',
+  '{19歳の女子大学生}が{突き落とされ}、',
+  '電車にはねられて{死亡}。',
+  '逮捕の男は「{ホームドアの}',
+  '{ない駅を選んだ}」と供述しています。',
+];
+const SOURCES = '出典：毎日新聞・朝日新聞・時事通信・テレビ朝日・TBS（2026年11月30日〜12月1日）';
+const HOT = ['馬喰町駅', '19歳', '突き落とされ', '死亡', 'ホームドアのない駅', '列の先頭', '両手で', '誰にでも優しかった', '面識はなく', '10月', '日本に来てほしい', '断られ', '騒ぎを起こせば', '会える', '背の低い女性', '簡単に線路に落とせる', '殺人', '2028年度末', '2030年度', '4000番線'];
+
+export const Bakurocho: React.FC = () => (
+  <ClipFrame time={time} shots={SHOTS} foot="clips/bakurocho/foot.mp4" clips={CLIP} headline={HEADLINE} sources={SOURCES} hot={HOT} date="2026年12月1日" />
+);

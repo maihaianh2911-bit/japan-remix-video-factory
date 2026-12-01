@@ -31,6 +31,9 @@ ngày, Claude đi đủ danh sách này rồi mới đề xuất, không tìm th
 | `ijime` | いじめ79万件で過去最多、性的いじめ初調査8158件 | 70 s | 文部科学省, công bố 26/11/2026 |
 | `seki` | 関文科相の問責決議案、4票差で否決 (政治) | 70 s | 参院本会議 27/11/2026 (共同, ロイター) |
 | `daisanshi` | 第3子生まれたら1000万円 (自民提言) | 66 s | テレ朝/ABEMA 27–28/11/2026, 人口動態統計 2025 |
+| `bakurocho` | 馬喰町駅で19歳女子大学生が突き落とされ死亡 (kênh 11, #33; bản 2: cảnh quay ở trên, tiêu đề dưới) | 64 s | 毎日, 朝日, 時事, テレ朝, TBS, 産経 30/11–1/12/2026 |
+| `satocubs` | 佐藤輝明がカブス入団会見、背番号はまだ空欄 (kênh 10, #34) | 63 s | báo thể thao 27/11–1/12/2026 |
+| `bakurocho2` | 「死刑になれば母親に会える」馬喰町駅突き落とし、20歳中国人容疑者の供述 (kênh 11, #35) | 62 s | 産経, 読売, FNN, 集英社オンライン, ポストセブン 1/12/2026 |
 
 Mỗi video: `stories/<tên>/story.json` (lời đọc, nhạc, tiếng động), `caption.txt`, `music/`; ảnh trong
 `public/images/<tên>/`; cảnh trong `src/videos/<Tên>.tsx` (dùng `NewsFrame` của `src/frame.tsx` và đồ của
@@ -96,11 +99,25 @@ dòng cũ ở trên.
 và báo đã công bố; danh tính chưa xác nhận thì nói là chưa xác nhận; không nêu tên trẻ vị thành niên; ảnh thật người và
 hiện trường, che nửa giữa mặt bằng `tools/mask_faces.py`. Tin quá ít thông tin thì thêm số liệu thật cùng chủ đề (ví dụ
 số liệu cháy nhà của 消防庁), không thêm chi tiết không có trong tin.
+**Che mặt: chỉ một dải nhỏ ngang mắt** (chủ kênh, 2/12/2026, xem ảnh hook nghi phạm bị che nửa mặt: "chỉ che phần nhỏ ở mắt hắn thôi, che thế hết mất rồi"): dải khảm từ 30 % đến 47 % chiều cao khuôn mặt, rộng hết mặt (`stories/bakurocho2`); `tools/mask_faces.py` còn che nửa giữa, dùng tay cho dải mắt. **Hook có thể là hung thủ tách nền ghép lên ảnh hiện trường** (chủ kênh: "dùng ảnh hung thủ và ảnh ga tàu làm hook, kiểu tách nền đưa hình hung thủ lên"): rembg `isnet-general-use`, viền trắng mảnh, bóng mềm, chân mờ dần; chữ trên nền (biển ga) phải đọc được. **Khung "cảnh quay ở trên, tiêu đề dưới"**: `src/clipframe.tsx` (`bakurocho`, `bakurocho2`). **Video làm từ video chủ kênh gửi: không ghi tên kênh nguồn hay chữ 元動画 ở bất cứ đâu** (caption, credits, ghi chú, phiếu; chủ kênh, 1/12/2026).
 
 **Tin thể thao**: kết quả, kỷ lục, chuyển nhượng, khoảnh khắc mới nhất (大谷翔平, bóng chày, sumo, trượt băng, đội tuyển
 Nhật); chuyện tình, chuyện riêng của vận động viên là của kênh người nổi tiếng. Có con số so sánh (hợp đồng cũ, kỷ lục
 cũ) và nối với cầu thủ Nhật người xem biết (大谷). Tin còn chờ công bố chính thức thì nói rõ, và kiểm tra lại trước khi
 dựng.
+
+**Hook của tin thể thao: luôn là ảnh nền thể thao + người được nói tới đã tách nền** (chủ kênh, 1/12/2026, xem 3 kiểu
+thử của video 佐藤輝明: "kiểu 2 ổn đấy", rồi "luôn mở kiểu này"). Ảnh đầu tiên, từ khung hình đầu, trong khung mẩu báo:
+- **nền**: nơi của tin, nhìn là biết môn gì (sân bóng chày về đêm sáng đèn, sân băng, võ đài sumo…), đúng đội đúng
+  sân (tin Cubs → sân Wrigley của Cubs). Kiểu được chọn: sân về đêm, khán đài và mặt cỏ sáng đèn;
+- **người**: ảnh báo chí lớn, nét, mặt to, nên là lúc cười hay khoảnh khắc của tin (lấy bản 2400 px của bộ ảnh báo khi
+  có: ảnh 産経新聞 `…/resizer/v2/<id>.jpg?auth=…&width=2400`), tách nền bằng `python tin-tuc/scripts/hook.py <nền>
+  <ảnh người> public/images/<tên>/hook.jpg --crop … --x R` (rembg, `pip install rembg`): viền trắng mỏng, bóng mờ,
+  chỗ ảnh gốc cắt ngang người thì mờ dần; mặt ở nửa trên, không chữ hay tem nào đè lên mặt;
+- **tem đỏ** con số chính của tin (「6年190億円」) ở chân ảnh từ khung hình đầu, tem thứ hai (đen) khi giọng đọc tới chữ
+  của nó; ảnh hook đứng tới khoảng giây thứ 5, rồi tới ảnh thật của sự kiện;
+- caption có dòng ※ nói ảnh đầu là ảnh ghép (「※冒頭の画像は、…の写真と…の写真を合成したものです。」).
+Video đầu tiên làm theo kiểu này: `satocubs` (phiếu #34).
 
 **Ba kịch bản mẫu ngày 30/11/2026** (chưa dựng; danh tính và công bố chính thức phải kiểm tra lại trước khi dựng):
 - 宮城の山林で2遺体 (xã hội, khoảng 64 giây): 横浜市の高校1年の女子生徒が行方不明になっている事件で、誘拐の疑いで逮捕

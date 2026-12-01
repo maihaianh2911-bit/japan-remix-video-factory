@@ -1,0 +1,48 @@
+{
+  "channel": "k10",
+  "stage": "find",
+  "trial": true,
+  "title": "【試し・画像検索のみ】JR馬喰町駅で19歳女子大学生が突き落とされ死亡（ニュース tin-tuc/ の写真さがし、kênh 11 phiếu #33）",
+  "date": "2026-12-01",
+  "searches": [
+    "wiki:馬喰町駅",
+    "wiki:新日本橋駅",
+    "wiki:総武快速線",
+    "wiki:警視庁",
+    "web:馬喰町駅 突き落とし ホーム => a TV news image of an underground train platform at a Tokyo station",
+    "web:馬喰町駅 事件 警察 現場 => police officers at a Tokyo train station after an incident, news photo",
+    "web:馬喰町駅 献花 => flowers laid at a station entrance in Tokyo",
+    "web:馬喰町駅 ホーム 総武快速線 => an underground railway platform without platform screen doors",
+    "web:馬喰町駅 中国籍 男 送検 => a suspect being taken by police in a car, news photo",
+    "web:久松警察署 => the Hisamatsu police station building in Tokyo",
+    "web:総武快速線 電車 ホーム 到着 => a Sobu rapid line train arriving at a platform",
+    "web:京葉線 電車 ホーム => a Keiyo line train at a station platform",
+    "web:新日本橋駅 ホーム => an underground station platform in Tokyo",
+    "web:日本語学校 留学生 授業 => foreign students in a Japanese language classroom, photograph",
+    "web:スマートフォン 電話 手元 => a hand holding a smartphone making a phone call, photograph",
+    "web:JR東日本 ホームドア 設置 => platform screen doors at a JR East station",
+    "web:ホームドア 未設置 ホーム 点字ブロック => a station platform edge with a yellow tactile line and no barrier",
+    "web:井林 国交大臣 会見 => the Japanese transport minister at a press conference",
+    "web:馬喰町駅 出入口 => the entrance of Bakurocho station in Tokyo",
+    "page:https://news.yahoo.co.jp/articles/98709200f7b436f6457110126c2edb4404cc75f3",
+    "page:https://news.yahoo.co.jp/articles/24a72f9aa51284db7bfb9d60c98e2585a9266660",
+    "page:https://news.yahoo.co.jp/articles/a0bef950ea6a62db8f5bb574b2aa3cc9e5a6478d",
+    "page:https://www.jiji.com/jc/article?k=2026120100103&g=soc",
+    "page:https://news.yahoo.co.jp/articles/77cf313244ded6df15ee678d1be61e65a3e8c52b",
+    "page:https://news.yahoo.co.jp/articles/3df87127b3ee25762475d6873a9943c5d804e634",
+    "page:https://news.yahoo.co.jp/articles/68164150298d9d01bbe0073aaef8acbda7c29c08",
+    "page:https://news.yahoo.co.jp/articles/5ea4048c7426944920c07aa6d3cbbe17ba4be43e",
+    "page:https://news.yahoo.co.jp/pickup/6604627",
+    "page:https://article.auone.jp/6357c12a-6c50-427e-b8a6-7a705676a338",
+    "page:https://www.nikkei.com/article/DGXZQOUD30A4W0Q6A131C2000000/"
+  ],
+  "scenes": [
+    {
+      "label": "馬喰町駅",
+      "headline": "馬喰町駅で\n突き落とされ死亡",
+      "lines": [
+        {"text": "30日夕方、東京のJR馬喰町駅で、19歳の女子大学生がホームから突き落とされ、電車にはねられて死亡しました。", "quote": true}
+      ]
+    }
+  ]
+}
