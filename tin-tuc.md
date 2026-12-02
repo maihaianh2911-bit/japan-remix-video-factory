@@ -5,6 +5,8 @@ video; **caption** là lời giới thiệu để đăng kèm video.
 
 Video bị xoá khỏi đây sau 14 ngày: hãy tải về sớm.
 
+- 2026-12-02 · kênh 11. Tin xã hội · **カメラ仕掛け自宅を監視か 留守を狙った窃盗 愛知・津島市** (1:03) · phiếu #44 — [video](tin-tsushima/video.mp4) · [caption](tin-tsushima/caption.txt) · [phụ đề](tin-tsushima/subtitles.srt) · [nguồn](tin-tsushima/credits.txt)
+- 2026-12-02 · kênh 11. Tin xã hội · **東関東道でトレーラー横転相次ぐ ドラレコが捉えた瞬間** (1:04) · phiếu #43 — [video](tin-trailer/video.mp4) · [caption](tin-trailer/caption.txt) · [phụ đề](tin-trailer/subtitles.srt) · [nguồn](tin-trailer/credits.txt)
 - 2026-12-02 · kênh 10. Tin thể thao · **大の里、豊昇龍らが熊本城で献花 被災の義ノ富士「早い復旧復興を」** (1:03) · phiếu #46 — [video](tin-kumamoto/video.mp4) · [caption](tin-kumamoto/caption.txt) · [phụ đề](tin-kumamoto/subtitles.srt) · [nguồn](tin-kumamoto/credits.txt)
 - 2026-12-02 · kênh 10. Tin thể thao · **「31位のくせに」と皮肉られたU-17日本代表、韓国に3-0** (1:03) · phiếu #45 — [video](tin-u17korea/video.mp4) · [caption](tin-u17korea/caption.txt) · [phụ đề](tin-u17korea/subtitles.srt) · [nguồn](tin-u17korea/credits.txt)
 - 2026-12-02 · kênh 10. Tin thể thao · **井上尚弥vsバム交渉、井上陣営「書面で600万ドル提示」** (1:03) · phiếu #40 — [video](tin-inouebam/video.mp4) · [caption](tin-inouebam/caption.txt) · [phụ đề](tin-inouebam/subtitles.srt) · [nguồn](tin-inouebam/credits.txt)
