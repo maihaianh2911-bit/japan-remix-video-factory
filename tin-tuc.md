@@ -5,6 +5,8 @@ video; **caption** là lời giới thiệu để đăng kèm video.
 
 Video bị xoá khỏi đây sau 14 ngày: hãy tải về sớm.
 
+- 2026-12-02 · kênh 10. Tin thể thao · **大の里、豊昇龍らが熊本城で献花 被災の義ノ富士「早い復旧復興を」** (1:03) · phiếu #46 — [video](tin-kumamoto/video.mp4) · [caption](tin-kumamoto/caption.txt) · [phụ đề](tin-kumamoto/subtitles.srt) · [nguồn](tin-kumamoto/credits.txt)
+- 2026-12-02 · kênh 10. Tin thể thao · **「31位のくせに」と皮肉られたU-17日本代表、韓国に3-0** (1:03) · phiếu #45 — [video](tin-u17korea/video.mp4) · [caption](tin-u17korea/caption.txt) · [phụ đề](tin-u17korea/subtitles.srt) · [nguồn](tin-u17korea/credits.txt)
 - 2026-12-02 · kênh 10. Tin thể thao · **井上尚弥vsバム交渉、井上陣営「書面で600万ドル提示」** (1:03) · phiếu #40 — [video](tin-inouebam/video.mp4) · [caption](tin-inouebam/caption.txt) · [phụ đề](tin-inouebam/subtitles.srt) · [nguồn](tin-inouebam/credits.txt)
 - 2026-12-02 · kênh 11. Tin xã hội · **堺市のアパート全焼、2人死亡3人けが 茨木市でも1人死亡** (1:04) · phiếu #38 — [video](tin-sakai/video.mp4) · [caption](tin-sakai/caption.txt) · [phụ đề](tin-sakai/subtitles.srt) · [nguồn](tin-sakai/credits.txt)
 - 2026-12-01 · kênh 10. Tin thể thao · **りくりゅうが流行語年間大賞、フィギュア界から20年ぶり** (1:03) · phiếu #37 — [video](tin-ryukogo/video.mp4) · [caption](tin-ryukogo/caption.txt) · [phụ đề](tin-ryukogo/subtitles.srt) · [nguồn](tin-ryukogo/credits.txt)
