@@ -164,3 +164,25 @@ Nhạc: Claude Debussy, 2nd Arabesque (JMC, Han), Wikimedia Commons, CC BY-SA 4.
 Kênh 11 (Tin xã hội), phiếu #38. Khung chung `src/clipframe.tsx`. Cảnh quay do chủ kênh cung cấp (3 video gửi trong chat), cắt né chữ và logo của đài, màu đậm hơn: `public/clips/sakai/foot.mp4` (43,6 s). Không dùng đoạn thấy rõ mặt người. Không có ảnh tĩnh.
 
 Nhạc: Erik Satie, Gymnopédie No.1, Wikimedia Commons, Public domain (file của `ijime`).
+
+## 「井上尚弥vsバム交渉、井上陣営「書面で600万ドル提示」」 (`stories/inouebam`)
+
+Kênh 10. Tin thể thao, phiếu #40. Khung `ClipFrame`, chỉ ảnh tĩnh. Tìm trong phiên chat bằng `web_search` của
+`news/find.py`. Ảnh web: không rõ giấy phép, ghi tên trang. Ảnh hook `hook.jpg` là ảnh ghép: 井上尚弥 cầm các đai (スポーツ報知,
+2022) tách nền, đặt lên ảnh võ đài trong Tokyo Dome (`tin-tuc/scripts/hook.py --size 1620x1143`).
+
+| File | Pick | Cỡ | Trang |
+| --- | --- | --- | --- |
+| `inouebam/hook.jpg` | ghép | 1620×1143 | https://hochi.news/articles/20221213-OHT1T51231.html ・ https://www.tora2ro.com/tokyodome0506/ |
+| `inouebam/belts.jpg` | web | 1200×919 | https://www.sponichi.co.jp/battle/news/2026/05/04/gazo/20260503s10021000449000p.html |
+| `inouebam/dome.jpg` | web | 1800×1350 | https://ameblo.jp/boknows/entry-12851285420.html (資料写真) |
+| `inouebam/bam.jpg` | web | 1800×1013 | https://www.dazn.com/ja-JP/news/%E3%83%9C%E3%82%AF%E3%82%B7%E3%83%B3%E3%82%B0/2024-06-30-boxing-jesse-bam-rodriguez-juan-francisco-estrada-next-opponent/1g7eg6pp8naxa1ugpzc7rmklvp (資料写真) |
+| `inouebam/bam2.jpg` | web | 1800×1013 | https://news.yahoo.co.jp/expert/articles/65b55286ef2ac197fd0e4dbd70b7e790dc9573f2 (資料写真) |
+| `inouebam/hearn.jpg` | web | 1800×1274 | https://news.yahoo.co.jp/expert/articles/5e57cc740ed075d8fc3e68a08cfe395b6eae82de |
+| `inouebam/crowd.jpg` | web | 1200×901 | https://news.mynavi.jp/article/20240122-2867539/ (資料写真) |
+| `inouebam/kaiken.jpg` | web | 1200×874 | https://www.sponichi.co.jp/battle/news/2026/03/07/gazo/20260306s10021000406000p.html |
+| `inouebam/hearn2.jpg` | web | 1251×1800 | https://en.wikipedia.org/wiki/Eddie_Hearn |
+| `inouebam/ring.jpg` | web | 1800×1350 | https://www.tora2ro.com/tokyodome0506/ (資料写真) |
+| `inouebam/corner.jpg` | web | 773×1200 | https://hochi.news/articles/20230725-OHT1T51213.html (資料写真) |
+
+Nhạc: Erik Satie, Gnossienne No.1, Wikimedia Commons, Public domain (file của `seki`).
