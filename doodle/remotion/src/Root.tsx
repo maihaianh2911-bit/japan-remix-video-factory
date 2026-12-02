@@ -6,6 +6,7 @@ import {Subway, SUBWAY_SECONDS} from './Subway';
 import {ShinkansenVideo, SHINKANSEN_SECONDS} from './Shinkansen';
 import {TenjiVideo, TENJI_SECONDS} from './Tenji';
 import {MukadeVideo, MUKADE_SECONDS} from './Mukade';
+import {KokoroTrial, KOKORO_SECONDS} from './Kokoro';
 
 export const Root: React.FC = () => (
   <>
@@ -13,5 +14,6 @@ export const Root: React.FC = () => (
     <Composition id="Shinkansen" component={ShinkansenVideo} durationInFrames={Math.round(SHINKANSEN_SECONDS * 30)} fps={30} width={1080} height={1920} />
     <Composition id="Tenji" component={TenjiVideo} durationInFrames={Math.round(TENJI_SECONDS * 30)} fps={30} width={1080} height={1920} />
     <Composition id="Mukade" component={MukadeVideo} durationInFrames={Math.round(MUKADE_SECONDS * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="Kokoro" component={KokoroTrial} durationInFrames={Math.round(KOKORO_SECONDS * 30)} fps={30} width={1080} height={1920} />
   </>
 );
