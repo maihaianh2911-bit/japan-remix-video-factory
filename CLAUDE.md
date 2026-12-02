@@ -333,6 +333,10 @@ iron rule 1). A new look is a change of the channel file and of the frame code, 
   **Channel 2 is the British royal family only** (owner, 02/12/2026, when Claude proposed a script on Grace Kelly and
   the Prince of Monaco: "cái gì v, đang làm hoàng gia anh cơ mà"): no Monaco, no other country's royals, no old
   Chinese dynasty, whatever the channel's older name 世界の王室 or older lines here say.
+  **Elizabeth II at the centre** (owner, 02/12/2026, after a script on Charles and his mother was judged "k hay" and one on
+  Harry and Diana's forget-me-nots was set aside: "làm về nữ hoàng elizabet đi, ng nhật chỉ quen bà này thôi"): every
+  story is one of Elizabeth II's own life (her love, her family, her losses), she is the name in the hook and the face
+  of the first picture.
   **The script rules of 29/11/2026 (no longer for k10 since 02/12/2026, kept as the record)** (owner, in the chat that looked into the videos without views: of the day's
   videos "0 video nào có view, tỉ lệ xem hết chỉ loanh quanh 8-10%, xem tb cũng ngắn". The owner had Claude write two
   trial scripts for the Japanese imperial-family channel, corrected each draft, said "2 kịch bản vừa rồi ổn đấy" and
