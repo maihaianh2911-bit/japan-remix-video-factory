@@ -1,12 +1,12 @@
-// 人の目が気になる人に起きている3つの錯覚 — a trial (2/12/2026) of the psychology channel (channel 14 of
-// japan-news-video-factory), drawn with Remotion: the lay-out of the owner's model videos (a big two-row title at the
+// 人の目が気になる人に起きている3つの錯覚 — the first video (2/12/2026, issue #143 of japan-news-video-factory) of the
+// psychology channel (channel 14 of that repo), drawn with Remotion: the lay-out of the owner's model videos (a big two-row title at the
 // top, a 16:9 picture in the middle with the chapter at its corner and the words at its foot, the rest dark), the
-// pictures drawn by code on the kit of the drawn videos. Timed on the voice (src/timings/kokoro-hitonome-thu.json).
+// pictures drawn by code on the kit of the drawn videos. Timed on the voice (src/timings/hitonome-sakkaku.json).
 import React from 'react';
 import {AbsoluteFill, continueRender, delayRender, useCurrentFrame} from 'remotion';
 import {useEffect, useState} from 'react';
 import {W, H, INK, RED, SKIN, clamp, prog, lerp, easeOut, easeInOut, pop, makeT, Timing, Defs, Person, PersonProps, Stamp} from './kit';
-import timing from './timings/kokoro-hitonome-thu.json';
+import timing from './timings/hitonome-sakkaku.json';
 
 const T = makeT(timing as Timing);
 export const KOKORO_SECONDS = T.total;
@@ -157,13 +157,40 @@ const Bar: React.FC<{x: number; base: number; w: number; h: number; c: string; l
   </g>
 );
 
+
+// a five-point star, filled or empty
+const Star: React.FC<{x: number; y: number; r: number; on: boolean; o?: number; dy?: number; rot?: number}> = ({x, y, r, on, o = 1, dy = 0, rot = 0}) => {
+  const d = Array.from({length: 10}).map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; return `${i ? 'L' : 'M'} ${Math.cos(a) * rr} ${Math.sin(a) * rr}`; }).join(' ') + ' Z';
+  return <path transform={`translate(${x} ${y + dy}) rotate(${rot})`} d={d} fill={on ? '#f2b632' : '#d9d4cc'} opacity={o} {...S({strokeWidth: 4})} />;
+};
+const Heart: React.FC<{x: number; y: number; k: number; c?: string}> = ({x, y, k, c = RED}) => (
+  <path transform={`translate(${x} ${y}) scale(${k})`} d="M 0 26 C -40 -2, -40 -34, -16 -36 C -6 -36, 0 -28, 0 -22 C 0 -28, 6 -36, 16 -36 C 40 -34, 40 -2, 0 26 Z" fill={c} {...S({strokeWidth: 4})} />
+);
+// a pane of glass in front of whatever is drawn before it
+const Glass: React.FC<{x: number; y: number; w: number; h: number; o?: number}> = ({x, y, w, h, o = 1}) => (
+  <g opacity={o}>
+    <rect x={x} y={y} width={w} height={h} rx={14} fill="#bfe3f2" opacity={0.42} />
+    <rect x={x} y={y} width={w} height={h} rx={14} fill="none" stroke="#e9f7fd" strokeWidth={8} />
+    <path d={`M ${x + 40} ${y + 70} L ${x + 120} ${y + 20} M ${x + 40} ${y + 130} L ${x + 190} ${y + 36}`} stroke="#ffffff" strokeWidth={10} strokeLinecap="round" opacity={0.8} />
+  </g>
+);
+const Card: React.FC<{x: number; y: number; w: number; h: number; title: string; stars: number; c: string; k: number}> = ({x, y, w, h, title, stars, c, k}) => (
+  <g transform={`translate(${x} ${y}) scale(${k})`} filter="url(#dropS)">
+    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={16} fill="#fbfaf4" {...S({strokeWidth: 5})} />
+    <rect x={-w / 2} y={-h / 2} width={w} height={64} rx={16} fill={c} />
+    <rect x={-w / 2} y={-h / 2 + 40} width={w} height={24} fill={c} />
+    <text x={0} y={-h / 2 + 44} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={32} fill="#fff">{title}</text>
+    {[0, 1, 2, 3, 4].map(n => <Star key={n} x={-w / 2 + w * (n + 0.5) / 5} y={30} r={30} on={n < stars} />)}
+  </g>
+);
+
 // the meeting room as it is: three colleagues seated behind the table, you standing at the board
-const Meeting: React.FC<{t: number; stare?: number; papers?: boolean; youMood?: PersonProps['mood']; mates?: PersonProps['mood']}> = ({t, stare = 0, papers = false, youMood = 'ok', mates = 'ok'}) => {
+const Meeting: React.FC<{t: number; stare?: number; papers?: boolean; youMood?: PersonProps['mood']; mates?: PersonProps['mood']; board?: boolean}> = ({t, stare = 0, papers = false, youMood = 'ok', mates = 'ok', board = true}) => {
   const seats = [110, 300, 490];
   return (
     <g>
       <Wall />
-      <Board x={620} y={60} />
+      {board && <Board x={620} y={60} />}
       {seats.map((sx, i) => (
         <Person key={i} x={sx} y={640} s={0.58} t={t} id={'m' + i} {...OTHERS[i]} mood={papers ? 'flat' : mates} look={papers ? -6 : stare ? 12 : 4}
           armL={papers ? [18, 70] : [10, 8]} armR={papers ? [18, 70] : [10, 8]} noShadow />
@@ -328,6 +355,195 @@ const shots: Shot[] = [
       })()}
     </g>);
   }},
+  // 二つ目は、顔が熱くなったのも、声が上ずったのも、全部ばれていた、という錯覚。
+  {a: T.s(12), chapter: '錯覚②　全部ばれている', draw: (t) => {
+    const hot = prog(t, T.at(12, '顔が熱く') - 0.1, 0.6), wave = t >= T.at(12, '声が') - 0.1;
+    return (<g>
+      <rect width={SW} height={SH} fill="#e9d2c4" />
+      <Board x={60} y={110} />
+      <Person x={600} y={940} s={1.05} t={t} id="you6" {...YOU} mood="wow" />
+      <ellipse cx={600} cy={940 - 1.05 * 500} rx={82} ry={70} fill="#e2453a" opacity={0.38 * hot} />
+      {hot > 0.4 && [0, 1, 2].map(k => { const ph = (t * 1.2 + k / 3) % 1; return <path key={k} d={`M ${530 + k * 70} ${300 - ph * 120} q 14 -18 0 -36 q -14 -18 0 -36`} fill="none" stroke="#fbfaf4" strokeWidth={7} strokeLinecap="round" opacity={Math.sin(ph * Math.PI)} />; })}
+      {wave && <g transform="translate(700 420)">
+        <path d={`M 0 0 ${Array.from({length: 10}).map((_, k) => `L ${24 + k * 24} ${(k % 2 ? -1 : 1) * (14 + 10 * Math.sin(t * 30 + k))}`).join(' ')}`} fill="none" stroke={RED} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+        <text x={130} y={-50} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={46} fill={RED}>そ、その…</text>
+      </g>}
+    </g>);
+  }},
+  {a: T.at(12, '全部ばれて') - 0.1, chapter: '錯覚②　全部ばれている', draw: (t) => {
+    const beat = 1 + 0.12 * Math.max(0, Math.sin(t * 9));
+    return (<g>
+      <Wall c="#e0c9bd" floor="#a3806c" />
+      <Person x={540} y={700} s={0.78} t={t} id="you7" {...YOU} mood="wow" />
+      <Glass x={380} y={60} w={320} h={520} />
+      <Heart x={540} y={455} k={1.2 * beat} />
+      {[130, 950].map((ex, k) => <Eye key={k} x={ex} y={200 + k * 40} s={1.1} look={[k ? -1 : 1, 0.3]} k={pop(t, T.at(12, '全部ばれて') + k * 0.15)} />)}
+      <text x={790} y={470} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={46} fill={RED} opacity={prog(t, T.at(12, '全部ばれて'), 0.3)}>ドキドキ</text>
+    </g>);
+  }},
+  // これは、透明性の錯覚と呼ばれる。
+  {a: T.s(13), chapter: '錯覚②　透明性の錯覚', draw: (t) => (<g>
+    <rect width={SW} height={SH} fill="#1c2a36" />
+    <circle cx={540} cy={340} r={260} fill="url(#glow)" opacity={0.18} />
+    <Person x={540} y={680} s={0.72} t={t} id="you8" {...YOU} mood="flat" />
+    <Glass x={370} y={150} w={340} h={430} />
+    <Heart x={540} y={410} k={1.1 * (1 + 0.1 * Math.max(0, Math.sin(t * 9)))} />
+    {t >= T.at(13, '透明性') - 0.1 && <g transform={`translate(540 90) scale(${pop(t, T.at(13, '透明性') - 0.1)})`}><rect x={-210} y={-46} width={420} height={92} rx={14} fill="#fbfaf4" {...S()} /><text x={0} y={18} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={54} fill="#2f5a9a">透明性の錯覚</text></g>}
+  </g>)},
+  // 話し手が思うほど、聞き手は、緊張に気づいていない。
+  {a: T.s(14), chapter: '錯覚②　透明性の錯覚', draw: (t) => {
+    const g1 = easeOut(prog(t, T.at(14, '話し手'), 0.7)), g2 = easeOut(prog(t, T.at(14, '聞き手'), 0.6));
+    return (<g>
+      <rect width={SW} height={SH} fill="#efe7d4" />
+      <Person x={150} y={300} s={0.32} t={t} id="you9" {...YOU} mood="wow" noShadow />
+      <Person x={150} y={520} s={0.32} t={t} id="mate9" {...MATE} mood="ok" noShadow />
+      <text x={300} y={150} fontFamily={SANS} fontWeight={700} fontSize={36} fill={INK}>話し手が思う「ばれ具合」</text>
+      <rect x={300} y={175} width={680} height={70} rx={12} fill="#fbfaf4" {...S({strokeWidth: 4})} />
+      <rect x={300} y={175} width={680 * 0.9 * g1} height={70} rx={12} fill={RED} {...S({strokeWidth: 4})} />
+      <text x={300} y={350} fontFamily={SANS} fontWeight={700} fontSize={36} fill={INK} opacity={clamp(g2 * 4)}>聞き手が気づいた緊張</text>
+      <rect x={300} y={375} width={680} height={70} rx={12} fill="#fbfaf4" {...S({strokeWidth: 4})} opacity={clamp(g2 * 4)} />
+      <rect x={300} y={375} width={Math.max(1, 680 * 0.28 * g2)} height={70} rx={12} fill="#3d74c4" {...S({strokeWidth: 4})} opacity={clamp(g2 * 4)} />
+    </g>);
+  }},
+  // あなたの焦りは、会議室の誰にも、ほとんど見えていなかった。
+  {a: T.s(15), chapter: '錯覚②　透明性の錯覚', draw: (t) => (<g>
+    <Meeting t={t} youMood="ok" board={false} />
+    {t >= T.at(15, '会議室の') - 0.1 && <Thought x={330} y={115} w={330} h={170} tx={300} ty={290} k={pop(t, T.at(15, '会議室の') - 0.1)}>
+      <g transform="translate(-60 70) scale(0.22)"><Person x={0} y={0} t={t} id="mini1" {...YOU} mood="ok" noShadow /></g>
+      <text x={60} y={10} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={34} fill={INK}>ふつう</text>
+    </Thought>}
+    {t >= T.at(15, 'ほとんど') - 0.1 && <g transform={`translate(820 150) scale(${pop(t, T.at(15, 'ほとんど') - 0.1)})`}><circle r={50} fill="#fbfaf4" {...S({strokeWidth: 5})} /><Heart x={0} y={4} k={0.9} /><path d="M -36 36 L 36 -36" stroke={INK} strokeWidth={9} strokeLinecap="round" /><text x={0} y={92} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={32} fill={INK}>見えない</text></g>}
+  </g>)},
+  // 三つ目は、あの一言で、自分の評価が下がった、という錯覚。
+  {a: T.s(16), chapter: '錯覚③　評価が下がった', draw: (t) => {
+    const down = t >= T.at(16, '下がった') - 0.1;
+    return (<g>
+      <rect width={SW} height={SH} fill="#2a2e3e" />
+      <Person x={200} y={640} s={0.62} t={t} id="you10" {...YOU} mood={down ? 'sad' : 'doubt'} />
+      <g transform="translate(660 250)" filter="url(#dropS)">
+        <rect x={-300} y={-150} width={600} height={300} rx={18} fill="#fbfaf4" {...S({strokeWidth: 6})} />
+        <text x={0} y={-80} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={44} fill={INK}>あなたの評価</text>
+        {[0, 1, 2, 3, 4].map(n => { const fall = down && n >= 2 ? prog(t, T.at(16, '下がった') - 0.1 + (4 - n) * 0.12, 0.6) : 0;
+          return <Star key={n} x={-220 + n * 110} y={30} r={44} on={!(down && n >= 2 && fall > 0.2)} dy={fall * 260} o={1 - fall * 0.6} rot={fall * 80} />; })}
+      </g>
+      {down && <path d="M 1000 160 V 330 M 970 300 L 1000 336 L 1030 300" fill="none" stroke={RED} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" opacity={prog(t, T.at(16, '下がった'), 0.3)} />}
+    </g>);
+  }},
+  // だが、失敗を見ていた人は、本人が恐れるより、ずっと甘く評価することがわかっている。
+  {a: T.s(17), chapter: '錯覚③　評価が下がった', draw: (t) => (<g>
+    <rect width={SW} height={SH} fill="#efe7d4" />
+    {t < T.at(17, '本人が') + 0.3 && <g opacity={1 - prog(t, T.at(17, '本人が') - 0.1, 0.3)}>
+      {[300, 540, 780].map((px, k) => <Person key={k} x={px} y={660} s={0.6} t={t} id={'o' + k} {...OTHERS[k]} mood="ok" />)}
+      <g transform={`translate(540 80) scale(${pop(t, T.s(17) + 0.3)})`}><rect x={-200} y={-42} width={400} height={84} rx={12} fill="#fbfaf4" {...S()} /><text x={0} y={16} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={44} fill={INK}>見ていた人たち</text></g>
+    </g>}
+    <Card x={290} y={260} w={440} h={260} title="本人が恐れた評価" stars={2} c={RED} k={pop(t, T.at(17, '本人が') - 0.1)} />
+    <Card x={790} y={260} w={440} h={260} title="見ていた人の評価" stars={4} c="#3d74c4" k={pop(t, T.at(17, 'ずっと甘く') - 0.1)} />
+    {t >= T.at(17, '評価する') && <Stamp t={t} text="思ったより甘い" x={790} y={470} size={48} a={T.at(17, '評価する')} />}
+  </g>)},
+  // 同僚が見ているのは、あの一言ではなく、毎日のあなただからだ。
+  {a: T.s(18), chapter: '錯覚③　評価が下がった', draw: (t) => {
+    const all = prog(t, T.at(18, '毎日の') - 0.1, 0.8);
+    const moods: PersonProps['mood'][] = ['smile', 'ok', 'laugh', 'smile', 'ok', 'smile', 'laugh', 'ok', 'smile', 'ok', 'smile', 'laugh'];
+    return (<g>
+      <rect width={SW} height={SH} fill="#1f2433" />
+      {Array.from({length: 12}).map((_, n) => {
+        const cx = 120 + (n % 6) * 168, cy = 150 + Math.floor(n / 6) * 220, bad = n === 7;
+        const on = bad ? 1 : clamp(all * 12 - (n < 7 ? n : n - 1) * 0.8);
+        return (<g key={n} opacity={bad ? 1 : 0.25 + 0.75 * on}>
+          <rect x={cx - 74} y={cy - 96} width={148} height={190} rx={10} fill={bad ? '#f3d8d2' : '#fbfaf4'} {...S({strokeWidth: 4, stroke: bad ? RED : INK})} />
+          <text x={cx - 62} y={cy - 66} fontFamily={SANS} fontWeight={700} fontSize={22} fill="#9a958c">{n + 1}日</text>
+          <g transform={`translate(${cx} ${cy + 86}) scale(0.24)`}><Person x={0} y={0} t={t} id={'d' + n} {...YOU} mood={bad ? 'wow' : moods[n]} noShadow armR={n % 3 === 0 ? [140, 160] : [12, 8]} /></g>
+        </g>);
+      })}
+      {t >= T.at(18, 'あの一言') - 0.1 && t < T.at(18, '毎日の') + 0.4 && <circle cx={120 + 168} cy={150 + 220} r={110} fill="none" stroke={RED} strokeWidth={8} opacity={prog(t, T.at(18, 'あの一言') - 0.1, 0.2)} />}
+    </g>);
+  }},
+  // 3つの錯覚に共通しているのは、あなたが自分を、周りよりずっと厳しい目で見ている、ということだ。
+  {a: T.s(19), chapter: 'むすび', draw: (t) => {
+    const look = t >= T.at(19, 'あなたが') - 0.1;
+    return (<g>
+      <rect width={SW} height={SH} fill="#2a2e3e" />
+      {!look && (['light', 'glass', 'down'] as const).map((kind, k) => <Icon key={kind} kind={kind} x={300 + k * 240} y={290} k={pop(t, T.s(19) + k * 0.2)} />)}
+      {look && <g>
+        <Person x={540} y={660} s={0.5} t={t} id="you11" {...YOU} mood="sad" />
+        <g transform={`translate(220 200) scale(${pop(t, T.at(19, '自分を') - 0.1)})`}>
+          <Eye x={0} y={0} s={2.0} look={[1, 0.8]} />
+          <path d="M -120 -78 L 110 -40" stroke={INK} strokeWidth={22} strokeLinecap="round" />
+          <text x={0} y={160} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={38} fill="#fbfaf4">自分の目</text>
+        </g>
+        {t >= T.at(19, '周りより') - 0.1 && <g transform={`translate(860 200) scale(${pop(t, T.at(19, '周りより') - 0.1)})`}>
+          {[-90, 0, 90].map((dx, k) => <g key={k}><Eye x={dx} y={k === 1 ? -30 : 10} s={0.62} look={[-0.8, 0.6]} /><path d={`M ${dx - 34} ${(k === 1 ? -30 : 10) - 40} Q ${dx} ${(k === 1 ? -30 : 10) - 58} ${dx + 34} ${(k === 1 ? -30 : 10) - 40}`} fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round" /></g>)}
+          <text x={0} y={160} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={38} fill="#fbfaf4">周りの目</text>
+        </g>}
+      </g>}
+    </g>);
+  }},
+  // 人の目が気になるのは、それだけ、周りの人を大切にしている証拠でもある。
+  {a: T.s(20), chapter: 'むすび', draw: (t) => {
+    const warm = prog(t, T.at(20, '大切に') - 0.2, 0.6);
+    return (<g>
+      <rect width={SW} height={SH} fill="#e8d6b8" />
+      <circle cx={540} cy={300} r={420} fill="url(#glow)" opacity={0.5 * warm} />
+      {[170, 910].map((px, k) => <Person key={k} x={px} y={660} s={0.6} t={t} id={'h' + k} {...OTHERS[k * 2]} mood="smile" flip={k === 1} />)}
+      <Person x={540} y={640} s={0.66} t={t} id="you12" {...YOU} mood={warm > 0.5 ? 'smile' : 'ok'} armL={[40, 60]} armR={[40, 60]} />
+      {warm > 0 && [[360, 140], [540, 70], [720, 140]].map(([hx, hy], k) => <Heart key={k} x={hx} y={hy - 10 * Math.sin(t * 2 + k)} k={1.1 * pop(t, T.at(20, '大切に') - 0.2 + k * 0.15)} />)}
+    </g>);
+  }},
+  // だから今夜、布団の中で、あの一言がまたよみがえったら、隣の席の同僚の顔を思い出してほしい。
+  {a: T.s(21), chapter: 'むすび', draw: (t) => {
+    const mate = t >= T.at(21, '隣の席') - 0.1;
+    const k = pop(t, T.at(21, 'あの一言') - 0.1);
+    return (<g>
+      <NightRoom />
+      <Futon x={420} y={470} w={620} c="#7a8fc4" />
+      <LyingHead x={230} y={418} s={0.62} t={t} />
+      {t >= T.at(21, 'あの一言') - 0.1 && <Thought x={600} y={190} w={440} h={260} tx={280} ty={350} k={mate ? 1 : k}>
+        {!mate && <g transform="translate(-170 -104) scale(0.31)"><Meeting t={t} youMood="wow" /></g>}
+        {mate && <g transform={`scale(${pop(t, T.at(21, '隣の席') - 0.1)})`}>
+          <ellipse cx={0} cy={10} rx={84} ry={88} fill={SKIN} {...S()} />
+          <path d="M -86 0 C -92 -96, 92 -98, 86 0 C 66 -44, -66 -44, -86 0 Z" fill="#3a2a22" {...S({strokeWidth: 4.5})} />
+          <g fill="rgba(255,255,255,0.12)" stroke={INK} strokeWidth={5}><circle cx={-30} cy={14} r={24} /><circle cx={30} cy={14} r={24} /></g>
+          <path d="M -40 14 Q -30 20 -20 14 M 20 14 Q 30 20 40 14" fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+          <path d="M -18 54 Q 0 66 18 54" fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+        </g>}
+      </Thought>}
+    </g>);
+  }},
+  // あの人は、もう、覚えていない。
+  {a: T.s(22), chapter: 'むすび', draw: (t) => (<g>
+    <NightRoom />
+    <Futon x={480} y={470} w={620} c="#d9a35a" />
+    <LyingHead x={290} y={418} s={0.62} t={t} asleep hair="#3a2a22" glasses />
+    <Zzz x={380} y={300} t={t} />
+    <Thought x={720} y={180} w={300} h={170} tx={380} ty={330} k={pop(t, T.s(22) + 0.2)}>
+      <g transform="translate(0 6)"><path d="M -70 -10 H 70 Q 66 50 0 56 Q -66 50 -70 -10 Z" fill="#c94a3a" {...S({strokeWidth: 4})} /><path d="M -52 -10 Q -40 -26 -20 -14 Q 0 -30 20 -14 Q 40 -26 52 -10" fill="#f1d27a" {...S({strokeWidth: 3})} /><path d="M 30 -60 L 60 -4 M 46 -66 L 70 -6" stroke={INK} strokeWidth={5} strokeLinecap="round" />{[-30, 0].map(dx => <path key={dx} d={`M ${dx} -36 q 8 -12 0 -24`} fill="none" stroke="#9a958c" strokeWidth={4} strokeLinecap="round" />)}</g>
+    </Thought>
+  </g>)},
+  // コメント欄で聞かせてほしい。 3つの錯覚のうち、あなたに一番当てはまったのは、どれだったか。
+  {a: T.s(23), chapter: 'あなたは？', draw: (t) => {
+    const ask = t >= T.s(24) - 0.1;
+    const names = ['スポットライト効果', '透明性の錯覚', '評価が下がった'];
+    return (<g>
+      <rect width={SW} height={SH} fill="#1f2433" />
+      {!ask && <g transform={`translate(540 290) scale(${pop(t, T.s(23))})`} filter="url(#dropS)">
+        <rect x={-330} y={-150} width={660} height={300} rx={26} fill="#fbfaf4" {...S({strokeWidth: 6})} />
+        <circle cx={-240} cy={-60} r={44} fill="#c9c3b6" {...S({strokeWidth: 4})} />
+        <rect x={-170} y={-90} width={360} height={24} rx={12} fill="#d9d4cc" />
+        <rect x={-170} y={-50} width={240} height={24} rx={12} fill="#d9d4cc" />
+        <rect x={-280} y={50} width={560} height={64} rx={32} fill="#efe7d4" {...S({strokeWidth: 4})} />
+        <text x={-250} y={94} fontFamily={SANS} fontWeight={700} fontSize={32} fill="#9a958c">コメントを書く…</text>
+        <rect x={(-250 + ((t * 2) % 1 < 0.5 ? 0 : 0)) + 260} y={62} width={4} height={40} fill={INK} opacity={(t * 2) % 1 < 0.5 ? 1 : 0} />
+      </g>}
+      {ask && (['light', 'glass', 'down'] as const).map((kind, k) => {
+        const kk = pop(t, T.s(24) + k * 0.2), lit = Math.floor(((t - T.s(24)) * 1.4)) % 3 === k && t < T.e(24);
+        return (<g key={kind}>
+          <Icon kind={kind} x={220 + k * 320} y={250} k={kk * (lit ? 1.12 : 1)} />
+          <NumBadge n={['①', '②', '③'][k]} x={220 + k * 320 - 60} y={180} k={kk} />
+          <text x={220 + k * 320} y={400} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={32} fill={lit ? '#fff2b0' : '#fbfaf4'} opacity={kk}>{names[k]}</text>
+        </g>);
+      })}
+    </g>);
+  }},
 ];
 
 // ---------- the words: one phrase at a time, as the voice says it ----------
@@ -351,14 +567,14 @@ for (let i = phrases.length - 2; i >= 0; i--) {
 
 const Title: React.FC = () => (
   <g>
-    <text x={60} y={300} fontFamily={SANS} fontWeight={400} fontSize={34} fill="#9c9ca6">心理のはなし　｜　試作</text>
+    <text x={60} y={300} fontFamily={SANS} fontWeight={400} fontSize={34} fill="#9c9ca6">心理のはなし</text>
     <rect x={60} y={322} width={60} height={7} fill={RED} />
     <text x={60} y={455} fontFamily={SANS} fontWeight={700} fontSize={84} fill="#fbfaf4">人の目が気になる人に</text>
     <text x={60} y={568} fontFamily={SANS} fontWeight={700} fontSize={84} fill="#fbfaf4">起きている<tspan fill="#e8383d">3つの錯覚</tspan></text>
   </g>
 );
 
-export const KokoroTrial: React.FC = () => {
+export const KokoroVideo: React.FC = () => {
   const t = useCurrentFrame() / 30;
   const [handle] = useState(() => delayRender('fonts'));
   useEffect(() => {
@@ -373,7 +589,7 @@ export const KokoroTrial: React.FC = () => {
   const zoom = (1 + 0.05 * (1 - easeOut(clamp(v / 0.3)))) * (1 + 0.035 * easeInOut(clamp(v / Math.max(1, next - cur.a))));
   const fadeIn = clamp(v / 0.18);
   const ph = phrases.find(p => t >= p.a - 0.05 && t < p.b + 0.35) || null;
-  const chapterNo = t >= T.s(6) ? 1 : 0;
+  const chapterNo = t >= T.s(19) ? 4 : t >= T.s(16) ? 3 : t >= T.s(12) ? 2 : t >= T.s(6) ? 1 : 0;
   return (
     <AbsoluteFill style={{backgroundColor: BG}}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
@@ -388,18 +604,18 @@ export const KokoroTrial: React.FC = () => {
             <g opacity={fadeIn} transform={`translate(540 330) scale(${zoom}) translate(-540 -330)`}>{cur.draw(t, v)}</g>
             <rect width={SW} height={SH} fill="url(#foot)" />
             <text x={22} y={42} fontFamily={SERIF} fontWeight={700} fontSize={28} fill="#fbfaf4" stroke="#000" strokeWidth={6} paintOrder="stroke" opacity={0.92}>{cur.chapter}</text>
-            {ph && <text x={SW / 2} y={SH - 34} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={50} fill="#fbfaf4" stroke="#0b0b0f" strokeWidth={10} paintOrder="stroke" opacity={clamp((t - ph.a + 0.05) / 0.12)}>{ph.s}</text>}
+            {ph && <text x={SW / 2} y={SH - 34} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={Math.min(50, 1010 / [...ph.s].length)} fill="#fbfaf4" stroke="#0b0b0f" strokeWidth={10} paintOrder="stroke" opacity={clamp((t - ph.a + 0.05) / 0.12)}>{ph.s}</text>}
           </g>
         </g>
         <rect x={SX} y={SY} width={SW} height={SH} fill="none" stroke="#2a2d38" strokeWidth={2} />
         {/* the three illusions, the one being told lit */}
         {['錯覚①', '錯覚②', '錯覚③'].map((label, k) => (
           <g key={label} transform={`translate(${60 + k * 200} 1376)`}>
-            <rect width={180} height={58} rx={29} fill={chapterNo === k + 1 ? RED : 'none'} stroke={chapterNo === k + 1 ? RED : '#4a4d5a'} strokeWidth={3} />
-            <text x={90} y={39} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={30} fill={chapterNo === k + 1 ? '#fff' : '#6d7080'}>{label}</text>
+            <rect width={180} height={58} rx={29} fill={chapterNo === k + 1 ? RED : 'none'} stroke={chapterNo >= k + 1 ? RED : '#4a4d5a'} strokeWidth={3} />
+            <text x={90} y={39} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={30} fill={chapterNo === k + 1 ? '#fff' : chapterNo > k + 1 ? '#e8686a' : '#6d7080'}>{label}</text>
           </g>
         ))}
-        {t > T.e(11) + 0.2 && <text x={W / 2} y={1500} textAnchor="middle" fontFamily={SANS} fontSize={28} fill="#6d7080" opacity={prog(t, T.e(11) + 0.2, 0.5)}>声：VOICEVOX:青山龍星　／　音楽：サティ「グノシエンヌ第1番」</text>}
+        {t > T.e(24) + 0.1 && <text x={W / 2} y={1500} textAnchor="middle" fontFamily={SANS} fontSize={28} fill="#6d7080" opacity={prog(t, T.e(24) + 0.1, 0.5)}>声：VOICEVOX:青山龍星　／　音楽：サティ「グノシエンヌ第1番」</text>}
       </svg>
     </AbsoluteFill>
   );

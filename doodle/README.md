@@ -89,6 +89,7 @@ GitHub release page and runs without Docker: `./run --host 127.0.0.1 --port 5002
 | 26/11/2026 | `chikatetsu-horafuki` | 「ほら吹き」と笑われた男が、日本で最初の地下鉄をつくった | Ông Hayakawa Noritsugu bị cười là nói khoác, đếm người bằng hạt đậu, làm tàu điện ngầm đầu tiên, rồi bị đẩy khỏi nó |
 | 28/11/2026 | `tenji-block` | 目が見えなくなっていく友のために、男は自腹で道にでこぼこを並べた | Ông Miyake Seiichi tự bỏ tiền làm gạch dẫn đường cho người bạn đang mù dần, gần như không ai mua, ông mất trước khi nó có ở khắp thế giới |
 | 29/11/2026 | `mukade` | 「百足」なのに、百本足のムカデは一匹もいない | Video vẽ về con rết, kể lại bằng tiếng Nhật từ một video tiếng Việt chủ kênh gửi: bắt dơi, không con nào có đúng 100 chân, cắn bằng chân, rết mẹ ôm trứng, sơ cứu |
+| 2/12/2026 | `hitonome-sakkaku` | 人の目が気になる人に起きている3つの錯覚 | Kênh 14 (tâm lý học) của `japan-news-video-factory`, phiếu #143 ở repo đó: 3 ảo giác khiến mình sợ ánh mắt người khác, kể qua một lần vấp lời trong cuộc họp (93,4 s) |
 
 ## Remotion: the way of the drawn videos since 27/11/2026 (`doodle/remotion/`)
 The owner saw the trial below and said "ổn hơn r, dựng lại 2 video kia theo cách này đi": both stories are drawn again
@@ -147,4 +148,17 @@ in the chat (Japanese, then the Vietnamese meaning), then "ok dựng đi". How i
   is hard or one feels unwell); the facts checked: the 2018 PNAS study (3 g, 45 g, 30 s), the odd number of leg pairs.
 The centipede is drawn by `Centipede` in `src/Mukade.tsx` (seen from above, 21 pairs of legs that ripple as it walks,
 the fangs, numbers along the body for counting); it can be reused for other animal videos.
+
+### Channel 14 of `japan-news-video-factory`: the psychology explainers (2/12/2026)
+The owner moved that channel from ghost stories to psychology explainers after three model videos (the re-cuts of
+心理学チャンネル「深淵回廊」), asked whether the format can be drawn in 2D with Remotion ("cái này dựng 2d bằng remotion
+đc đó nhỉ"), saw a 43-second trial ("ổn, k cần ép thời gian, chốt kịch bản như nào thì làm như thế thôi") and had the
+whole video made: `hitonome-sakkaku`, composition `Kokoro` (`src/Kokoro.tsx`). Its lay-out is the model's, not the
+drawn videos': a dark page; a small channel line with a short red rule at the top (「心理のはなし」 stands in until the
+owner names the channel); the title in two big rows, its key words red; the picture 16:9 across the whole width in
+the middle (1080×608 from y 700), the chapter at its top left, the words at its foot one phrase at a time (white
+serif, dark outline, a soft shade under them); under it the three chips 錯覚①②③, the one being told red, those told
+outlined in red; the lower third left empty for the apps' buttons. One person in a blue suit carries the story; a
+picture changes every 2–5 s with a short cross-fade and a slow push-in. The rules of the channel are in block 12 of
+that repo's `CLAUDE.md`; its issue, caption and list are in that repo, the video in its `renders` branch.
 
