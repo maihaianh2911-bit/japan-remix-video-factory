@@ -1,0 +1,128 @@
+{
+  "channel": "k10",
+  "issue": 39,
+  "stage": "find",
+  "title": "爆撃されてよかった エリザベス女王の母とロンドン大空襲",
+  "date": "2026-12-02",
+  "searches": [
+    "wiki:Queen Elizabeth The Queen Mother",
+    "wiki:George VI",
+    "wiki:The Blitz",
+    "wiki:Buckingham Palace",
+    "wiki:Victory in Europe Day",
+    "wiki:East End of London",
+    "web:Queen Elizabeth Blitz 1940 East End visit bomb damage => Queen Elizabeth in a hat talking with people among bombed houses in London in 1940",
+    "web:King George VI Queen Elizabeth bomb damage 1940 => King George VI and Queen Elizabeth inspecting bomb damage in London",
+    "web:Queen Elizabeth Blitz colorized 1940 => colorized photo of Queen Elizabeth visiting bomb damage in London",
+    "web:エリザベス王妃 1940 空襲 ロンドン 視察 => the British Queen visiting bomb damaged London in 1940",
+    "web:London Blitz September 1940 East End fires docks => London docks burning at night during the Blitz in 1940",
+    "web:East End Blitz 1940 bombed street families => a bombed street in the East End of London in 1940 with families",
+    "web:Princess Elizabeth Princess Margaret 1940 => young Princess Elizabeth and Princess Margaret in 1940",
+    "web:Princess Elizabeth Margaret 1940 colorized => colorized photo of the young princesses Elizabeth and Margaret",
+    "web:Queen Elizabeth 1940 portrait => Queen Elizabeth, later the Queen Mother, in 1940",
+    "web:Queen Elizabeth with daughters Elizabeth Margaret 1940 => Queen Elizabeth with her two young daughters in 1940",
+    "web:Buckingham Palace bomb damage September 1940 => bomb damage at Buckingham Palace in 1940",
+    "web:King Queen inspect bomb damage Buckingham Palace 1940 => King George VI and Queen Elizabeth looking at bomb damage at Buckingham Palace",
+    "web:Queen Elizabeth talking bombed out residents 1940 rubble => Queen Elizabeth talking to people standing in rubble",
+    "web:VE Day 1945 crowds Buckingham Palace => huge crowds celebrating outside Buckingham Palace on VE Day 1945",
+    "web:VE Day 1945 colorized Buckingham Palace => colorized photo of VE Day crowds at Buckingham Palace",
+    "web:VE Day 1945 royal family balcony Churchill => the royal family and Churchill on the balcony of Buckingham Palace in 1945",
+    "web:Princess Elizabeth uniform 1945 VE Day => Princess Elizabeth in uniform in 1945",
+    "web:Buckingham Palace floodlit night VE Day 1945 crowd => Buckingham Palace lit up at night with crowds in 1945"
+  ],
+  "scenes": [
+    {
+      "label": "怒り",
+      "era": "1940年9月",
+      "headline": "怒りの\n矛先",
+      "lines": [
+        {
+          "text": "空襲で家を焼かれたロンドンの人々の怒りは、エリザベス女王の母に向けられました。",
+          "quote": true
+        }
+      ]
+    },
+    {
+      "label": "大空襲",
+      "era": "1940年9月",
+      "headline": "ロンドン\n大空襲",
+      "lines": [
+        "1940年9月、ドイツ軍の爆弾が、毎晩ロンドンの下町イーストエンドに降り注ぎます。"
+      ]
+    },
+    {
+      "label": "ブーイング",
+      "era": "1940年9月",
+      "headline": "焼け跡の\nブーイング",
+      "lines": [
+        "焼け跡を訪れた国王ジョージ6世と王妃に、家を失った人々は、ブーイングを浴びせたといいます。"
+      ]
+    },
+    {
+      "label": "カナダへ",
+      "era": "1940年",
+      "headline": "王女たちを\nカナダへ",
+      "lines": [
+        "周りは、のちのエリザベス女王と妹の幼い二人を、カナダへ逃がすよう王妃に勧めます。"
+      ]
+    },
+    {
+      "label": "答え",
+      "era": "1940年",
+      "headline": "国王は\n離れません",
+      "lines": [
+        "王妃はこう答えました。",
+        "「子どもたちは、私なしでは行きません。私は、国王なしでは行きません。そして国王は、決してこの国を離れません」。"
+      ]
+    },
+    {
+      "label": "宮殿に爆弾",
+      "era": "1940年9月13日",
+      "headline": "宮殿に\n爆弾",
+      "lines": [
+        "9月13日、国王夫妻のいたバッキンガム宮殿に、爆弾が落ちます。"
+      ]
+    },
+    {
+      "label": "よかった",
+      "era": "1940年9月13日",
+      "headline": "爆撃されて\nよかった",
+      "lines": [
+        "王妃は、こう言いました。",
+        "「爆撃されてよかった。これでやっと、イーストエンドの人たちの顔を、まっすぐ見られます」。"
+      ]
+    },
+    {
+      "label": "瓦礫",
+      "era": "1940年9月13日",
+      "headline": "瓦礫の\n中へ",
+      "lines": [
+        "その日のうちに、王妃は下町の瓦礫の中を歩き、人々に一人ひとり声をかけて回りました。"
+      ]
+    },
+    {
+      "label": "終戦",
+      "era": "1945年5月8日",
+      "headline": "戦争の\n終わり",
+      "lines": [
+        "1945年5月8日、戦争が終わった夜、宮殿の前は人の波で埋まります。"
+      ]
+    },
+    {
+      "label": "王女",
+      "era": "1945年5月8日",
+      "headline": "群衆の中の\n王女",
+      "lines": [
+        "その中から、宮殿の外で待っていると伝言を送ったのは、こっそり群衆にまぎれた二人の王女でした。"
+      ]
+    },
+    {
+      "label": "バルコニー",
+      "era": "1945年5月8日",
+      "headline": "バルコニーの\n両親",
+      "lines": [
+        "真夜中、バルコニーに出てきた国王と王妃を、娘たちは、歓声を上げる人々の中から見上げていました。"
+      ]
+    }
+  ]
+}
