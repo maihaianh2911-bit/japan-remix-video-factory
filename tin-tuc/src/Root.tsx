@@ -17,6 +17,10 @@ import { Ryukogo } from './videos/Ryukogo';
 import ryukogo from './videos/ryukogo.timing.json';
 import { Inouebam } from './videos/Inouebam';
 import inouebam from './videos/inouebam.timing.json';
+import { U17korea } from './videos/U17korea';
+import u17korea from './videos/u17korea.timing.json';
+import { Kumamoto } from './videos/Kumamoto';
+import kumamoto from './videos/kumamoto.timing.json';
 import { Bakurocho2 } from './videos/Bakurocho2';
 import bakurocho2 from './videos/bakurocho2.timing.json';
 import { Sakai } from './videos/Sakai';
@@ -35,5 +39,7 @@ export const Root: React.FC = () => (
     <Composition id="sakai" component={Sakai} durationInFrames={Math.ceil(sakai.duration * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="ryukogo" component={Ryukogo} durationInFrames={Math.ceil(ryukogo.duration * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="inouebam" component={Inouebam} durationInFrames={Math.ceil(inouebam.duration * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="u17korea" component={U17korea} durationInFrames={Math.ceil(u17korea.duration * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="kumamoto" component={Kumamoto} durationInFrames={Math.ceil(kumamoto.duration * FPS)} fps={FPS} width={1080} height={1920} />
   </>
 );

@@ -186,3 +186,50 @@ Kênh 10. Tin thể thao, phiếu #40. Khung `ClipFrame`, chỉ ảnh tĩnh. Tì
 | `inouebam/corner.jpg` | web | 773×1200 | https://hochi.news/articles/20230725-OHT1T51213.html (資料写真) |
 
 Nhạc: Erik Satie, Gnossienne No.1, Wikimedia Commons, Public domain (file của `seki`).
+
+## 「「31位のくせに」と皮肉られたU-17日本代表、韓国に3-0」 (`stories/u17korea`)
+
+Kênh 10. Tin thể thao, phiếu #45. Khung `ClipFrame`. Tìm trong phiên chat bằng `web_search` / `page_pictures` của
+`news/find.py`. Ảnh web: không rõ giấy phép, ghi tên trang. Ảnh hook `hook.jpg` là ảnh ghép: ba cầu thủ U-17 ăn mừng
+(超WORLDサッカー！/サッカーキング, 900 px, phóng to bằng `news/enhance.py` của japan-news-video-factory) tách nền, đặt lên
+ảnh một sân vận động ở Qatar của olympics.com (không phải sân của trận này).
+
+| File | Pick | Cỡ | Trang |
+| --- | --- | --- | --- |
+| `u17korea/hook.jpg` | ghép | 1620×1143 | https://web.ultra-soccer.jp/news/all/45177/ ・ https://www.olympics.com/ja/news/fifa-u17-world-cup-qatar-2026-schedule-broadcast-live-stream-japan-squad-preview |
+| `u17korea/team.jpg` | web | 1800×1200 | https://x.com/jfa_samuraiblue/status/2127785788616454597 |
+| `u17korea/match.jpg` | web | 1800×1013 | https://web.ultra-soccer.jp/news/japan/45146/ |
+| `u17korea/honduras.jpg` | web | 1200×800 | https://www.soccer-king.jp/news/world/wc/20261127/2232242.html |
+| `u17korea/korea.jpg` | web | 900×600 | https://article.auone.jp/af532bbb-2d35-47b9-b0ac-e047a24e8496 |
+| `u17korea/teams.jpg` | web | 1200×675 | https://www.footballchannel.jp/2026/12/01/post1059972/ |
+| `u17korea/goal.jpg` | web | 1800×1200 | https://www.dazn.com/ja-JP/news/%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC/2026-12-01-fifa-u17-world-cup-korea-republic-japan/6epxqjgvmu8h1fpvuqux2vg8m |
+| `u17korea/action.jpg` | web | 1200×800 | https://article.auone.jp/271377bb-7f82-442e-8e7c-31c83d99a2ee |
+| `u17korea/korea2.jpg` | web | 1200×675 | https://www.footballchannel.jp/2026/12/02/post1060295/ |
+| `u17korea/korea3.jpg` | web | 800×600 | https://web.gekisaka.jp/news/world/detail/?464409-464409-fl |
+| `u17korea/lineup.jpg` | web | 1200×675 | https://www.footballchannel.jp/2026/12/02/post1060275/ (資料写真) |
+
+Nhạc: Claude Debussy, 2nd Arabesque (JMC, Han), Wikimedia Commons, CC BY-SA 4.0 (file của `hounichi`).
+
+## 「大の里、豊昇龍らが熊本城で献花 被災の義ノ富士「早い復旧復興を」」 (`stories/kumamoto`)
+
+Kênh 10. Tin thể thao, phiếu #46. Khung `ClipFrame`. Tìm trong phiên chat bằng `web_search` của `news/find.py`; ảnh
+産経新聞 lấy bản 2400 px, người trong ảnh xác định theo chú thích của 産経 (「熊本城天守閣前広場で献花する大の里」…). Ảnh web:
+không rõ giấy phép, ghi tên trang. Ảnh hook `hook.jpg` là ảnh ghép: 大の里 ôm hoa (産経新聞) tách nền, đặt lên ảnh thành
+Kumamoto của ぱくたそ (ảnh miễn phí).
+
+| File | Pick | Cỡ | Trang |
+| --- | --- | --- | --- |
+| `kumamoto/hook.jpg` | ghép | 1620×1143 | https://www.sankei.com/article/20261202-PM7KAQ5O4NILHIDXWFJXL33JK4/ ・ https://www.pakutaso.com/20210117026post-33155.html |
+| `kumamoto/bow.jpg` | web | 1800×1229 | https://www.sankei.com/article/20261202-PM7KAQ5O4NILHIDXWFJXL33JK4/ |
+| `kumamoto/line.jpg` | web | 1800×1083 | https://kumanichi.com/articles/2064249 |
+| `kumamoto/uto.jpg` | web | 960×640 | https://cpriver.jp/projects/2369/ |
+| `kumamoto/uto2.jpg` | web | 800×533 | https://kumanichi.com/articles/2057426 |
+| `kumamoto/shelter.jpg` | web | 800×533 | https://news.jp/i/1497863843339043288 |
+| `kumamoto/shikishi.jpg` | web | 800×533 | https://kumanichi.com/articles/2061246 |
+| `kumamoto/yoshitalk.jpg` | web | 1800×1511 | https://www.sankei.com/gallery/20261202-WDTIRPGU75DULEM25CFCRVYQCE/ |
+| `kumamoto/gekirei.jpg` | web | 1092×1497 | https://sumostats.com/ja/news/stories/a664badd-92d3-40c9-acbf-88c0a861ecbd (資料写真) |
+| `kumamoto/dohyoiri.jpg` | web | 1800×1200 | https://www.sankei.com/gallery/20261202-WDTIRPGU75DULEM25CFCRVYQCE/ |
+| `kumamoto/castle.jpg` | web | 1200×900 | https://kumamoto.guide/look/detail/231 |
+| `kumamoto/onosato.jpg` | web | 1473×1800 | https://www.sankei.com/article/20261202-PM7KAQ5O4NILHIDXWFJXL33JK4/ |
+
+Nhạc: Erik Satie, Gymnopédie No.1, Wikimedia Commons, Public domain (file của `ijime`).
