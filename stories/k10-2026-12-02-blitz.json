@@ -1,7 +1,7 @@
 {
   "channel": "k10",
   "issue": 39,
-  "stage": "find",
+  "stage": "render",
   "title": "爆撃されてよかった エリザベス女王の母とロンドン大空襲",
   "date": "2026-12-02",
   "searches": [
@@ -40,7 +40,18 @@
           "text": "空襲で家を焼かれたロンドンの人々の怒りは、エリザベス女王の母に向けられました。",
           "quote": true
         }
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "9-2",
+          "focus": [
+            0.5,
+            0.3
+          ],
+          "move": "hold"
+        }
+      ],
+      "why": "Mở đầu: hoàng hậu (mẹ Nữ hoàng Elizabeth) giữa đống đổ nát ở London 1940, mặt rõ ở nửa trên; giữ yên để thấy đủ mặt bà, nhà vua và người thợ. Câu mở đầu in to."
     },
     {
       "label": "大空襲",
@@ -48,7 +59,23 @@
       "headline": "ロンドン\n大空襲",
       "lines": [
         "1940年9月、ドイツ軍の爆弾が、毎晩ロンドンの下町イーストエンドに降り注ぎます。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "11-1",
+          "focus": [
+            0.45,
+            0.4
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "12-2",
+          "move": "pan-right"
+        }
+      ],
+      "cut": "page",
+      "why": "Bến cảng East End cháy trong đêm, rồi phố phường đổ nát còn bốc khói."
     },
     {
       "label": "ブーイング",
@@ -56,7 +83,24 @@
       "headline": "焼け跡の\nブーイング",
       "lines": [
         "焼け跡を訪れた国王ジョージ6世と王妃に、家を失った人々は、ブーイングを浴びせたといいます。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "12-3",
+          "focus": [
+            0.78,
+            0.2
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "7-3",
+          "fit": "contain",
+          "move": "push-in"
+        }
+      ],
+      "cut": "fade",
+      "why": "Gia đình mất nhà đẩy xe đồ đạc, rồi hoàng hậu đứng trước đám đông dân East End."
     },
     {
       "label": "カナダへ",
@@ -64,7 +108,27 @@
       "headline": "王女たちを\nカナダへ",
       "lines": [
         "周りは、のちのエリザベス女王と妹の幼い二人を、カナダへ逃がすよう王妃に勧めます。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "16-8",
+          "focus": [
+            0.47,
+            0.1
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "16-6",
+          "focus": [
+            0.5,
+            0.2
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "page",
+      "why": "Hai công chúa năm 1940 (Elizabeth 14 tuổi, Margaret 10 tuổi): buổi phát thanh và ảnh hai chị em."
     },
     {
       "label": "答え",
@@ -73,7 +137,24 @@
       "lines": [
         "王妃はこう答えました。",
         "「子どもたちは、私なしでは行きません。私は、国王なしでは行きません。そして国王は、決してこの国を離れません」。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "14-8",
+          "focus": [
+            0.5,
+            0.25
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "13-6",
+          "fit": "contain",
+          "move": "push-in"
+        }
+      ],
+      "cut": "fade",
+      "why": "Hoàng hậu và hai con gái (ảnh màu), rồi cả nhà với nhà vua: câu trả lời 'các con không đi nếu không có tôi, nhà vua không rời đất nước'."
     },
     {
       "label": "宮殿に爆弾",
@@ -81,7 +162,19 @@
       "headline": "宮殿に\n爆弾",
       "lines": [
         "9月13日、国王夫妻のいたバッキンガム宮殿に、爆弾が落ちます。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "7-15",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "move": "punch-in"
+        }
+      ],
+      "cut": "hard",
+      "why": "Điện Buckingham trúng bom: cắt gắt và giật vào vì là cú sốc."
     },
     {
       "label": "よかった",
@@ -90,7 +183,27 @@
       "lines": [
         "王妃は、こう言いました。",
         "「爆撃されてよかった。これでやっと、イーストエンドの人たちの顔を、まっすぐ見られます」。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "7-7",
+          "focus": [
+            0.35,
+            0.35
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "8-1",
+          "focus": [
+            0.1,
+            0.2
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "fade",
+      "why": "Vua và hoàng hậu đứng giữa đống đổ nát trong điện, rồi đẩy vào mặt hoàng hậu khi bà nói câu ấy."
     },
     {
       "label": "瓦礫",
@@ -98,7 +211,21 @@
       "headline": "瓦礫の\n中へ",
       "lines": [
         "その日のうちに、王妃は下町の瓦礫の中を歩き、人々に一人ひとり声をかけて回りました。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "8-3",
+          "fit": "contain",
+          "move": "push-in"
+        },
+        {
+          "pick": "7-4",
+          "fit": "contain",
+          "move": "push-in"
+        }
+      ],
+      "cut": "fade",
+      "why": "Hoàng hậu giữa người dân và nhân viên phòng không, rồi trò chuyện với người thợ giữa gạch vụn."
     },
     {
       "label": "終戦",
@@ -106,7 +233,15 @@
       "headline": "戦争の\n終わり",
       "lines": [
         "1945年5月8日、戦争が終わった夜、宮殿の前は人の波で埋まります。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "21-1",
+          "move": "pull-back"
+        }
+      ],
+      "cut": "dip",
+      "why": "Nhảy 5 năm (chuyển tối): biển người trước điện Buckingham ngày chiến thắng 1945."
     },
     {
       "label": "王女",
@@ -114,7 +249,20 @@
       "headline": "群衆の中の\n王女",
       "lines": [
         "その中から、宮殿の外で待っていると伝言を送ったのは、こっそり群衆にまぎれた二人の王女でした。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "21-10",
+          "fit": "contain",
+          "move": "push-in"
+        },
+        {
+          "pick": "20-6",
+          "move": "pan-right"
+        }
+      ],
+      "cut": "fade",
+      "why": "Hai công chúa ngày hôm ấy (ảnh màu trên ban công), rồi đám đông nơi hai cô lén trà trộn vào."
     },
     {
       "label": "バルコニー",
@@ -122,7 +270,28 @@
       "headline": "バルコニーの\n両親",
       "lines": [
         "真夜中、バルコニーに出てきた国王と王妃を、娘たちは、歓声を上げる人々の中から見上げていました。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "21-4",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "20-2",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "move": "pull-back"
+        }
+      ],
+      "cut": "fade",
+      "why": "Kết: dòng người reo hò, rồi điện Buckingham sáng đèn trong đêm, kéo rộng ra."
     }
-  ]
+  ],
+  "review": "19/19"
 }
