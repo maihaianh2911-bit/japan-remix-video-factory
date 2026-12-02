@@ -159,6 +159,32 @@ owner names the channel); the title in two big rows, its key words red; the pict
 the middle (1080×608 from y 700), the chapter at its top left, the words at its foot one phrase at a time (white
 serif, dark outline, a soft shade under them); under it the three chips 錯覚①②③, the one being told red, those told
 outlined in red; the lower third left empty for the apps' buttons. One person in a blue suit carries the story; a
-picture changes every 2–5 s with a short cross-fade and a slow push-in. The rules of the channel are in block 12 of
-that repo's `CLAUDE.md`; its issue, caption and list are in that repo, the video in its `renders` branch.
+picture changes every 2–5 s with a short cross-fade. The rules of the channel are in block 12 of that repo's
+`CLAUDE.md`; its issue, caption and list are in that repo, the video in its `renders` branch.
+
+**The pictures were redrawn the same day** (`src/KokoroArt.tsx`). The owner asked Claude to judge its first form
+("Tự đánh giá lại phần hình ảnh"); Claude gave it about 5/10 against the models (round cartoon faces of children's
+books, flat colour without light, the camera always level and in front, slides of charts and stars on empty
+backgrounds, the same meeting room six times, people standing still, the chapter hard to read on light pictures) and
+proposed A, redrawing in code, or B, AI pictures made by the owner from Claude's prompts. The owner: "A, cải thiện
+cẩn thận vào, đừng để lần sau soát lại vẫn ra 1 đống lỗi". The second form:
+- **adult people** (`Fig`): about seven heads tall, small eyes, brows and mouth that carry the mood, a suit with its
+  shade side, seen from the front or from behind; the same four people in every picture (the speaker in blue, 佐藤
+  with glasses as the colleague of the next desk, 加藤 grey-haired, 美紀 with a bob); `BigFace` for a close shot;
+  `LyingHead` for the futon;
+- **rooms with light**: the meeting room from its back (`RoomBack`, the screen glowing, two backs at the near
+  corners) and from the front (`RoomFront`, night windows behind, the table in front), the bedroom by moonlight, the
+  colleague's warm bedroom, the night office, a desk under a lamp; light added with `Glow` (screen blending), every
+  picture closed by a vignette; one palette of night blue and lamp amber;
+- **the camera moves in every picture** (`cam`: from one point and zoom to another), from behind the colleagues,
+  over a shoulder, a close face, a reflection in a night window;
+- **the ideas are things in the room**, labelled on pinned cards (`Tag`) as the models write words into their
+  pictures: a stage light falling on the speaker, then in his own hand; the speaker as glass with his heart showing;
+  the chart on the meeting-room screen with 「約2倍」 in red pen; the colleague's notebook where 「会議で少し詰まった」 is
+  one small line among the good ones; his stern reflection in the window beside the soft faces of the others;
+- **the checks that found the faults of the first render**: two frames of every picture at full size (the second
+  at its end, when every card is out), then one frame a second of the finished video. What to look for: a card or a
+  person under the words at the foot (keep all that matters above y 500 of the picture) or under the chapter at the
+  top left (y under 60); arms that end in a strange pose (seated people reading: `[20, -70]`); a hand that holds
+  something hidden by a person drawn after it; a thing too small to read once the camera has moved.
 
