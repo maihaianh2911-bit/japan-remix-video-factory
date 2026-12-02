@@ -233,3 +233,16 @@ Kumamoto của ぱくたそ (ảnh miễn phí).
 | `kumamoto/onosato.jpg` | web | 1473×1800 | https://www.sankei.com/article/20261202-PM7KAQ5O4NILHIDXWFJXL33JK4/ |
 
 Nhạc: Erik Satie, Gymnopédie No.1, Wikimedia Commons, Public domain (file của `ijime`).
+
+## 「東関東道でトレーラー横転相次ぐ ドラレコが捉えた瞬間」 (`stories/trailer`)
+
+Kênh 11 (Tin xã hội), phiếu #43. Khung chung `src/clipframe.tsx`. Cảnh quay chủ kênh cung cấp (2 video), cắt bỏ hết logo, dải tiêu đề, phụ đề, nhãn của đài và quảng cáo, màu đậm hơn: `public/clips/trailer/foot.mp4`. Không ghi tên đài ở bất cứ đâu (chủ kênh, 2/12/2026: "chú ý cẩn thận k dính bản quyền").
+
+Nhạc: Erik Satie, Gnossienne No.1, Wikimedia Commons, Public domain (file của `seki`).
+
+
+## 「カメラ仕掛け自宅を監視か 留守を狙った窃盗 愛知・津島市」 (`stories/tsushima`)
+
+Kênh 11 (Tin xã hội), phiếu #44. Khung chung `src/clipframe.tsx`. Cảnh quay chủ kênh cung cấp, cắt bỏ hết logo, dải tiêu đề, phụ đề, chữ lớn và nhãn của đài, màu đậm hơn: `public/clips/tsushima/foot.mp4`. Mặt người đã được làm mờ hoặc che; chủ nhà chỉ quay từ sau lưng. Không ghi tên đài ở bất cứ đâu.
+
+Nhạc: Erik Satie, Gnossienne No.1, Wikimedia Commons, Public domain (file của `seki`).

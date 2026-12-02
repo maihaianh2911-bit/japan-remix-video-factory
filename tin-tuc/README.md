@@ -39,6 +39,8 @@ ngày, Claude đi đủ danh sách này rồi mới đề xuất, không tìm th
 | `kumamoto` | 大の里、豊昇龍らが熊本城で献花 被災の義ノ富士「早い復旧復興を」 (kênh 10, #46; khung `ClipFrame`) | 63 s | 共同, KAB, RKK, デイリー, 産経 24/11–2/12/2026 |
 | `bakurocho2` | 「死刑になれば母親に会える」馬喰町駅突き落とし、20歳中国人容疑者の供述 (kênh 11, #35) | 62 s | 産経, 読売, FNN, 集英社オンライン, ポストセブン 1/12/2026 |
 | `sakai` | 堺市のアパート全焼、2人死亡3人けが 茨木市でも1人死亡 (kênh 11, #38) | 64 s | NHK, MBS, 読売テレビ, 共同, ANN, ABC 2/12/2026 |
+| `trailer` | 東関東道でトレーラー横転相次ぐ ドラレコが捉えた瞬間 (kênh 11, #43) | 64 s | báo chí 14/11–2/12/2026 |
+| `tsushima` | カメラ仕掛け自宅を監視か 留守を狙った窃盗 愛知・津島市 (kênh 11, #44) | 63 s | báo chí 2/12/2026 |
 
 Mỗi video: `stories/<tên>/story.json` (lời đọc, nhạc, tiếng động), `caption.txt`, `music/`; ảnh trong
 `public/images/<tên>/`; cảnh trong `src/videos/<Tên>.tsx` (dùng `NewsFrame` của `src/frame.tsx` và đồ của

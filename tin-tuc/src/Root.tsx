@@ -25,6 +25,10 @@ import { Bakurocho2 } from './videos/Bakurocho2';
 import bakurocho2 from './videos/bakurocho2.timing.json';
 import { Sakai } from './videos/Sakai';
 import sakai from './videos/sakai.timing.json';
+import { Trailer } from './videos/Trailer';
+import trailer from './videos/trailer.timing.json';
+import { Tsushima } from './videos/Tsushima';
+import tsushima from './videos/tsushima.timing.json';
 
 // Mỗi video tin một Composition (id = tên trong stories/).
 export const Root: React.FC = () => (
@@ -37,6 +41,8 @@ export const Root: React.FC = () => (
     <Composition id="satocubs" component={Satocubs} durationInFrames={Math.ceil(satocubs.duration * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="bakurocho2" component={Bakurocho2} durationInFrames={Math.ceil(bakurocho2.duration * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="sakai" component={Sakai} durationInFrames={Math.ceil(sakai.duration * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="trailer" component={Trailer} durationInFrames={Math.ceil(trailer.duration * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="tsushima" component={Tsushima} durationInFrames={Math.ceil(tsushima.duration * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="ryukogo" component={Ryukogo} durationInFrames={Math.ceil(ryukogo.duration * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="inouebam" component={Inouebam} durationInFrames={Math.ceil(inouebam.duration * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="u17korea" component={U17korea} durationInFrames={Math.ceil(u17korea.duration * FPS)} fps={FPS} width={1080} height={1920} />
