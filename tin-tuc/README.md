@@ -35,6 +35,7 @@ ngày, Claude đi đủ danh sách này rồi mới đề xuất, không tìm th
 | `satocubs` | 佐藤輝明がカブス入団会見、背番号はまだ空欄 (kênh 10, #34) | 63 s | báo thể thao 27/11–1/12/2026 |
 | `ryukogo` | りくりゅうが流行語年間大賞、フィギュア界から20年ぶり (kênh 10, #37; khung `ClipFrame`) | 63 s | 報知, スポニチ, ANN, 東スポ, 時事 1/12/2026 |
 | `bakurocho2` | 「死刑になれば母親に会える」馬喰町駅突き落とし、20歳中国人容疑者の供述 (kênh 11, #35) | 62 s | 産経, 読売, FNN, 集英社オンライン, ポストセブン 1/12/2026 |
+| `sakai` | 堺市のアパート全焼、2人死亡3人けが 茨木市でも1人死亡 (kênh 11, #38) | 64 s | NHK, MBS, 読売テレビ, 共同, ANN, ABC 2/12/2026 |
 
 Mỗi video: `stories/<tên>/story.json` (lời đọc, nhạc, tiếng động), `caption.txt`, `music/`; ảnh trong
 `public/images/<tên>/`; cảnh trong `src/videos/<Tên>.tsx` (dùng `NewsFrame` của `src/frame.tsx` và đồ của

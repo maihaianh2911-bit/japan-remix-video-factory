@@ -157,3 +157,10 @@ Kênh 10. Tin thể thao, phiếu #37. Khung `ClipFrame` (hình ở trên, tiêu
 | `ryukogo/spiral.jpg` | web | 1800×1200 | https://sports.inquirer.net/663319/japan-hails-new-chapter-with-first-olympic-pairs-skating-gold |
 
 Nhạc: Claude Debussy, 2nd Arabesque (JMC, Han), Wikimedia Commons, CC BY-SA 4.0 (file của `hounichi`).
+
+
+## 「堺市のアパート全焼、2人死亡3人けが 茨木市でも1人死亡」 (`stories/sakai`)
+
+Kênh 11 (Tin xã hội), phiếu #38. Khung chung `src/clipframe.tsx`. Cảnh quay do chủ kênh cung cấp (3 video gửi trong chat), cắt né chữ và logo của đài, màu đậm hơn: `public/clips/sakai/foot.mp4` (43,6 s). Không dùng đoạn thấy rõ mặt người. Không có ảnh tĩnh.
+
+Nhạc: Erik Satie, Gymnopédie No.1, Wikimedia Commons, Public domain (file của `ijime`).

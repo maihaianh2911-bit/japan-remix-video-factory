@@ -70,7 +70,7 @@ const Telop: React.FC<{ time: Time; hot: string[] }> = ({ time, hot: HOT }) => {
     }
   }
   return (
-    <div style={{ position: 'absolute', left: 30, width: 1020, top: V.y + V.h - 150, height: 140, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: SANS, fontWeight: 900, fontSize: c.text.length > 17 ? 52 : 60, lineHeight: 1.25 }}>
+    <div style={{ position: 'absolute', left: 30, width: 1020, top: V.y + V.h - 150, height: 140, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: SANS, fontWeight: 900, fontSize: c.text.length > 34 ? 44 : c.text.length > 17 ? 52 : 60, lineHeight: 1.25 }}>
       <div>
         {[...c.text].map((ch, i) => {
           const said = t >= line.start + line.chars[c.b + i][0];
