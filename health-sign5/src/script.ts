@@ -133,6 +133,11 @@ export type VideoScript = {
   /** Âm lượng giọng đọc và hiệu ứng (0–1) */
   voiceVolume: number;
   sfxVolume: number;
+  /**
+   * Ảnh người dẫn (nền trong suốt, trong public/) đứng ở góc dưới bên trái suốt video, như ông bác sĩ của video gốc
+   * (từ 02/12/2026: bác sĩ của kênh, images/doctor.png). Có người dẫn thì cảnh tranh thu tranh nhỏ lại cho vừa.
+   */
+  presenter?: string;
   scenes: Scene[];
 };
 

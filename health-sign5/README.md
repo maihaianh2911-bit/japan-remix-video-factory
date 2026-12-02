@@ -87,6 +87,12 @@ VOICE=0 bash scripts/build.sh <tên>                   # dựng hình + ghép ti
   trên nền mờ tối của chính nó, câu đọc chạy bên dưới làm phụ đề (64 px, mờ rồi sáng lên đúng lúc từng chữ được đọc,
   `keywords` tô vàng, chỉ xuống dòng giữa hai cụm từ nhờ BudouX). Dùng khi tranh có chữ của nó, như video gốc kiểu
   "bác sĩ + tranh minh họa" chủ kênh gửi.
+- **Bác sĩ của kênh đứng suốt video** (chủ kênh, 02/12/2026, sau video `earthing` không có bác sĩ: "sao có hình ảnh bác
+  sĩ mà m ko cho vào video"): `"presenter": "images/doctor.png"` trong kịch bản của video. Ảnh là bác sĩ chủ kênh tạo
+  ngày 01/12/2026 (ảnh chụp kiểu thật, kính không viền, áo blouse trắng), tách nền bằng rembg (`isnet-general-use`),
+  lấy từ đầu tới ngực, mờ dần hai bên và phía dưới (640×612). Nó đứng ở góc dưới bên trái (bên phải là cột nút của
+  TikTok), trượt lên lúc mở đầu rồi thở nhẹ (`components/Presenter.tsx`); cảnh `card` khi có người dẫn thu tranh còn
+  780 px và đặt phụ đề ngay dưới tranh, người dẫn dưới phụ đề. Mọi video sau của kênh dùng đúng ảnh này (một gương mặt).
 - `scripts/build.sh` dựng hình không tiếng rồi `python -m doodle.sound` ghép giọng, nhạc và viết `subtitles.srt`,
   `cover.jpg` (tiếng pop/whoosh trong `src/` chỉ nghe khi xem bằng `npm run studio`; muốn có trong video thì ghi
   `"sounds"` trong `story.json` như `tin-tuc/`).

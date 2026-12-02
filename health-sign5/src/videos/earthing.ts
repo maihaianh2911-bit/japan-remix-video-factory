@@ -18,6 +18,7 @@ export const script: ScriptInput = {
   voiceFile: null,
   voiceVolume: 1,
   sfxVolume: 0.55,
+  presenter: 'images/doctor.png',
   scenes: [
     card(1, ['最強の炎症止め', 'アーシング']),
     card(2, ['毎日はく靴']),

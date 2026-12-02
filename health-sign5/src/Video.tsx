@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile } from 'remotion';
 import { SafeAreaGuide } from './components/SafeFrame';
 import { SceneTransition } from './components/SceneTransition';
 import { useFonts } from './fonts';
+import { Presenter } from './components/Presenter';
 import { CardScene } from './scenes/CardScene';
 import { CheckScene } from './scenes/CheckScene';
 import { HookScene } from './scenes/HookScene';
@@ -29,7 +30,7 @@ const renderScene = (scene: Scene, script: VideoScript, durationInFrames: number
     case 'check':
       return <CheckScene scene={scene} script={script} durationInFrames={durationInFrames} />;
     case 'card':
-      return <CardScene scene={scene} durationInFrames={durationInFrames} />;
+      return <CardScene scene={scene} durationInFrames={durationInFrames} compact={Boolean(script.presenter)} />;
   }
 };
 
@@ -67,6 +68,7 @@ export const Video: React.FC<VideoProps> = ({ script, showSafeArea }) => {
         );
       })}
 
+      {script.presenter ? <Presenter src={script.presenter} /> : null}
       {script.voiceFile ? <Audio src={staticFile(script.voiceFile)} volume={script.voiceVolume} /> : null}
       {showSafeArea ? <SafeAreaGuide /> : null}
     </AbsoluteFill>

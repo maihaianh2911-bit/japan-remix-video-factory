@@ -5,12 +5,20 @@ import type { CardScene as CardData, SubLine } from '../script';
 import { theme } from '../theme';
 import { f } from '../time';
 
-type Props = { scene: CardData; durationInFrames: number };
+type Props = { scene: CardData; durationInFrames: number; compact?: boolean };
 
-/** Tranh vuông: nằm trong vùng an toàn (trái 60, phải 140), sát dưới thanh trên cùng của TikTok */
-const CARD = { left: 70, top: 200, size: 870 };
-/** Phụ đề: dưới tranh, trên dải 380 px cuối (chữ, tên kênh của TikTok) */
-const SUB = { top: CARD.top + CARD.size + 46, bottom: theme.video.height - theme.safe.bottom, left: 60, width: 880 };
+/**
+ * Tranh vuông: trong vùng an toàn (trái 60, phải 140), sát dưới thanh trên cùng của TikTok; phụ đề dưới tranh.
+ * Không người dẫn: tranh 870, phụ đề tới trên dải 380 px cuối (chữ, tên kênh của TikTok).
+ * Có người dẫn (compact): tranh 780, phụ đề ngay dưới tranh (4 dòng), người dẫn đứng dưới phụ đề (components/Presenter).
+ */
+const layout = (compact: boolean) => {
+  const card = compact ? { left: 110, top: 170, size: 780 } : { left: 70, top: 200, size: 870 };
+  const top = card.top + card.size + (compact ? 30 : 46);
+  const bottom = compact ? top + 380 : theme.video.height - theme.safe.bottom;
+  return { CARD: card, SUB: { top, bottom, left: 60, width: 880 } };
+};
+const SUB_WIDTH = 880;
 const SUB_SIZE = 64;
 /** Một chữ sáng lên trong bấy nhiêu frame từ lúc được đọc */
 const LIGHT = 4;
@@ -22,8 +30,8 @@ const parser = loadDefaultJapaneseParser();
 
 /** Cỡ chữ phụ đề: thu nhỏ khi câu dài quá 4 dòng */
 const subSize = (chars: number): number => {
-  const perRow = Math.floor(SUB.width / SUB_SIZE);
-  return chars <= perRow * 4 ? SUB_SIZE : Math.floor(SUB.width / Math.ceil(chars / 4));
+  const perRow = Math.floor(SUB_WIDTH / SUB_SIZE);
+  return chars <= perRow * 4 ? SUB_SIZE : Math.floor(SUB_WIDTH / Math.ceil(chars / 4));
 };
 
 /** Vị trí các chữ thuộc từ khóa (tô vàng) */
@@ -87,7 +95,8 @@ const Subtitle: React.FC<{ sub: SubLine; keywords?: string[]; sceneStart: number
 };
 
 /** Cảnh tranh: tranh vuông nguyên vẹn trên nền mờ của chính nó, phụ đề sáng dần bên dưới. */
-export const CardScene: React.FC<Props> = ({ scene, durationInFrames }) => {
+export const CardScene: React.FC<Props> = ({ scene, durationInFrames, compact = false }) => {
+  const { CARD, SUB } = layout(compact);
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pop = spring({ frame, fps, config: theme.motion.soft });
