@@ -26,7 +26,6 @@ export const Presenter: React.FC<{ src: string }> = ({ src }) => {
         opacity: interpolate(enter, [0, 1], [0, 1]),
         transform: `translateY(${interpolate(enter, [0, 1], [60, 0])}px) scale(${breathe})`,
         transformOrigin: '50% 100%',
-        filter: 'drop-shadow(0 10px 24px rgba(0,0,0,0.55))',
       }}
     >
       <Img src={staticFile(src)} style={{ width: '100%', height: '100%' }} />

@@ -94,6 +94,12 @@ const Subtitle: React.FC<{ sub: SubLine; keywords?: string[]; sceneStart: number
   );
 };
 
+/**
+ * Nền của tranh: bản nhỏ đã làm mờ và tối sẵn (scripts/make_bg.py → images/<video>/bg/<tên>.jpg). Trình duyệt không làm mờ
+ * nữa: làm mờ 34 px trên từng frame khiến Chrome đôi khi chụp frame khi trang chưa vẽ xong (frame vỡ, 03/12/2026).
+ */
+const backgroundOf = (image: string): string => image.replace(/\/([^/]+)$/, '/bg/$1');
+
 /** Một tranh sau mờ dần đè lên tranh trước trong bấy nhiêu frame */
 const SWAP = 8;
 
@@ -120,14 +126,8 @@ export const CardScene: React.FC<Props> = ({ scene, durationInFrames, compact = 
           }}
         >
           <Img
-            src={staticFile(card.image)}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              filter: 'blur(34px) brightness(0.42) saturate(1.1)',
-              transform: `scale(${drift})`,
-            }}
+            src={staticFile(backgroundOf(card.image))}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${drift})` }}
           />
         </AbsoluteFill>
       ))}

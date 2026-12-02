@@ -47,3 +47,5 @@ if [ "$(stat -c %s "$PIC")" -gt 80000000 ]; then
   mv "$PIC.small.mp4" "$PIC"
 fi
 (cd .. && python3 -m doodle.sound "$STORY")
+# a broken frame (Chrome took the screenshot before the page was painted) stops here: render again, never publish it
+python3 scripts/check_frames.py "stories/$NAME/out/video.mp4"

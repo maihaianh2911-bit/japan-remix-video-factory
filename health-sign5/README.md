@@ -129,6 +129,12 @@ VOICE=0 bash scripts/build.sh <tên>                   # dựng hình + ghép ti
   dần đè lên tranh trước). Claude bắt làm lại tranh 5 (ChatGPT vẽ một máy sưởi lưới đỏ nhét dưới chăn: dễ hiểu nhầm và
   nguy hiểm; bản mới là hộp sưởi chân dẹt bọc vải). Phụ đề nay tự nhỏ lại để câu dài nhất cũng chỉ 4 dòng (câu 54 chữ ra
   5 dòng, dòng cuối đè lên mặt bác sĩ). Giọng 63,2 giây.
+- **Khung vỡ (03/12/2026)**: video `teion` có hơn 200 khung vỡ (tranh lặp thành lưới dải, mỗi khung 1/30 giây), đúng ở
+  các chỗ đổi tranh; dò lại thì `earthing` bản 2 và `ofuro` cũng có (Claude đã xem mỗi giây một khung nên bỏ sót, và đã gửi
+  hai video đó cho chủ kênh). Nguyên nhân: CSS `blur(34px)` của nền trên từng frame, hai tranh chồng nhau lúc đổi: Chrome
+  không vẽ kịp trước khi Remotion chụp. Sửa: nền làm mờ sẵn (`scripts/make_bg.py public/images/<video>` → `bg/`, chạy cho
+  mỗi video mới), bỏ mọi `filter` CSS ở cảnh tranh và người dẫn; `scripts/check_frames.py` dò khung vỡ (so mỗi khung với
+  trung bình hai khung bên cạnh) và `scripts/build.sh` dừng khi có. Ba video được dựng lại.
 
 ## Chạy
 
