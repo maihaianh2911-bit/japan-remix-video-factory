@@ -49,7 +49,7 @@ export const Inouebam: React.FC = () => (
       <Stamp text="興行収入の10％" x={40} y={V.y + 470} size={72} angle={-5} tone="ink" />
     </Sequence>
     <Sequence from={F(at(5, '600万ドル'))} durationInFrames={F(at(5, '彼のキャリア') - at(5, '600万ドル'))} layout="none">
-      <Stamp text="600万ドル" x={40} y={V.y + 470} size={84} angle={-6} />
+      <Stamp text="600万ドル" x={590} y={V.y + 420} size={80} angle={6} />
     </Sequence>
     <Sequence from={F(at(5, '1＋1'))} durationInFrames={F(s(6) - at(5, '1＋1'))} layout="none">
       <Stamp text="1＋1＝2" x={560} y={V.y + 470} size={84} angle={6} tone="ink" />
