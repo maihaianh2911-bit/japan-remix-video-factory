@@ -25,6 +25,7 @@ Cùng một người thì được làm tiếp, cùng một chuyện thì không
 | 28/11/2026 | 3度目のプロポーズ ジョージ6世とエリザベス王妃 | Hoàng tử Albert cầu hôn 3 lần mới được Elizabeth nhận lời; bà giúp ông vượt tật nói lắp, thành vua George VI | `k10-2026-11-28-george-elizabeth-proposal` |
 | 01/12/2026 | 地雷原を歩いた母と息子 ダイアナ妃とハリー王子 | Diana bị bộ trưởng Anh chê vì đi qua bãi mìn ở Angola; 22 năm sau Harry đi lại con đường ấy | `k10-2026-12-01-diana-jirai` |
 | 02/12/2026 | 爆撃されてよかった エリザベス女王の母とロンドン大空襲 | Mẹ Nữ hoàng Elizabeth bị dân London la ó khi bị ném bom; bà ở lại, nói "bị ném bom cũng tốt"; 5 năm sau hai con gái đứng giữa đám đông reo hò | `k10-2026-12-02-blitz` |
+| 02/12/2026 | 妹の恋と女王 エリザベス女王とマーガレット王女 | Nữ hoàng bị nói 50 năm là chia cắt mối tình của em gái Margaret; hồ sơ mật cho thấy bà không muốn cản (kể lại chuyện 24/11 theo góc Nữ hoàng, chủ kênh bảo thử lại, có ảnh cắt từ video nguồn) | `k10-2026-12-02-margaret-sisters` |
 
 Bản thử, không tính là video: `k10-2026-11-25-thu-giong-nu-himari`, `k10-2026-11-25-thu-giong-nu-no7` (thử giọng nữ, 25/11/2026).
 

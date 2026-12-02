@@ -1,7 +1,7 @@
 {
   "channel": "k10",
   "issue": 47,
-  "stage": "find",
+  "stage": "render",
   "title": "妹の恋と女王 エリザベス女王とマーガレット王女",
   "date": "2026-12-02",
   "searches": [
@@ -52,7 +52,26 @@
           "text": "妹の恋を引き裂いたと50年言われたエリザベス女王は、本当は、妹の幸せを邪魔したくなかったのです。",
           "quote": true
         }
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "29-5",
+          "focus": [
+            0.55,
+            0.3
+          ],
+          "move": "hold"
+        },
+        {
+          "pick": "5-1",
+          "focus": [
+            0.55,
+            0.25
+          ],
+          "move": "push-in"
+        }
+      ],
+      "why": "Mở đầu: Nữ hoàng và em gái Margaret cùng cười (ảnh màu), mặt lớn ở nửa trên; rồi hai chị em thời trẻ. Câu mở đầu in to."
     },
     {
       "label": "打ち明け",
@@ -60,7 +79,24 @@
       "headline": "妹の\n打ち明け話",
       "lines": [
         "1953年、22歳の妹マーガレットが、女王に打ち明けます。愛する人がいる、と。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "30-3",
+          "focus": [
+            0.5,
+            0.35
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "17-1",
+          "fit": "contain",
+          "move": "push-in"
+        }
+      ],
+      "cut": "page",
+      "why": "Hai chị em năm 1950s, rồi gương mặt Margaret (cắt từ phim chủ kênh gửi) lúc cô thú thật."
     },
     {
       "label": "大佐",
@@ -68,7 +104,27 @@
       "headline": "16歳年上の\n大佐",
       "lines": [
         "相手は、16歳年上で離婚歴のある、亡き父の侍従タウンゼント大佐でした。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "7-1",
+          "focus": [
+            0.56,
+            0.17
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "8-1",
+          "focus": [
+            0.67,
+            0.4
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "page",
+      "why": "Người mới: đại tá Townsend trong quân phục, rồi Townsend thời ấy."
     },
     {
       "label": "1年",
@@ -76,7 +132,27 @@
       "headline": "あと\n1年だけ",
       "lines": [
         "教会の長でもある女王は、だめとは言わず、ただ1年待ってほしいと頼みます。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "32-3",
+          "focus": [
+            0.5,
+            0.2
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "20-1",
+          "focus": [
+            0.5,
+            0.3
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "fade",
+      "why": "Nữ hoàng trẻ (ảnh màu), rồi ảnh đăng quang (cắt từ phim): bà xin hai người chờ một năm."
     },
     {
       "label": "戴冠式",
@@ -84,7 +160,24 @@
       "headline": "戴冠式の\nしぐさ",
       "lines": [
         "戴冠式の日、妹が大佐の軍服の糸くずをそっと払う姿を、記者は見逃しませんでした。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "9-1",
+          "focus": [
+            0.5,
+            0.2
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "15-1",
+          "fit": "contain",
+          "move": "push-in"
+        }
+      ],
+      "cut": "fade",
+      "why": "Margaret trong lễ đăng quang 1953, rồi Margaret và Townsend thời ấy: cử chỉ phóng viên nhìn thấy."
     },
     {
       "label": "手紙",
@@ -92,7 +185,19 @@
       "headline": "毎日の\n手紙",
       "lines": [
         "大佐は国外へ送られ、二人には、毎日の手紙だけが残ります。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "10-1",
+          "focus": [
+            0.5,
+            0.35
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "fade",
+      "why": "Townsend bị điều sang Brussels: chỉ còn những lá thư."
     },
     {
       "label": "声明",
@@ -101,7 +206,31 @@
       "lines": [
         "2年後、25歳の妹は声明を出します。「私は、タウンゼント大佐と結婚しないことを決めました」。",
         "人々は、姉が妹の恋を止めたのだと信じました。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "16-1",
+          "fit": "contain",
+          "depth": false,
+          "move": "hold"
+        },
+        {
+          "pick": "11-1",
+          "fit": "contain",
+          "depth": false,
+          "move": "push-in"
+        },
+        {
+          "pick": "12-1",
+          "focus": [
+            0.5,
+            0.35
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "dip",
+      "why": "Nhảy 2 năm: bản tuyên bố (cắt từ phim), trang báo 1955 'Tôi đã đặt bổn phận lên trên hết', rồi Margaret."
     },
     {
       "label": "首相の手紙",
@@ -109,7 +238,27 @@
       "headline": "首相の\n手紙",
       "lines": [
         "けれど、のちに見つかった首相の手紙には、こう書かれていました。「女王は、妹の幸せを邪魔することを望んでいない」。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "25-1",
+          "focus": [
+            0.5,
+            0.3
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "18-1",
+          "focus": [
+            0.55,
+            0.35
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "hard",
+      "why": "Lật ngược: thủ tướng Eden (cắt từ phim), rồi Nữ hoàng mỉm cười (cắt từ phim): bà không muốn cản em."
     },
     {
       "label": "妹の決断",
@@ -117,7 +266,27 @@
       "headline": "妹自身の\n決断",
       "lines": [
         "政府は、結婚の手続きまで用意していたのです。結婚しないと決めたのは、妹自身でした。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "13-1",
+          "focus": [
+            0.5,
+            0.2
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "24-1",
+          "focus": [
+            0.6,
+            0.3
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "fade",
+      "why": "Margaret, người tự quyết định không cưới; rồi cô giữa người dân (cắt từ phim)."
     },
     {
       "label": "礼拝堂",
@@ -125,7 +294,20 @@
       "headline": "同じ\n礼拝堂",
       "lines": [
         "2002年に亡くなった妹の遺灰は、父の眠る礼拝堂へ。20年後、女王も同じ場所に葬られました。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "26-1",
+          "move": "pan-right"
+        },
+        {
+          "pick": "35-4",
+          "fit": "contain",
+          "move": "push-in"
+        }
+      ],
+      "cut": "dip",
+      "why": "Nhà nguyện St George ở Windsor (cắt từ phim), rồi phiến đá mộ khắc tên cha, mẹ và Nữ hoàng."
     },
     {
       "label": "そばで",
@@ -133,7 +315,20 @@
       "headline": "妹の\nそばで",
       "lines": [
         "妹の恋を引き裂いたと言われた姉は、いま、その妹のそばで眠っています。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "29-1",
+          "focus": [
+            0.5,
+            0.15
+          ],
+          "move": "pull-back"
+        }
+      ],
+      "cut": "fade",
+      "why": "Kết, quay về câu mở: hai chị em đứng cạnh nhau những năm sau này, kéo rộng ra."
     }
-  ]
+  ],
+  "review": "21/21"
 }
