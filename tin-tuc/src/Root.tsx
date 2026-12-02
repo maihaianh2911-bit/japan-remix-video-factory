@@ -15,6 +15,8 @@ import { Satocubs } from './videos/Satocubs';
 import satocubs from './videos/satocubs.timing.json';
 import { Ryukogo } from './videos/Ryukogo';
 import ryukogo from './videos/ryukogo.timing.json';
+import { Inouebam } from './videos/Inouebam';
+import inouebam from './videos/inouebam.timing.json';
 import { Bakurocho2 } from './videos/Bakurocho2';
 import bakurocho2 from './videos/bakurocho2.timing.json';
 import { Sakai } from './videos/Sakai';
@@ -32,5 +34,6 @@ export const Root: React.FC = () => (
     <Composition id="bakurocho2" component={Bakurocho2} durationInFrames={Math.ceil(bakurocho2.duration * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="sakai" component={Sakai} durationInFrames={Math.ceil(sakai.duration * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="ryukogo" component={Ryukogo} durationInFrames={Math.ceil(ryukogo.duration * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="inouebam" component={Inouebam} durationInFrames={Math.ceil(inouebam.duration * FPS)} fps={FPS} width={1080} height={1920} />
   </>
 );

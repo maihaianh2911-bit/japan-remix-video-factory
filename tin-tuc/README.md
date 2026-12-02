@@ -34,6 +34,7 @@ ngày, Claude đi đủ danh sách này rồi mới đề xuất, không tìm th
 | `bakurocho` | 馬喰町駅で19歳女子大学生が突き落とされ死亡 (kênh 11, #33; bản 2: cảnh quay ở trên, tiêu đề dưới) | 64 s | 毎日, 朝日, 時事, テレ朝, TBS, 産経 30/11–1/12/2026 |
 | `satocubs` | 佐藤輝明がカブス入団会見、背番号はまだ空欄 (kênh 10, #34) | 63 s | báo thể thao 27/11–1/12/2026 |
 | `ryukogo` | りくりゅうが流行語年間大賞、フィギュア界から20年ぶり (kênh 10, #37; khung `ClipFrame`) | 63 s | 報知, スポニチ, ANN, 東スポ, 時事 1/12/2026 |
+| `inouebam` | 井上尚弥vsバム交渉、井上陣営「書面で600万ドル提示」 (kênh 10, #40; khung `ClipFrame`) | 63 s | RONSPO, スポーティングニュース, サンスポ, 東スポ 1–2/12/2026 |
 | `bakurocho2` | 「死刑になれば母親に会える」馬喰町駅突き落とし、20歳中国人容疑者の供述 (kênh 11, #35) | 62 s | 産経, 読売, FNN, 集英社オンライン, ポストセブン 1/12/2026 |
 | `sakai` | 堺市のアパート全焼、2人死亡3人けが 茨木市でも1人死亡 (kênh 11, #38) | 64 s | NHK, MBS, 読売テレビ, 共同, ANN, ABC 2/12/2026 |
 
@@ -107,6 +108,17 @@ số liệu cháy nhà của 消防庁), không thêm chi tiết không có tron
 Nhật); chuyện tình, chuyện riêng của vận động viên là của kênh người nổi tiếng. Có con số so sánh (hợp đồng cũ, kỷ lục
 cũ) và nối với cầu thủ Nhật người xem biết (大谷). Tin còn chờ công bố chính thức thì nói rõ, và kiểm tra lại trước khi
 dựng.
+
+**Chọn tin thể thao** (chủ kênh, 2/12/2026, sau ba kịch bản bị bỏ trong một ngày):
+- **Tin trong nước Nhật trước** ("k có tin gì của nhật à, toàn lấy tin mỹ v"): bóng chày Nhật, sumo, quyền anh, trượt băng,
+  bóng đá Nhật… Tin MLB chỉ khi thật lớn; không đề xuất liền mấy tin Mỹ.
+- **Không làm tin chung chung** ("tin kiểu chung chung thế này nta sẽ bỏ đi", về bản tin tổng hợp ロックアウト của MLB):
+  một tin = một người (hay hai bên) và một chuyện cụ thể vừa xảy ra, có lời nói thật và một con số.
+- **Không dài dòng** ("dài dòng lắm", về kịch bản 高橋遥人 nhiều ngày tháng và số liệu nối nhau): câu ngắn, ít số, không
+  kể lý lịch từng năm; nếu tin không đủ chuyện cho 61 giây thì đổi tin, đừng nhồi số liệu.
+- Đề xuất 3–4 tin trong nước một dòng mỗi tin, chủ kênh chọn, rồi mới viết kịch bản. Tin được chọn ngày 2/12: 井上尚弥 và
+  phía バム・ロドリゲス đáp trả nhau về tiền (`inouebam`). Tin bị bỏ: tổng hợp ロックアウト, 高橋遥人 lương gấp 6 (hai bản),
+  今永昇太 mũ cao bồi (tin Mỹ).
 
 **Hook của tin thể thao: luôn là ảnh nền thể thao + người được nói tới đã tách nền** (chủ kênh, 1/12/2026, xem 3 kiểu
 thử của video 佐藤輝明: "kiểu 2 ổn đấy", rồi "luôn mở kiểu này"). Ảnh đầu tiên, từ khung hình đầu, trong khung mẩu báo:
