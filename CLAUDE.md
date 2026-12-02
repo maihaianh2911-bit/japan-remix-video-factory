@@ -120,7 +120,7 @@ first section of `docs/KENH-NHAT.md` in `maihaianh2911-bit/japan-video-factory`;
 
 | # | Channel | Its rules | How a video is made (issue title = its label) | What the owner sends |
 | --- | --- | --- | --- | --- |
-| 2 | British royal family (k10) | "The rules and risks of the channel" below: the script rules of 29/11/2026 | issue `[2. Hoàng gia Anh] …`, the workflow (`AGENT_REMIX.md`) | a source video, or nothing (Claude proposes) |
+| 2 | British royal family (k10) | "The rules and risks of the channel" below: the five points of "What got views" (back since 02/12/2026; the script rules of 29/11/2026 no longer hold for k10) | issue `[2. Hoàng gia Anh] …`, the workflow (`AGENT_REMIX.md`) | a source video, or nothing (Claude proposes) |
 | 10 | Sports news | "Luật 2 kênh tin tức" at the end of `tin-tuc/README.md` | Remotion in a session (`tin-tuc/`), issue `[10. Tin thể thao] …`, `tin-tuc/scripts/publish.py` | nothing: the owner starts the chat each day |
 | 11 | Society news | the same section of `tin-tuc/README.md`; faces covered with `tools/mask_faces.py` | the same, issue `[11. Tin xã hội] …` | the same |
 | 12 | Health (the signs format) | "Luật kênh sức khỏe" at the top of `health-sign5/README.md` | Remotion in a session (`health-sign5/`), issue `[12. Sức khỏe] …`, `health-sign5/scripts/publish.py` | **the script**, then **the AI pictures** made from Claude's prompts |
@@ -305,7 +305,7 @@ iron rule 1). A new look is a change of the channel file and of the frame code, 
   Nhật: a couple's love, with a famous face, an emotional moment in the first line. **From 26/11/2026 every k10
   video follows it** (owner, 25/11/2026: "Oke từ ngày mai hãy cải thiện"):
   1. The topic: a love or family story (a couple, a parent and a child) of a royal the Japanese audience knows at once
-     (Elizabeth II, Diana, William and Kate, Grace Kelly, Victoria and Albert…); not prices, scandals or a person
+     (Elizabeth II, Diana, William and Kate, Victoria and Albert…: British royals only, below); not prices, scandals or a person
      nobody knows. When the owner sends a source on another topic, find its love or family side and lead with it.
   2. One arc of a life: a first meeting or a beginning, a sacrifice or a test, the emotional moment, what became of
      them; a real quote of one of them when there is one.
@@ -316,7 +316,28 @@ iron rule 1). A new look is a change of the channel file and of the frame code, 
   5. The ending comes back to the opening (the ending is free on the other channels; for k10 this is what worked).
   When suggesting scripts, offer topics of this kind. The voice is 青山龍星 (iron rule 1; the hit video was made in it,
   with Nimrod) and the music the channel's flute.
-  **The script rules of 29/11/2026** (owner, in the chat that looked into the videos without views: of the day's
+  **Back to these five points on 02/12/2026; the script rules of 29/11/2026 below no longer hold for this channel**
+  (owner, 02/12/2026, after the views of the channel's videos: "khả năng là do kịch bản", then of Claude's proposal
+  "chấp nhận đề xuất của m", and "m chỉ lo kênh của m thôi": the change is for channel 2 alone, channel 1 keeps its
+  rules). The numbers the owner showed: `philip-elizabeth` 100K views, 3,004 likes, 32 comments; the other love stories
+  of Elizabeth II, written on the five points (`philip-ring` 626, `philip-eyes` 865, `george-elizabeth-proposal` 668);
+  the two written on the rules of 29/11, both opening on an anger or a criticism (`diana-jirai` 163, `blitz` 123);
+  `bbc-interview` 398. The hit even breaks two of the rules of 29/11 (a narrator's line that concludes, an ending that is
+  not a picture). So for k10, from 02/12/2026: the five points above (a love or family story of a face Japan knows, one
+  arc of a life, the hook of love with two contrasting numbers and one poignant image the viewer has already seen, a
+  real quote, the ending back to the opening); no hook on an anger or a criticism; a narrator's line that carries the
+  feeling is allowed again. Two things of 29/11 stay, as everywhere: rumours may be told (framed as told, the ※ note in
+  the caption), and the length is measured with `tools/readings.py` before a number is given. The music (Nimrod of the
+  hit, the flute since) was raised by Claude as a possible cause too; the owner judged the script the likely one and did
+  not change the music.
+  **Channel 2 is the British royal family only** (owner, 02/12/2026, when Claude proposed a script on Grace Kelly and
+  the Prince of Monaco: "cái gì v, đang làm hoàng gia anh cơ mà"): no Monaco, no other country's royals, no old
+  Chinese dynasty, whatever the channel's older name 世界の王室 or older lines here say.
+  **Elizabeth II at the centre** (owner, 02/12/2026, after a script on Charles and his mother was judged "k hay" and one on
+  Harry and Diana's forget-me-nots was set aside: "làm về nữ hoàng elizabet đi, ng nhật chỉ quen bà này thôi"): every
+  story is one of Elizabeth II's own life (her love, her family, her losses), she is the name in the hook and the face
+  of the first picture.
+  **The script rules of 29/11/2026 (no longer for k10 since 02/12/2026, kept as the record)** (owner, in the chat that looked into the videos without views: of the day's
   videos "0 video nào có view, tỉ lệ xem hết chỉ loanh quanh 8-10%, xem tb cũng ngắn". The owner had Claude write two
   trial scripts for the Japanese imperial-family channel, corrected each draft, said "2 kịch bản vừa rồi ổn đấy" and
   "Đẩy luật mới lên đi", then for this channel: "Đẩy luật lên cho cả kênh hoàng gia anh nữa, tương tự, đổi từ nhật
