@@ -305,7 +305,7 @@ iron rule 1). A new look is a change of the channel file and of the frame code, 
   Nhật: a couple's love, with a famous face, an emotional moment in the first line. **From 26/11/2026 every k10
   video follows it** (owner, 25/11/2026: "Oke từ ngày mai hãy cải thiện"):
   1. The topic: a love or family story (a couple, a parent and a child) of a royal the Japanese audience knows at once
-     (Elizabeth II, Diana, William and Kate, Grace Kelly, Victoria and Albert…); not prices, scandals or a person
+     (Elizabeth II, Diana, William and Kate, Victoria and Albert…: British royals only, below); not prices, scandals or a person
      nobody knows. When the owner sends a source on another topic, find its love or family side and lead with it.
   2. One arc of a life: a first meeting or a beginning, a sacrifice or a test, the emotional moment, what became of
      them; a real quote of one of them when there is one.
@@ -330,6 +330,9 @@ iron rule 1). A new look is a change of the channel file and of the frame code, 
   the caption), and the length is measured with `tools/readings.py` before a number is given. The music (Nimrod of the
   hit, the flute since) was raised by Claude as a possible cause too; the owner judged the script the likely one and did
   not change the music.
+  **Channel 2 is the British royal family only** (owner, 02/12/2026, when Claude proposed a script on Grace Kelly and
+  the Prince of Monaco: "cái gì v, đang làm hoàng gia anh cơ mà"): no Monaco, no other country's royals, no old
+  Chinese dynasty, whatever the channel's older name 世界の王室 or older lines here say.
   **The script rules of 29/11/2026 (no longer for k10 since 02/12/2026, kept as the record)** (owner, in the chat that looked into the videos without views: of the day's
   videos "0 video nào có view, tỉ lệ xem hết chỉ loanh quanh 8-10%, xem tb cũng ngắn". The owner had Claude write two
   trial scripts for the Japanese imperial-family channel, corrected each draft, said "2 kịch bản vừa rồi ổn đấy" and
