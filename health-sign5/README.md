@@ -112,6 +112,15 @@ VOICE=0 bash scripts/build.sh <tên>                   # dựng hình + ghép ti
   gốc ("họ muốn bạn dùng thuốc tây", "gốc tự do mang điện dương", "thiếu điện làm máu đặc"). Giọng 62,9 giây, tốc độ 1,2,
   nhạc sáo trúc của chủ kênh (`music/k10-sao-truc.mp3`, 0,7). Cùng ngày, một video về 金縛り (bóng đè) đang chờ chủ kênh
   làm ảnh: kịch bản 63,8 giây đã gửi trong chat, chưa chốt.
+- **02/12/2026 `ofuro`** (issue #41, 「交通事故より危ない冬のお風呂」): chủ kênh hỏi "m tự viết đc kịch bản loại này ko, phù
+  hợp hơn với ng nhật, nhất là đang mùa đông, có thể làm cho ng già"; Claude viết theo kiểu `earthing` (con số gây sốc →
+  cơ chế → một cú lật → cách phòng), đề tài người già chết trong bồn tắm mùa đông: 7.363 người từ 65 tuổi chết đuối trong
+  bồn năm 2024, gấp hơn 3 lần 2.103 người cùng tuổi chết vì tai nạn giao thông (人口動態統計, 消費者庁 nhắc lại 12/2025),
+  nhiều nhất tháng 1; ヒートショック, rồi cú lật "say nóng trong bồn" (tỉnh Tottori: đa số ca; giới nghiên cứu chưa thống
+  nhất, nên chỉ nói "một nguyên nhân nữa"); 5 cách phòng của 消費者庁; kết bằng lời khuyên hỏi bác sĩ. Chủ kênh: "ok bây
+  giờ đến phần hình ảnh". Claude gửi 15 lời nhắc (tiêu đề + chú thích tiếng Nhật viết sẵn, gửi kèm JP-01 của `earthing`
+  làm mẫu, cảnh bồn tắm "chỉ thấy đầu và vai"), chủ kênh làm 15 tranh, Claude đọc từng chữ: đúng hết. Giọng 63,5 giây,
+  bác sĩ đứng góc dưới. Đề tài mùa đông còn lại đã đề xuất: hóc mochi ngày Tết, bỏng nhiệt độ thấp, thiếu nước mùa đông.
 
 ## Chạy
 

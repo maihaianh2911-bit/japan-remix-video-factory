@@ -4,11 +4,13 @@
  */
 import type { ScriptInput } from '../script';
 import { script as earthing } from './earthing';
+import { script as ofuro } from './ofuro';
 import { script as suiminThu } from './suimin-thu';
 
 export const videos: Record<string, ScriptInput> = {
   'suimin-thu': suiminThu,
   earthing,
+  ofuro,
 };
 
 export const DEFAULT_VIDEO = 'suimin-thu';
