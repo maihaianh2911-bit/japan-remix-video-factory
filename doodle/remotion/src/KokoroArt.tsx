@@ -58,11 +58,14 @@ export const Tint: React.FC<{c: string; o: number}> = ({c, o}) => (o <= 0 ? null
 
 // ---------- people ----------
 export type Mood = 'calm' | 'tense' | 'worried' | 'shock' | 'smile' | 'sleep' | 'stern' | 'down' | 'soft';
-export type Look = {suit: string; pants: string; hair: string; style: 'side' | 'short' | 'grey' | 'bob'; tie?: string; glasses?: boolean; shirt?: string; female?: boolean};
+export type Look = {suit: string; pants: string; hair: string; style: 'side' | 'short' | 'grey' | 'bob'; tie?: string; glasses?: boolean; shirt?: string; female?: boolean; sweater?: boolean};
 export const YOU: Look = {suit: '#2f5189', pants: '#243150', hair: '#2a221d', style: 'side', tie: '#9fb3d6'};
 export const SATO: Look = {suit: '#5d5445', pants: '#3a342c', hair: '#1f1b18', style: 'short', tie: '#3e5b78', glasses: true};
 export const KATO: Look = {suit: '#474c55', pants: '#30333a', hair: '#b4b0a8', style: 'grey', tie: '#8a3a32'};
 export const MIKI: Look = {suit: '#6a5157', pants: '#2f2a31', hair: '#3b2a22', style: 'bob', female: true, shirt: '#f1ece4'};
+// the couple of the second video (嘘をつく人に…): she at home in a sweater, he back from "work" in a suit
+export const HANA: Look = {suit: '#8c5d6b', pants: '#3a3340', hair: '#2e211b', style: 'bob', female: true, sweater: true};
+export const KENJI: Look = {suit: '#3f4552', pants: '#2b2f38', hair: '#211c19', style: 'short', tie: '#7a3b45'};
 
 const rad = (d: number) => (d * Math.PI) / 180;
 export const handAt = (side: number, a: [number, number]) => {
@@ -147,7 +150,11 @@ export const Fig: React.FC<FigProps> = (p) => {
         {back && arm(-1, armL, holdL)}{back && arm(1, armR, holdR)}
         <path d={torso} fill={fill(look.suit)} {...L(2.6)} />
         {!glass && <path d={`M 6 -346 C 24 -348 ${sh} -342 ${sh + 3} -334 C ${sh + 9} -300 ${sh - 1} -250 ${sh - 9} -194 L 12 -194 Z`} fill="#000" opacity={shade} />}
-        {!back && <g>
+        {!back && look.sweater && <g>
+          <path d="M -18 -344 Q 0 -326 18 -344" fill="none" {...L(2.4)} />
+          <path d="M -40 -212 L 40 -212" stroke="#000" strokeOpacity={0.18} strokeWidth={8} />
+        </g>}
+        {!back && !look.sweater && <g>
           <path d="M -16 -343 L 0 -290 L 16 -343 Z" fill={glass ? 'none' : (look.shirt || '#eef0f2')} {...L(2)} />
           {look.tie && !look.female && <path d="M -5 -339 L 5 -339 L 7 -300 L 0 -287 L -7 -300 Z" fill={glass ? 'none' : look.tie} {...L(1.8)} />}
           <path d="M -19 -342 L -3 -284 M 19 -342 L 3 -284" fill="none" {...L(2)} />
@@ -182,14 +189,14 @@ export const LyingHead: React.FC<{x: number; y: number; s?: number; look: Look; 
 );
 
 // a big face, for the close shots: centre of the head at (0, 0), 230 wide
-export const BigFace: React.FC<{look: Look; heat?: number; sweat?: number; t?: number; mood?: 'worried' | 'calm'}> = ({look, heat = 0, sweat = 0, t = 0, mood = 'worried'}) => {
+export const BigFace: React.FC<{look: Look; heat?: number; sweat?: number; t?: number; mood?: 'worried' | 'calm' | 'doubt' | 'shock'}> = ({look, heat = 0, sweat = 0, t = 0, mood = 'worried'}) => {
   const eye = (side: number) => (
     <g key={side}>
-      <path d={`M ${side * 22} -6 Q ${side * 46} -30 ${side * 72} -8 Q ${side * 46} 6 ${side * 22} -6 Z`} fill="#f7f3ee" {...ln(3)} />
+      <path d={mood === 'doubt' ? `M ${side * 22} -8 Q ${side * 46} -22 ${side * 72} -10 Q ${side * 46} 2 ${side * 22} -8 Z` : mood === 'shock' ? `M ${side * 22} -6 Q ${side * 46} -40 ${side * 72} -8 Q ${side * 46} 12 ${side * 22} -6 Z` : `M ${side * 22} -6 Q ${side * 46} -30 ${side * 72} -8 Q ${side * 46} 6 ${side * 22} -6 Z`} fill="#f7f3ee" {...ln(3)} />
       <circle cx={side * 47 + Math.sin(t * 13) * 2} cy={-11} r={11} fill="#3b2b22" />
       <circle cx={side * 47 + Math.sin(t * 13) * 2} cy={-11} r={5} fill="#0e0b09" />
       <circle cx={side * 50 + Math.sin(t * 13) * 2} cy={-15} r={3} fill="#fff" />
-      <path d={mood === 'worried' ? `M ${side * 20} -46 Q ${side * 44} -60 ${side * 76} -40` : `M ${side * 20} -44 Q ${side * 46} -52 ${side * 76} -44`} fill="none" {...ln(6.5)} />
+      <path d={mood === 'worried' ? `M ${side * 20} -46 Q ${side * 44} -60 ${side * 76} -40` : mood === 'doubt' ? (side < 0 ? `M -20 -36 Q -44 -40 -76 -34` : `M 20 -50 Q 46 -64 76 -52`) : mood === 'shock' ? `M ${side * 20} -58 Q ${side * 46} -74 ${side * 76} -56` : `M ${side * 20} -44 Q ${side * 46} -52 ${side * 76} -44`} fill="none" {...ln(6.5, look.female ? '#3b2a22' : OUT)} />
     </g>
   );
   return (
@@ -198,9 +205,10 @@ export const BigFace: React.FC<{look: Look; heat?: number; sweat?: number; t?: n
       <path d="M 40 216 C 200 236 320 300 352 430 L 120 430 Z" fill="#000" opacity={0.18} />
       <rect x={-42} y={128} width={84} height={96} fill={SKIN} {...ln(3.5)} />
       <rect x={-42} y={128} width={84} height={40} fill="#000" opacity={0.13} />
+      {look.sweater ? <path d="M -70 214 Q 0 270 70 214" fill="none" {...ln(4)} /> : <g>
       <path d="M -64 206 L -6 300 L 0 262 L 6 300 L 64 206 L 40 200 L 0 250 L -40 200 Z" fill="#eef0f2" {...ln(3)} />
       <path d="M -12 262 L 12 262 L 17 350 L 0 380 L -17 350 Z" fill={look.tie || '#556'} {...ln(3)} />
-      <path d="M -64 206 L -110 260 L -40 330 M 64 206 L 110 260 L 40 330" fill="none" {...ln(3.5)} />
+      <path d="M -64 206 L -110 260 L -40 330 M 64 206 L 110 260 L 40 330" fill="none" {...ln(3.5)} /></g>}
       <ellipse cx={-112} cy={10} rx={18} ry={32} fill={SKIN} {...ln(3.5)} />
       <ellipse cx={112} cy={10} rx={18} ry={32} fill={SKIN} {...ln(3.5)} />
       <path d="M -112 -20 C -114 -150 114 -150 112 -20 C 110 70 70 150 0 158 C -70 150 -110 70 -112 -20 Z" fill={SKIN} {...ln(4)} />
@@ -211,9 +219,14 @@ export const BigFace: React.FC<{look: Look; heat?: number; sweat?: number; t?: n
       <ellipse cx={-112} cy={14} rx={16} ry={28} fill="#e2453a" opacity={0.6 * heat} /><ellipse cx={112} cy={14} rx={16} ry={28} fill="#e2453a" opacity={0.6 * heat} /></g>
       {[-1, 1].map(eye)}
       <path d="M 4 0 Q 16 46 -4 56" fill="none" {...ln(4, SKIN2)} />
-      <path d={mood === 'worried' ? 'M -26 96 Q 0 86 26 96' : 'M -24 94 L 24 94'} fill="none" {...ln(5, '#7a3a30')} />
+      {mood === 'shock' ? <ellipse cx={0} cy={98} rx={16} ry={20} fill="#5a2a24" {...ln(4)} /> : <path d={mood === 'worried' ? 'M -26 96 Q 0 86 26 96' : mood === 'doubt' ? 'M -22 96 Q 4 92 26 88' : 'M -24 94 L 24 94'} fill="none" {...ln(5, look.female ? '#a0463e' : '#7a3a30')} />}
+      {look.style === 'bob' ? <g>
+        <path d="M -136 120 C -160 -40 -140 -176 0 -180 C 140 -176 160 -40 136 120 C 120 136 100 132 94 112 L 96 -30 C 70 -80 30 -96 -10 -98 C -40 -80 -80 -70 -96 -40 L -94 112 C -100 132 -120 136 -136 120 Z" fill={look.hair} {...ln(4)} />
+        <path d="M -60 -150 C -20 -128 40 -122 100 -110" fill="none" stroke="#000" strokeOpacity={0.28} strokeWidth={3} />
+      </g> : <g>
       <path d="M -117 -6 C -132 -150 -40 -182 20 -174 C 96 -166 132 -110 121 -18 C 115 -52 104 -74 86 -86 C 60 -72 22 -72 -8 -94 C -30 -72 -70 -64 -100 -52 C -108 -40 -113 -24 -117 -6 Z" fill={look.hair} {...ln(4)} />
       <path d="M -40 -150 C -10 -130 30 -118 80 -110 M -70 -120 C -40 -104 -20 -98 0 -96" fill="none" stroke="#000" strokeOpacity={0.3} strokeWidth={3} />
+      </g>}
       {sweat > 0 && [[-96, -60, 0], [100, -40, 0.4], [-104, 40, 0.8]].map(([sx, sy, ph], i) => {
         const f = ((t * 0.8 + ph) % 1);
         return <path key={i} d={`M ${sx} ${sy + f * 40} q 9 14 0 22 q -9 -8 0 -22 Z`} fill="#bfe6fb" opacity={sweat * (1 - f * 0.6)} {...ln(2.2)} />;
@@ -384,5 +397,74 @@ export const Memory: React.FC<{id: string; x: number; y: number; w: number; h: n
   o <= 0 ? null : <g opacity={o}>
     <defs><mask id={id}><rect x={x + 14} y={y + 14} width={w - 28} height={h - 28} rx={30} fill="#fff" filter="url(#aBlur8)" /></mask></defs>
     <g mask={`url(#${id})`}>{children}</g>
+  </g>
+);
+
+// ---------- the home of the second video ----------
+// a wall clock: minutes past the hour (0–60, may run on), the second hand optional
+export const Clock: React.FC<{x: number; y: number; r: number; min: number; hour?: number; sec?: number}> = ({x, y, r, min, hour = 9, sec}) => {
+  const hand = (a: number, len: number, w: number, c = OUT) => <path d={`M 0 0 L ${Math.sin(a) * len} ${-Math.cos(a) * len}`} stroke={c} strokeWidth={w} strokeLinecap="round" />;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle r={r + 8} fill="#2a2420" />
+      <circle r={r} fill="#f3eee2" {...ln(3)} />
+      {Array.from({length: 12}).map((_, i) => { const a = i * Math.PI / 6; return <path key={i} d={`M ${Math.sin(a) * r * 0.82} ${-Math.cos(a) * r * 0.82} L ${Math.sin(a) * r * 0.92} ${-Math.cos(a) * r * 0.92}`} stroke={OUT} strokeWidth={i % 3 ? 2.5 : 5} />; })}
+      {hand(((hour % 12) + min / 60) * Math.PI / 6, r * 0.5, r * 0.08)}
+      {hand(min * Math.PI / 30, r * 0.76, r * 0.05)}
+      {sec !== undefined && hand(sec * Math.PI / 30, r * 0.84, 2.5, RED)}
+      <circle r={r * 0.06} fill={OUT} />
+    </g>
+  );
+};
+// the living room at night: a window on the city at the left, a floor lamp at the right
+export const Home: React.FC<{children?: React.ReactNode; table?: React.ReactNode; lamp?: number; clock?: number}> = ({children, table, lamp = 1, clock}) => (
+  <g>
+    <rect width={SW} height={SH} fill="#332d38" />
+    <rect y={430} width={SW} height={SH - 430} fill="#241f28" />
+    <path d="M 0 430 H 1080" stroke="#1a161d" strokeWidth={6} />
+    <City x={50} y={60} w={290} h={250} seed={41} />
+    <path d="M 50 60 H 340 V 310 H 50 Z M 195 60 V 310" fill="none" stroke="#1a161d" strokeWidth={9} />
+    <path d="M 30 44 C 60 120 40 240 64 330 L 20 330 L 20 44 Z M 360 44 C 330 120 350 240 326 330 L 370 330 L 370 44 Z" fill="#5a4652" />
+    <rect x={610} y={90} width={150} height={110} fill="#4a4250" {...ln(5, '#1e1a22')} />
+    <path d="M 625 180 L 670 130 L 700 160 L 720 140 L 745 180 Z" fill="#6f6680" />
+    {clock !== undefined && <Clock x={850} y={120} r={52} min={clock} />}
+    <g transform="translate(990 430)">
+      <path d="M 0 0 V -300" stroke="#2a2626" strokeWidth={8} />
+      <ellipse cx={0} cy={0} rx={40} ry={9} fill="#2a2626" />
+      <path d="M -46 -300 L 46 -300 L 30 -360 L -30 -360 Z" fill="#e9d2a6" {...ln(2.5)} />
+    </g>
+    <Glow x={990} y={150} r={300} o={0.7 * lamp} />
+    <Glow x={700} y={440} r={520} ry={200} o={0.3 * lamp} />
+    {children}
+    {table}
+    <Vignette o={0.85} />
+  </g>
+);
+// the dining table across the foot of the picture, two cups on it
+export const HomeTable: React.FC<{cups?: boolean}> = ({cups = true}) => (
+  <g>
+    <path d="M -20 470 L 1100 470 L 1100 608 L -20 608 Z" fill="url(#aWoodTop)" />
+    <path d="M -20 470 L 1100 470" stroke="#2b2119" strokeWidth={5} />
+    {cups && [[300, 500], [780, 506]].map(([cx, cy], i) => <g key={i} transform={`translate(${cx} ${cy})`}><ellipse cx={0} cy={18} rx={34} ry={8} fill="#000" opacity={0.25} /><path d="M -22 -24 L 22 -24 L 18 16 L -18 16 Z" fill="#efe9de" {...ln(2)} /><ellipse cx={0} cy={-24} rx={22} ry={6} fill="#7a4a2a" {...ln(2)} /></g>)}
+  </g>
+);
+// the entrance of the flat: the door open on the dark corridor
+export const Genkan: React.FC<{children?: React.ReactNode; fore?: React.ReactNode; open?: number}> = ({children, fore, open = 1}) => (
+  <g>
+    <rect width={SW} height={SH} fill="#3a3238" />
+    <rect x={380} y={40} width={300} height={440} fill="#0f1220" />
+    <path d="M 380 480 L 680 480 L 600 400 L 460 400 Z" fill="#191c28" />
+    <rect x={470} y={60} width={120} height={8} fill="#c9d6ef" opacity={0.6} />
+    <Glow x={530} y={80} r={160} c="aCool" o={0.35} />
+    <path d={`M 380 40 L ${380 - 150 * open} ${70} L ${380 - 150 * open} ${470} L 380 480 Z`} fill="#6d5a4c" {...ln(3)} />
+    <circle cx={380 - 128 * open} cy={280} r={7} fill="#c9b27a" />
+    <rect x={366} y={30} width={328} height={16} fill="#4e413a" /><rect x={366} y={30} width={14} height={452} fill="#4e413a" /><rect x={680} y={30} width={14} height={452} fill="#4e413a" />
+    <rect y={480} width={SW} height={SH - 480} fill="#4a4045" />
+    <path d="M 0 480 H 1080" stroke="#241e22" strokeWidth={6} />
+    <g transform="translate(860 300)"><rect x={-90} y={0} width={180} height={180} fill="#5b4a40" {...ln(2.5)} /><path d="M -90 60 H 90 M -90 120 H 90" stroke="#3a2e27" strokeWidth={5} /></g>
+    <Glow x={540} y={-20} r={520} ry={300} o={0.55} />
+    {children}
+    {fore}
+    <Vignette o={0.8} />
   </g>
 );

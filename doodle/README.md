@@ -90,6 +90,7 @@ GitHub release page and runs without Docker: `./run --host 127.0.0.1 --port 5002
 | 28/11/2026 | `tenji-block` | 目が見えなくなっていく友のために、男は自腹で道にでこぼこを並べた | Ông Miyake Seiichi tự bỏ tiền làm gạch dẫn đường cho người bạn đang mù dần, gần như không ai mua, ông mất trước khi nó có ở khắp thế giới |
 | 29/11/2026 | `mukade` | 「百足」なのに、百本足のムカデは一匹もいない | Video vẽ về con rết, kể lại bằng tiếng Nhật từ một video tiếng Việt chủ kênh gửi: bắt dơi, không con nào có đúng 100 chân, cắn bằng chân, rết mẹ ôm trứng, sơ cứu |
 | 2/12/2026 | `hitonome-sakkaku` | 人の目が気になる人に起きている3つの錯覚 | Kênh 14 (tâm lý học) của `japan-news-video-factory`, phiếu #143 ở repo đó: 3 ảo giác khiến mình sợ ánh mắt người khác, kể qua một lần vấp lời trong cuộc họp (93,4 s) |
+| 3/12/2026 | `uso-boro` | 嘘をつく人に、自分でボロを出させる6つの方法 | Kênh 14, phiếu #153: 6 cách khiến người nói dối tự lộ sơ hở khi không có bằng chứng, rút từ video tiếng Việt chủ kênh gửi (123,3 s; `src/Uso.tsx`, khung chung `src/PsyFrame.tsx`) |
 
 ## Remotion: the way of the drawn videos since 27/11/2026 (`doodle/remotion/`)
 The owner saw the trial below and said "ổn hơn r, dựng lại 2 video kia theo cách này đi": both stories are drawn again
