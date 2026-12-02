@@ -106,7 +106,12 @@ export type CardScene = SceneBase & {
   /** Những cụm trong câu đọc tô vàng khi được đọc */
   keywords?: string[];
   subs: SubLine[];
+  /** Các tranh của cảnh và giây mỗi tranh hiện ra (tranh đầu là `image`, lúc cảnh bắt đầu); src/timeline.ts điền */
+  cards: { image: string; at: number }[];
 };
+
+/** Tranh thứ hai (thứ ba…) của một cảnh tranh: hiện ra khi giọng đọc tới cụm chữ `from` (phải có nguyên văn trong câu). */
+export type ThenCard = { image: string; from: string };
 
 export type Scene = HookScene | TitleScene | SignScene | CheckScene | CardScene;
 
@@ -118,7 +123,7 @@ export type SceneInput =
   | Opt<Loose<TitleScene>, 'subAt'>
   | (Omit<Loose<SignScene>, 'explain'> & { explain: Opt<ExplainPhrase, 'at'>[] })
   | (Omit<Loose<CheckScene>, 'items'> & { items: Opt<CheckItem, 'at'>[] })
-  | Opt<Loose<CardScene>, 'subs'>;
+  | (Omit<Opt<Loose<CardScene>, 'subs'>, 'cards'> & { then?: ThenCard[] });
 
 export type VideoScript = {
   /** Số dấu hiệu của cả video (số chấm tiến độ) */

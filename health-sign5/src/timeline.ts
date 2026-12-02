@@ -97,6 +97,15 @@ export const resolve = (input: ScriptInput): VideoScript => {
           ...base,
           type: 'card',
           keywords: scene.keywords,
+          cards: [
+            { image: scene.image, at: start },
+            ...(scene.then ?? []).map((card, index, all) => ({
+              image: card.image,
+              at:
+                spokenAt(card.from, scene.lines) ??
+                start + ((end - start) * (index + 1)) / (all.length + 1),
+            })),
+          ],
           subs:
             scene.subs ??
             (scene.lines ?? []).map((index) => {

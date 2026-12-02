@@ -28,11 +28,11 @@ const DIM_ACCENT = 'rgba(255,214,10,0.5)';
 /** Tách câu thành cụm từ (BudouX): phụ đề chỉ xuống dòng giữa hai cụm, không cắt đôi một từ */
 const parser = loadDefaultJapaneseParser();
 
-/** Cỡ chữ phụ đề: thu nhỏ khi câu dài quá 4 dòng */
-const subSize = (chars: number): number => {
-  const perRow = Math.floor(SUB_WIDTH / SUB_SIZE);
-  return chars <= perRow * 4 ? SUB_SIZE : Math.floor(SUB_WIDTH / Math.ceil(chars / 4));
-};
+/**
+ * Cỡ chữ phụ đề: câu dài nhất cũng chỉ 4 dòng. Phụ đề chỉ xuống dòng giữa hai cụm từ, nên mỗi dòng thường hụt vài chữ:
+ * tính dư 20 % (03/12/2026: câu 54 chữ ở cỡ 64 ra 5 dòng, dòng cuối đè lên mặt bác sĩ).
+ */
+const subSize = (chars: number): number => Math.min(SUB_SIZE, Math.floor(SUB_WIDTH / (Math.ceil(chars / 4) * 1.2)));
 
 /** Vị trí các chữ thuộc từ khóa (tô vàng) */
 const accented = (text: string, keywords: string[] | undefined): boolean[] => {
@@ -94,51 +94,74 @@ const Subtitle: React.FC<{ sub: SubLine; keywords?: string[]; sceneStart: number
   );
 };
 
-/** Cảnh tranh: tranh vuông nguyên vẹn trên nền mờ của chính nó, phụ đề sáng dần bên dưới. */
+/** Một tranh sau mờ dần đè lên tranh trước trong bấy nhiêu frame */
+const SWAP = 8;
+
+/**
+ * Cảnh tranh: tranh vuông nguyên vẹn trên nền mờ của chính nó, phụ đề sáng dần bên dưới. Câu đọc dài hơn 6 giây có
+ * hai tranh (`then` trong kịch bản): tranh sau hiện lên đúng lúc giọng đọc tới cụm chữ đã ghi, mờ dần đè lên tranh trước.
+ */
 export const CardScene: React.FC<Props> = ({ scene, durationInFrames, compact = false }) => {
   const { CARD, SUB } = layout(compact);
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const pop = spring({ frame, fps, config: theme.motion.soft });
-  // tranh bật vào nhẹ rồi tiến chậm về phía người xem suốt cảnh (không cắt mất chữ của tranh)
-  const scale =
-    interpolate(pop, [0, 1], [0.94, 1]) *
-    interpolate(frame, [0, Math.max(1, durationInFrames)], [1, 1.035], { extrapolateRight: 'clamp' });
+  const cards = scene.cards.map((card) => ({ ...card, from: Math.max(0, f(card.at - scene.start)) }));
   const drift = interpolate(frame, [0, Math.max(1, durationInFrames)], [1.12, 1.2], { extrapolateRight: 'clamp' });
+  const shown = cards.filter((card) => frame >= card.from);
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#0b0a08' }}>
-      <AbsoluteFill style={{ overflow: 'hidden' }}>
-        <Img
-          src={staticFile(scene.image)}
+      {shown.map((card, i) => (
+        <AbsoluteFill
+          key={`bg-${card.image}`}
           style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            filter: 'blur(34px) brightness(0.42) saturate(1.1)',
-            transform: `scale(${drift})`,
+            overflow: 'hidden',
+            opacity: i === 0 ? 1 : interpolate(frame - card.from, [0, SWAP], [0, 1], { extrapolateRight: 'clamp' }),
           }}
-        />
-      </AbsoluteFill>
+        >
+          <Img
+            src={staticFile(card.image)}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              filter: 'blur(34px) brightness(0.42) saturate(1.1)',
+              transform: `scale(${drift})`,
+            }}
+          />
+        </AbsoluteFill>
+      ))}
       <AbsoluteFill
         style={{ background: 'radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%)' }}
       />
-      <div
-        style={{
-          position: 'absolute',
-          left: CARD.left,
-          top: CARD.top,
-          width: CARD.size,
-          height: CARD.size,
-          transform: `scale(${scale})`,
-          transformOrigin: '50% 50%',
-          borderRadius: 16,
-          overflow: 'hidden',
-          boxShadow: '0 28px 70px rgba(0,0,0,0.7), 0 0 0 3px rgba(255,240,210,0.35)',
-        }}
-      >
-        <Img src={staticFile(scene.image)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-      </div>
+      {shown.map((card, i) => {
+        const own = frame - card.from;
+        // tranh bật vào nhẹ rồi tiến chậm về phía người xem (không cắt mất chữ của tranh)
+        const pop = spring({ frame: own, fps, config: theme.motion.soft });
+        const scale =
+          interpolate(pop, [0, 1], [0.94, 1]) *
+          interpolate(frame, [0, Math.max(1, durationInFrames)], [1, 1.035], { extrapolateRight: 'clamp' });
+        return (
+          <div
+            key={`card-${card.image}`}
+            style={{
+              position: 'absolute',
+              left: CARD.left,
+              top: CARD.top,
+              width: CARD.size,
+              height: CARD.size,
+              opacity: i === 0 ? 1 : interpolate(own, [0, SWAP], [0, 1], { extrapolateRight: 'clamp' }),
+              transform: `scale(${scale})`,
+              transformOrigin: '50% 50%',
+              borderRadius: 16,
+              overflow: 'hidden',
+              boxShadow: '0 28px 70px rgba(0,0,0,0.7), 0 0 0 3px rgba(255,240,210,0.35)',
+            }}
+          >
+            <Img src={staticFile(card.image)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          </div>
+        );
+      })}
       <div
         style={{
           position: 'absolute',

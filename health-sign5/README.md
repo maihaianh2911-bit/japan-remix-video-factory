@@ -121,6 +121,14 @@ VOICE=0 bash scripts/build.sh <tên>                   # dựng hình + ghép ti
   giờ đến phần hình ảnh". Claude gửi 15 lời nhắc (tiêu đề + chú thích tiếng Nhật viết sẵn, gửi kèm JP-01 của `earthing`
   làm mẫu, cảnh bồn tắm "chỉ thấy đầu và vai"), chủ kênh làm 15 tranh, Claude đọc từng chữ: đúng hết. Giọng 63,5 giây,
   bác sĩ đứng góc dưới. Đề tài mùa đông còn lại đã đề xuất: hóc mochi ngày Tết, bỏng nhiệt độ thấp, thiếu nước mùa đông.
+- **03/12/2026 `teion`** (issue #42, 「こたつで寝て指を失った 冬の低温やけど」): chủ kênh "viết kịch bản mới cho hôm nay đi";
+  Claude chọn bỏng nhiệt độ thấp (đầu mùa sưởi; mochi để cuối tháng 12). Mở bằng một ca thật của 国民生活センター
+  (見守り新鮮情報 第241号: ngủ trong kotatsu tới sáng, cắt 2 ngón chân, ghép da ngón giữa; không ghi tuổi nên chỉ nói
+  "một người đàn ông"), số liệu NITE (44 độ 3–4 giờ, 46 độ 30 phút–1 giờ), cách phòng của NITE. 17 tranh: **ba câu dài hơn
+  6 giây có hai tranh** (`then: [{ image, from }]` trong cảnh `card`: tranh sau hiện lúc giọng đọc tới cụm chữ `from`, mờ
+  dần đè lên tranh trước). Claude bắt làm lại tranh 5 (ChatGPT vẽ một máy sưởi lưới đỏ nhét dưới chăn: dễ hiểu nhầm và
+  nguy hiểm; bản mới là hộp sưởi chân dẹt bọc vải). Phụ đề nay tự nhỏ lại để câu dài nhất cũng chỉ 4 dòng (câu 54 chữ ra
+  5 dòng, dòng cuối đè lên mặt bác sĩ). Giọng 63,2 giây.
 
 ## Chạy
 
