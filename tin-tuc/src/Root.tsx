@@ -30,6 +30,10 @@ import trailer from './videos/trailer.timing.json';
 import { Tsushima } from './videos/Tsushima';
 import tsushima from './videos/tsushima.timing.json';
 
+import { Sanbongi } from './videos/Sanbongi';
+import sanbongi from './videos/sanbongi.timing.json';
+import { Hakata } from './videos/Hakata';
+import hakata from './videos/hakata.timing.json';
 // Mỗi video tin một Composition (id = tên trong stories/).
 export const Root: React.FC = () => (
   <>
@@ -47,5 +51,7 @@ export const Root: React.FC = () => (
     <Composition id="inouebam" component={Inouebam} durationInFrames={Math.ceil(inouebam.duration * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="u17korea" component={U17korea} durationInFrames={Math.ceil(u17korea.duration * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="kumamoto" component={Kumamoto} durationInFrames={Math.ceil(kumamoto.duration * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="sanbongi" component={Sanbongi} durationInFrames={Math.ceil(sanbongi.duration * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="hakata" component={Hakata} durationInFrames={Math.ceil(hakata.duration * FPS)} fps={FPS} width={1080} height={1920} />
   </>
 );

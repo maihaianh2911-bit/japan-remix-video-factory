@@ -41,6 +41,8 @@ ngày, Claude đi đủ danh sách này rồi mới đề xuất, không tìm th
 | `sakai` | 堺市のアパート全焼、2人死亡3人けが 茨木市でも1人死亡 (kênh 11, #38) | 64 s | NHK, MBS, 読売テレビ, 共同, ANN, ABC 2/12/2026 |
 | `trailer` | 東関東道でトレーラー横転相次ぐ ドラレコが捉えた瞬間 (kênh 11, #43) | 64 s | báo chí 14/11–2/12/2026 |
 | `tsushima` | カメラ仕掛け自宅を監視か 留守を狙った窃盗 愛知・津島市 (kênh 11, #44) | 63 s | báo chí 2/12/2026 |
+| `sanbongi` | 農業高校の実習中に農具が頭に刺さり生徒死亡 県に1億1470万円の賠償命令 (kênh 11, #49, ảnh) | 63 s | báo chí 3/12/2026 |
+| `hakata` | 博多・明治通りで車5台の多重事故 1台が歩道に (kênh 11, #50, ảnh) | 63 s | báo chí 3/12/2026, 警察庁 |
 
 Mỗi video: `stories/<tên>/story.json` (lời đọc, nhạc, tiếng động), `caption.txt`, `music/`; ảnh trong
 `public/images/<tên>/`; cảnh trong `src/videos/<Tên>.tsx` (dùng `NewsFrame` của `src/frame.tsx` và đồ của

@@ -246,3 +246,44 @@ Nhạc: Erik Satie, Gnossienne No.1, Wikimedia Commons, Public domain (file củ
 Kênh 11 (Tin xã hội), phiếu #44. Khung chung `src/clipframe.tsx`. Cảnh quay chủ kênh cung cấp, cắt bỏ hết logo, dải tiêu đề, phụ đề, chữ lớn và nhãn của đài, màu đậm hơn: `public/clips/tsushima/foot.mp4`. Mặt người đã được làm mờ hoặc che; chủ nhà chỉ quay từ sau lưng. Không ghi tên đài ở bất cứ đâu.
 
 Nhạc: Erik Satie, Gnossienne No.1, Wikimedia Commons, Public domain (file của `seki`).
+
+
+## 「農業高校の実習中に農具が頭に刺さり生徒死亡 県に1億1470万円の賠償命令」 (`stories/sanbongi`)
+
+Kênh 11 (Tin xã hội), phiếu #49. Dựng bằng ảnh, khung chung `src/clipframe.tsx`. Tìm bằng story `stories/k10-2026-12-03-thu-sanbongi.json`. Ảnh báo cắt bỏ chữ, logo; không dùng ảnh mặt của em học sinh; ảnh bò, chĩa, phòng xử là ảnh minh họa.
+
+| File | Pick | Cỡ | Trang |
+| --- | --- | --- | --- |
+| `sanbongi/court.jpg` | 21-2 | 1220×813 | https://www.tokyo-np.co.jp/article/532499 |
+| `sanbongi/court2.jpg` | 4-10 | 1200×800 | https://www.jiji.com/jc/article?k=2026120301943&g=soc |
+| `sanbongi/sign.jpg` | 4-3 | 1200×675 | https://news.ntv.co.jp/n/rab/category/society/raf48e278b6e024355a6bdee7779e2101f |
+| `sanbongi/entrance.jpg` | 1-1 | 5184×3888 | https://commons.wikimedia.org/wiki/File:Aomori_Prefectural_Sanbongi_Agriculture_High_School_1.jpg (Ebiebi2, CC BY-SA 4.0) |
+| `sanbongi/school.jpg` | 6-1 | 640×480 | https://highschool-search.pref.aomori.lg.jp/hschool_search/280_sanbongi-ah/ |
+| `sanbongi/barn.jpg` | 4-12 | 1024×576 | https://news.ntv.co.jp/n/rab/category/society/ra62348767a2314a369d97cea6fc0656ef |
+| `sanbongi/barn2.jpg` | 4-16 | 1024×576 | https://news.ntv.co.jp/n/rab/category/society/ra8cd33fcaef5d45fcb4c9f794fa006275 |
+| `sanbongi/cow.jpg` | 9-1 | 900×600 | https://www.kingmeat.net/f/feature/kurogebeef (ảnh minh họa) |
+| `sanbongi/fork.jpg` | 10-8 | 1024×1024 | https://dairyman-ec.com/blog/%E9%85%AA%E8%BE%B2%E7%8F%BE%E5%A0%B4%E3%81%AE%E4%BD%9C%E6%A5%AD%E5%8A%B9%E7%8E%87%E3%82%92%E6%9C%80%E5%A4%A7%E5%8C%96%E3%81%99%E3%82%8B%E3%80%8C%E3%83%95%E3%82%A9%E3%83%BC%E3%82%AF%E9%81%B8%E3%81%B3/ (ảnh minh họa) |
+| `sanbongi/courtroom.jpg` | 12-4 | 2048×1536 | https://commons.wikimedia.org/wiki/File:%E8%A3%81%E5%88%A4%E6%89%80%E6%B3%95%E5%BB%B7%E3%81%AE%E6%A7%98%E5%AD%90.jpg (ảnh minh họa) |
+| `sanbongi/mother.jpg` | 22-1 | 1200×794 | https://news.yahoo.co.jp/articles/a941439177fb1d49a5f1a3ed894902a3e7535d29 (cắt chỉ còn tay và micro) |
+| `sanbongi/emblem.jpg` | 4-6 | 1200×675 | https://newsdig.tbs.co.jp/articles/atv/1937123?display=1 |
+
+Nhạc: Erik Satie, Gymnopédie No.1, Wikimedia Commons, Public domain (file của `ijime`).
+
+
+## 「博多・明治通りで車5台の多重事故 1台が歩道に、歩行者3人巻き込まれ」 (`stories/hakata`)
+
+Kênh 11 (Tin xã hội), phiếu #50. Dựng bằng ảnh, khung chung `src/clipframe.tsx`. Tìm bằng story `stories/k10-2026-12-03-thu-hakata.json`. Ảnh hiện trường của báo cắt bỏ chữ, logo; xe cảnh sát, xe cấp cứu là ảnh minh họa (mặt người che dải mắt).
+
+| File | Pick | Cỡ | Trang |
+| --- | --- | --- | --- |
+| `hakata/crash.jpg` | 5-1 | 750×422 | https://news.yahoo.co.jp/articles/620d34e393383355be6689592f5d8ab8ce503788 |
+| `hakata/crash2.jpg` | 4-2 | 640×480 | https://news.yahoo.co.jp/articles/ce796fdb9d28fdd51c1ced09f5c0aaf73b176450 |
+| `hakata/crash3.jpg` | 4-1 | 640×423 | https://www.asahi.com/articles/ASVD33SPPVD3TNAB005M.html |
+| `hakata/booth.jpg` | 4-4 | 675×1200 | https://search.yahoo.co.jp/realtime/search?rkf=1&p=%E5%A4%9A%E9%87%8D%E4%BA%8B%E6%95%85&btid=MTk2OTAzMzIwMzkzMjM3NzMxNA%3D%3D&ifr=tp_bz |
+| `hakata/gofuku.jpg` | 1-5 | 4000×2000 | https://commons.wikimedia.org/wiki/File:Meiji-dori_Gofukumachi_20220425.jpg (Hirho, CC BY-SA 4.0) |
+| `hakata/hakataza.jpg` | 1-7 | 4000×2000 | https://commons.wikimedia.org/wiki/File:Meiji-dori_Hakataza_20220511.jpg (Hirho, CC BY-SA 4.0) |
+| `hakata/meiji.jpg` | 1-1 | 4000×3000 | https://commons.wikimedia.org/wiki/File:Meiji-d%C5%8Dri_view_northeast_from_Nishi-%C5%8Dhashi_Intersection_Nakasu_Hakata-ku_Fukuoka_City_20221129.jpg (Hirho, CC BY-SA 4.0) |
+| `hakata/police.jpg` | 8-1 | 1920×1080 | https://x.com/tncpolice24/status/1705919928417862126 (ảnh minh họa) |
+| `hakata/ambulance.jpg` | 9-1 | 900×598 | https://www.kochinews.co.jp/article/detail/714353 (ảnh minh họa) |
+
+Nhạc: Erik Satie, Gnossienne No.1, Wikimedia Commons, Public domain (file của `seki`).
