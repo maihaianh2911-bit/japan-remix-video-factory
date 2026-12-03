@@ -337,6 +337,11 @@ iron rule 1). A new look is a change of the channel file and of the frame code, 
   Harry and Diana's forget-me-nots was set aside: "làm về nữ hoàng elizabet đi, ng nhật chỉ quen bà này thôi"): every
   story is one of Elizabeth II's own life (her love, her family, her losses), she is the name in the hook and the face
   of the first picture.
+  **Fine pictures, sharpened** (owner, 03/12/2026, while the corgi video was being made: "chọn ảnh đẹp vào, sử dụng
+  làm nét v...vv nữa, ảnh cũ hơi xấu"): prefer the large, sharp and colour copies (the colourised old photos too); a
+  picture under about 1500 px on its long side, or soft, is enlarged and sharpened with `tools/upscale.py` (Real-ESRGAN,
+  its notes say how), kept in `stories/media/<story>/s-<k>-<n>.jpg` and picked through a `file:` search; look at the
+  face before and after (a face that turns waxy is not used). First video made so: `k10-2026-12-03-corgi`.
   **The script rules of 29/11/2026 (no longer for k10 since 02/12/2026, kept as the record)** (owner, in the chat that looked into the videos without views: of the day's
   videos "0 video nào có view, tỉ lệ xem hết chỉ loanh quanh 8-10%, xem tb cũng ngắn". The owner had Claude write two
   trial scripts for the Japanese imperial-family channel, corrected each draft, said "2 kịch bản vừa rồi ổn đấy" and
