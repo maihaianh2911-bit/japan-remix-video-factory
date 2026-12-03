@@ -1,7 +1,7 @@
 {
   "channel": "k10",
   "issue": 48,
-  "stage": "find",
+  "stage": "render",
   "title": "18歳の誕生日の子犬 エリザベス女王とコーギー",
   "date": "2026-12-03",
   "searches": [
@@ -108,10 +108,7 @@
       "photo": [
         {
           "pick": "26-1",
-          "focus": [
-            0.6,
-            0.35
-          ],
+          "fit": "contain",
           "move": "push-in"
         },
         {
@@ -318,5 +315,6 @@
       "cut": "fade",
       "why": "Kết, quay về câu mở: cô gái ôm chú corgi đầu tiên, kéo rộng ra."
     }
-  ]
+  ],
+  "review": "18/18"
 }
