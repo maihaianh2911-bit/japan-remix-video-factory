@@ -246,3 +246,47 @@ Nhạc: Erik Satie, Gnossienne No.1, Wikimedia Commons, Public domain (file củ
 Kênh 11 (Tin xã hội), phiếu #44. Khung chung `src/clipframe.tsx`. Cảnh quay chủ kênh cung cấp, cắt bỏ hết logo, dải tiêu đề, phụ đề, chữ lớn và nhãn của đài, màu đậm hơn: `public/clips/tsushima/foot.mp4`. Mặt người đã được làm mờ hoặc che; chủ nhà chỉ quay từ sau lưng. Không ghi tên đài ở bất cứ đâu.
 
 Nhạc: Erik Satie, Gnossienne No.1, Wikimedia Commons, Public domain (file của `seki`).
+
+## 「「月面宙返り」の塚原光男さん死去 78歳 五輪金5個」 (`stories/tsukahara`)
+
+Kênh 10. Tin thể thao, phiếu #51. Khung `ClipFrame`. Tìm trong phiên chat bằng `web_search` / `web_get` của
+`news/find.py`; người và sự kiện trong ảnh xác định theo chú thích của 産経 (ミュンヘン五輪の月面宙返り, 2018年福井国体)
+và 時事 (モントリオール五輪鉄棒の表彰式, 1971年NHK杯). Ảnh web: không rõ giấy phép, ghi tên trang. Ảnh hook `hook.jpg` là
+ảnh ghép: 塚原光男 (スポニチ) tách nền, đặt lên ảnh nhà thi đấu 全日本体操 (người đang thi đấu không phải 塚原).
+
+| File | Pick | Cỡ | Trang |
+| --- | --- | --- | --- |
+| `tsukahara/hook.jpg` | ghép | 1620×1143 | https://www.sponichi.co.jp/sports/news/2026/12/03/kiji/20261203s00067000308000c.html ・ https://x.com/yusuke165/status/2128022821834240099 |
+| `tsukahara/portrait.jpg` | web | 927×1200 | https://www.jiji.com/jc/article?k=2026120304299&g=spo |
+| `tsukahara/nhk.jpg` | web | 1800×1013 | https://news.web.nhk/newsweb/na/nd-20261203de85840 |
+| `tsukahara/young.jpg` | web | 898×1200 | https://www.jiji.com/jc/article?k=2026120304299&g=spo (1971年 NHK杯) |
+| `tsukahara/bar.jpg` | web | 580×800 | https://mainichi.jp/graphs/20261203/mpj/00m/050/069000f (資料写真) |
+| `tsukahara/munich.jpg` | web | 1200×936 | https://www.sankei.com/article/20261203-FKNSAYAGRFPKNI3R6Z5LLCQXVA/ (共同) |
+| `tsukahara/moonsault.jpg` | web | 779×800 | https://mainichi.jp/graphs/20261203/mpj/00m/050/069000f (資料写真) |
+| `tsukahara/montreal.jpg` | web | 1200×776 | https://www.jiji.com/sp/article?k=2026120304299&g=spo&p=20261203at86S |
+| `tsukahara/club.jpg` | web | 1200×900 | https://news.yahoo.co.jp/articles/8c924b53d0fae98d1e52b008f8c233c4c4fe879f (資料写真) |
+| `tsukahara/athens.jpg` | web | 900×600 | https://the-ans.jp/coaching/124109/ |
+| `tsukahara/oyako.jpg` | web | 1280×720 | https://www.youtube.com/watch?v=PQm7gPIsc8I (資料写真) |
+| `tsukahara/fukui.jpg` | web | 1373×1800 | https://www.sankei.com/article/20261203-FKNSAYAGRFPKNI3R6Z5LLCQXVA/ (2018年) |
+
+Nhạc: Erik Satie, Gymnopédie No.1, Wikimedia Commons, Public domain (file của `ijime`).
+
+## 「井上尚弥戦にバム陣営「再交渉する価値がない」」 (`stories/bamsaikosho`)
+
+Kênh 10. Tin thể thao, phiếu #52. Khung `ClipFrame`. Tìm trong phiên chat bằng `web_search` của `news/find.py`. Ảnh web:
+không rõ giấy phép, ghi tên trang. Ảnh hook `hook.jpg` là ảnh ghép: バム・ロドリゲス cầm các đai tách nền, đặt lên ảnh một
+võ đài trong nhà thi đấu (資料写真).
+
+| File | Pick | Cỡ | Trang |
+| --- | --- | --- | --- |
+| `bamsaikosho/hook.jpg` | ghép | 1620×1143 | https://news.yahoo.co.jp/articles/e77f43eeb9ace3f0e8603c1844a7fd2b8c450b84 ・ https://www.tora2ro.com/tokyodome0506/ |
+| `bamsaikosho/garcia.jpg` | web | 1080×741 | http://www.saturdaynightboxing.com/2024/10/robert-garcia-on-bam-rodriguez.html (資料写真) |
+| `bamsaikosho/inoue.jpg` | web | 1200×1050 | https://www.sponichi.co.jp/battle/news/2026/05/06/kiji/20260505s00021000408000c.html (資料写真) |
+| `bamsaikosho/garcia2.jpg` | web | 900×900 | https://news.yahoo.co.jp/expert/articles/7b29ccc32fcac214d2259a51e9cf72e5e5ce121a (資料写真) |
+| `bamsaikosho/bam.jpg` | web | 1200×991 | https://www.sponichi.co.jp/battle/news/2026/06/14/articles/20260614s00021000206000c.html (資料写真) |
+| `bamsaikosho/bam2.jpg` | web | 1200×799 | https://cocokara-next.com/martial-arts/boxing/naoyainoue-super-bantamweight-outlook-761/ (資料写真) |
+| `bamsaikosho/inoue2.jpg` | web | 966×1200 | https://www.sponichi.co.jp/battle/news/2026/05/02/kiji/20260502s00021000403000c.html (資料写真) |
+| `bamsaikosho/crowd.jpg` | web | 1200×901 | https://news.mynavi.jp/article/20240122-2867539/ (資料写真) |
+| `bamsaikosho/inoue3.jpg` | web | 1200×1200 | https://hochi.news/articles/20260505-OHT1T51012.html (資料写真) |
+
+Nhạc: Erik Satie, Gnossienne No.1, Wikimedia Commons, Public domain (file của `seki`).
