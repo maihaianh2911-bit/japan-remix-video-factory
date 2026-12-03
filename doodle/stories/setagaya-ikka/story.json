@@ -30,6 +30,36 @@
    "shift": 0.15,
    "sound": "pop",
    "volume": 0.7
+  },
+  {
+   "line": 9,
+   "at": "12枚",
+   "sound": "pop",
+   "volume": 0.7
+  },
+  {
+   "line": 10,
+   "at": "日本",
+   "sound": "thud",
+   "volume": 0.8
+  },
+  {
+   "line": 11,
+   "at": "名前",
+   "shift": 0.1,
+   "sound": "pop",
+   "volume": 0.7
+  },
+  {
+   "line": 12,
+   "at": "白い",
+   "sound": "pop",
+   "volume": 0.6
+  },
+  {
+   "line": 14,
+   "at": "出て",
+   "sound": "thud"
   }
  ],
  "lines": [

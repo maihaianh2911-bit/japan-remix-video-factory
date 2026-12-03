@@ -30,6 +30,8 @@ const Defs: React.FC<{f: number}> = ({f}) => (
   <defs>
     <linearGradient id="sNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b2747" /><stop offset="0.5" stopColor="#31466f" /><stop offset="1" stopColor="#5a6f98" /></linearGradient>
     <linearGradient id="sDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2c2c5c" /><stop offset="0.35" stopColor="#7a4d7c" /><stop offset="0.7" stopColor="#e07d62" /><stop offset="1" stopColor="#f8c27a" /></linearGradient>
+    <linearGradient id="sMorning" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#86b2de" /><stop offset="0.7" stopColor="#d9e4ec" /><stop offset="1" stopColor="#f5d8b8" /></linearGradient>
+    <linearGradient id="sSpring" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8fc0e8" /><stop offset="1" stopColor="#e8f2f4" /></linearGradient>
     <linearGradient id="wallWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5e4434" /><stop offset="1" stopColor="#80604a" /></linearGradient>
     <linearGradient id="wallNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#26324f" /><stop offset="1" stopColor="#3b4a6e" /></linearGradient>
     <linearGradient id="wallBrown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3a2c23" /><stop offset="1" stopColor="#56412f" /></linearGradient>
@@ -241,21 +243,24 @@ const Wires: React.FC<{a: Pt; b: Pt; n?: number; gap?: number; sag?: number; c?:
   <g>{Array.from({length: n}, (_, i) => <path key={i} d={`M ${a[0]} ${a[1] + i * gap} Q ${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2 + i * gap + sag} ${b[0]} ${b[1] + i * gap * 0.6}`} fill="none" stroke={c} strokeWidth={w} />)}</g>
 );
 // a two-storey Japanese house with a hipped tiled roof, a small balcony, its upper-left window lit
-const House: React.FC<{t: number; x?: number; y?: number}> = ({t, x = 300, y = 1035}) => {
+const House: React.FC<{t: number; x?: number; y?: number; on?: number; porch?: number}> = ({t, x = 300, y = 1035, on: light = 1, porch = 1}) => {
   const w = 480, hh = 330, flick = 0.94 + 0.06 * Math.sin(t * 3.1);
-  const win = (wx: number, wy: number, ww: number, wh: number, on: boolean) => (
+  const win = (wx: number, wy: number, ww: number, wh: number, lit: boolean) => {
+    const on = lit ? light : 0;
+    return (
     <g>
-      <rect x={wx} y={wy} width={ww} height={wh} fill={on ? '#ffd58a' : '#3a4560'} opacity={on ? flick : 1} />
-      {on && <><path d={`M ${wx} ${wy} L ${wx + ww * 0.28} ${wy} Q ${wx + ww * 0.2} ${wy + wh * 0.5} ${wx + ww * 0.24} ${wy + wh} L ${wx} ${wy + wh} Z`} fill="#e8a95c" /><path d={`M ${wx + ww} ${wy} L ${wx + ww * 0.72} ${wy} Q ${wx + ww * 0.8} ${wy + wh * 0.5} ${wx + ww * 0.76} ${wy + wh} L ${wx + ww} ${wy + wh} Z`} fill="#e8a95c" /></>}
-      {!on && <path d={`M ${wx + ww * 0.15} ${wy + wh} L ${wx + ww * 0.55} ${wy} L ${wx + ww * 0.75} ${wy} L ${wx + ww * 0.35} ${wy + wh} Z`} fill="#8fa2c8" opacity={0.25} />}
+      <rect x={wx} y={wy} width={ww} height={wh} fill="#3a4560" />
+      <path d={`M ${wx + ww * 0.15} ${wy + wh} L ${wx + ww * 0.55} ${wy} L ${wx + ww * 0.75} ${wy} L ${wx + ww * 0.35} ${wy + wh} Z`} fill="#8fa2c8" opacity={0.25} />
+      {on > 0 && <g opacity={on}><rect x={wx} y={wy} width={ww} height={wh} fill="#ffd58a" opacity={flick} /><path d={`M ${wx} ${wy} L ${wx + ww * 0.28} ${wy} Q ${wx + ww * 0.2} ${wy + wh * 0.5} ${wx + ww * 0.24} ${wy + wh} L ${wx} ${wy + wh} Z`} fill="#e8a95c" /><path d={`M ${wx + ww} ${wy} L ${wx + ww * 0.72} ${wy} Q ${wx + ww * 0.8} ${wy + wh * 0.5} ${wx + ww * 0.76} ${wy + wh} L ${wx + ww} ${wy + wh} Z`} fill="#e8a95c" /></g>}
       <path d={`M ${wx + ww / 2} ${wy} V ${wy + wh}`} stroke="#3a3f4c" strokeWidth={5} />
       <rect x={wx} y={wy} width={ww} height={wh} fill="none" stroke="#3a3f4c" strokeWidth={7} />
       <rect x={wx - 6} y={wy + wh} width={ww + 12} height={7} fill="#4a5163" />
     </g>
-  );
+    );
+  };
   return (
     <g>
-      <Glow x={x + 112} y={y - 245} r={280} ry={210} c="gAmber" o={0.55} />
+      <Glow x={x + 112} y={y - 245} r={280} ry={210} c="gAmber" o={0.55 * light} />
       <rect x={x} y={y - hh} width={w} height={hh} fill="#7d879c" />
       <rect x={x + w - 110} y={y - hh} width={110} height={hh} fill="#68728a" />
       {Array.from({length: 16}, (_, i) => <line key={i} x1={x} x2={x + w} y1={y - hh + 20 * i + 12} y2={y - hh + 20 * i + 12} stroke="#717b91" strokeWidth={2} />)}
@@ -274,8 +279,8 @@ const House: React.FC<{t: number; x?: number; y?: number}> = ({t, x = 300, y = 1
       <rect x={x + 300} y={y - 140} width={70} height={140} fill="none" stroke="#4a5163" strokeWidth={5} />
       <circle cx={x + 358} cy={y - 68} r={4} fill="#b8bcc6" />
       <path d={`M ${x + 286} ${y - 150} L ${x + 384} ${y - 150} L ${x + 392} ${y - 164} L ${x + 278} ${y - 164} Z`} fill="#3b4254" />
-      <circle cx={x + 395} cy={y - 122} r={7} fill="#ffe0a0" />
-      <Glow x={x + 395} y={y - 122} r={60} c="gAmber" o={0.8} />
+      <circle cx={x + 395} cy={y - 122} r={7} fill={porch > 0.5 ? '#ffe0a0' : '#8a8f9c'} />
+      <Glow x={x + 395} y={y - 122} r={60} c="gAmber" o={0.8 * porch} />
     </g>
   );
 };
@@ -743,6 +748,450 @@ const ShotTV: React.FC<{t: number; v: number; d: number}> = ({t, v, d}) => {
   );
 };
 
+// H — 11 pm: the man climbs the tree by the side of the house towards the small window of the bathroom
+const ShotWindow: React.FC<{t: number; v: number; d: number}> = ({t, v, d}) => {
+  const up = ease(prog(t, T.s(5) + 0.2, T.at(5, '入り込') - T.s(5) - 0.2));
+  const ring = prog(t, T.at(5, '窓') - 0.1, 0.5);
+  const open = prog(t, T.at(5, '入り込') - 0.1, 0.5);
+  const wx = 640, wy = 440;
+  return (
+    <g>
+      <Cam v={v} d={d} cx={640} cy={640} s0={1} s1={1.1} dy={-20}>
+        <rect width={W} height={H} fill="url(#sNight)" />
+        <Stars t={t} n={40} y1={500} />
+        <Glow x={180} y={330} r={200} c="gMoon" o={0.7} />
+        <circle cx={180} cy={330} r={36} fill="#f6f1e2" />
+        <rect x={500} y={300} width={580} height={900} fill="#77819a" />
+        {Array.from({length: 44}, (_, i) => <line key={i} x1={500} x2={1080} y1={312 + i * 20} y2={312 + i * 20} stroke="#6c7690" strokeWidth={2} />)}
+        <path d="M 470 300 L 1080 300 L 1080 250 L 520 250 Z" fill="#404a60" />
+        <rect x={500} y={300} width={580} height={22} fill="#2e3546" opacity={0.6} />
+        <rect x={wx} y={wy} width={150} height={110} fill="#4a5672" />
+        <rect x={wx} y={wy} width={150} height={110} fill="#c8d3e6" opacity={0.35} />
+        {open > 0 && <rect x={wx + 75 * (1 - open)} y={wy} width={75 * open} height={110} fill="#141a28" />}
+        <rect x={wx} y={wy} width={150} height={110} fill="none" stroke="#3a3f4c" strokeWidth={8} />
+        <line x1={wx + 75} y1={wy} x2={wx + 75} y2={wy + 110} stroke="#3a3f4c" strokeWidth={5} />
+        <rect x={wx - 8} y={wy + 110} width={166} height={8} fill="#4a5163" />
+        <circle cx={wx + 75} cy={wy + 55} r={110} fill="none" stroke={RED} strokeWidth={7} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - ring} strokeLinecap="round" />
+        <path d="M 230 1200 Q 250 900 240 640 Q 236 520 260 420" fill="none" stroke="#1c2416" strokeWidth={46} strokeLinecap="round" />
+        <path d="M 246 860 Q 400 790 600 770" fill="none" stroke="#1c2416" strokeWidth={22} strokeLinecap="round" />
+        <path d="M 250 560 Q 160 480 90 470" fill="none" stroke="#1c2416" strokeWidth={16} strokeLinecap="round" />
+        {Array.from({length: 18}, (_, i) => <circle key={i} cx={120 + rnd(i + 40) * 330} cy={300 + rnd(i + 60) * 330} r={60 + rnd(i + 80) * 50} fill={i % 3 ? '#21372b' : '#2f4d3a'} opacity={0.95} />)}
+        <Sil x={lerp(359, 580, up)} y={lerp(817, 772, up)} h={300} kind="killer" armL={[-50, -210]} armR={[72, -262]} rim="#c7dbff" rimDx={4} />
+        <rect x={0} y={1200} width={W} height={H - 1200} fill="#262d3e" />
+        <Mist t={t} y={1190} o={0.35} seed={4} />
+      </Cam>
+      <Where t={t} a={T.s(5) + 0.05} lines={['12月30日　午後11時すぎ', '浴室の小さな窓']} />
+    </g>
+  );
+};
+// I1 — the four of them, one candle each, lit as each is named
+const CANDLES: {x: number; h: number; who: string; at: string}[] = [
+  {x: 225, h: 300, who: '父　44歳', at: '44歳'}, {x: 435, h: 270, who: '母　41歳', at: '41歳'},
+  {x: 645, h: 210, who: '長女　8歳', at: '8歳'}, {x: 855, h: 190, who: '長男　6歳', at: '6歳'},
+];
+const ShotCandles: React.FC<{t: number; v: number; d: number}> = ({t, v, d}) => (
+  <g>
+    <rect width={W} height={H} fill="url(#wallBrown)" />
+    <Cam v={v} d={d} cx={540} cy={900} s0={1.06} s1={1}>
+      <rect x={60} y={1040} width={960} height={40} fill="#3b2a1e" />
+      <rect x={60} y={1080} width={960} height={140} fill="#2a1d14" />
+      {CANDLES.map((c, i) => {
+        const a = T.at(6, c.at) - 0.1, on = prog(t, a, 0.35);
+        const fl = 0.88 + 0.12 * Math.sin(t * 11 + i * 2) * Math.sin(t * 4.7 + i);
+        const top = 1040 - c.h;
+        return (
+          <g key={i}>
+            <Glow x={c.x} y={top - 40} r={260} ry={320} c="gFlame" o={0.55 * on * fl} />
+            <rect x={c.x - 34} y={top} width={68} height={c.h} rx={6} fill="#efe6d2" />
+            <path d={`M ${c.x - 34} ${top + 10} Q ${c.x - 30} ${top + 40} ${c.x - 24} ${top + 26} Q ${c.x - 20} ${top + 6} ${c.x - 34} ${top + 4} Z`} fill="#e2d6bc" />
+            <line x1={c.x} y1={top} x2={c.x} y2={top - 14} stroke="#3a2a20" strokeWidth={3} />
+            {on > 0 && (
+              <g opacity={on}>
+                <path d={`M ${c.x} ${top - 12} Q ${c.x - 13 + Math.sin(t * 9 + i) * 2} ${top - 38} ${c.x} ${top - 62 - fl * 10} Q ${c.x + 13 + Math.sin(t * 7 + i) * 2} ${top - 38} ${c.x} ${top - 12} Z`} fill="#ffd27a" />
+                <path d={`M ${c.x} ${top - 14} Q ${c.x - 5} ${top - 28} ${c.x} ${top - 40} Q ${c.x + 5} ${top - 28} ${c.x} ${top - 14} Z`} fill="#fff6d8" />
+              </g>
+            )}
+            <Typed t={t} a={a} text={c.who} x={c.x} y={1150} size={34} color="#f1e6d0" anchor="middle" cps={16} />
+          </g>
+        );
+      })}
+    </Cam>
+  </g>
+);
+// I2 — 「4人とも、命を奪われました」: the house in the night again; the light of the window goes out
+const ShotLightsOut: React.FC<{t: number; v: number; d: number}> = ({t, v, d}) => {
+  const out = prog(t, T.at(6, '奪') - 0.05, 0.6);
+  return (
+    <g>
+      <Cam v={v} d={d} cx={540} cy={760} s0={1.04} s1={1.12}>
+        <rect width={W} height={H} fill="url(#sNight)" />
+        <Stars t={t} />
+        <Glow x={820} y={560} r={260} c="gMoon" o={0.7} />
+        <circle cx={820} cy={560} r={46} fill="#f6f1e2" />
+        <Trees y={985} seed={7} n={14} r0={56} c1="#3a4e66" c2="#4b6080" />
+        <Trees y={1005} seed={2} n={15} r0={80} />
+        <rect x={0} y={1000} width={W} height={H - 1000} fill="#2b3346" />
+        <Wires a={[-20, 640]} b={[1100, 600]} n={3} gap={14} sag={60} />
+        <Pole x={150} y={1085} h={560} s={1.05} />
+        <House t={t} on={1 - out} porch={1 - out} />
+        <BlockWall x0={250} x1={830} y={1085} gap={[560, 640]} />
+        <rect x={0} y={1080} width={W} height={26} fill="#4c5466" />
+        <rect x={0} y={1104} width={W} height={H - 1104} fill="url(#road)" />
+        <Mist t={t} y={1080} o={0.45} />
+        <rect width={W} height={H} fill="#05070d" opacity={0.25 * out} />
+      </Cam>
+    </g>
+  );
+};
+// J — his hand, hurt, crushing the cup of ice cream in the light of the fridge
+const ShotHand: React.FC<{t: number; v: number; d: number}> = ({t, v, d}) => {
+  const p = ease(prog(t, T.at(7, '握り') - 0.15, 0.7));
+  const pinch = 46 * p, tw = 190 - 50 * p;
+  const cup = `M ${540 - tw / 2} 620 L ${540 + tw / 2} 620 Q ${540 + 72 - pinch} 720 ${540 + 66} 840 L ${540 - 66} 840 Q ${540 - 72 + pinch} 720 ${540 - tw / 2} 620 Z`;
+  const hand = (c: string) => (
+    <g>
+      <path d="M 700 1300 Q 690 1060 650 930 L 760 880 Q 840 1040 900 1300 Z" fill={c} />
+      <path d={`M 600 700 Q ${650 - pinch * 0.3} 640 700 680 Q 740 760 720 880 Q 690 940 620 930 Q 580 860 600 700 Z`} fill={c} />
+      {[0, 1, 2, 3].map(i => {
+        const y = 680 + i * 52, x0 = 690, x1 = 450 + pinch * 0.9 + i * 10 + (i === 3 ? 30 : 0);
+        return <path key={i} d={`M ${x0} ${y} Q ${(x0 + x1) / 2} ${y - 18 + pinch * 0.2} ${x1} ${y + 10}`} stroke={c} strokeWidth={44 - i * 3} strokeLinecap="round" fill="none" />;
+      })}
+    </g>
+  );
+  return (
+    <g>
+      <Cam v={v} d={d} cx={560} cy={760} s0={1} s1={1.1}>
+        <rect width={W} height={H} fill="#1e2538" />
+        <Glow x={980} y={520} r={700} ry={760} c="gCool" o={0.65} />
+        <rect x={860} y={180} width={260} height={900} fill="#e8f0f8" opacity={0.25} filter="url(#blur20)" />
+        <Dust t={t} x={300} y={400} w={600} h={700} n={20} c="#eef4ff" seed={5} />
+        <g transform="translate(540 620) rotate(-6) translate(-540 -620)">
+          <path d={cup} fill="#f2f0ea" />
+          {p > 0.05 && [0, 1, 2, 3].map(i => <path key={i} d={`M ${540 - 60 + i * 38} ${650 + (i % 2) * 30} l ${-14 + i * 8} ${80 + (i % 2) * 40}`} stroke="#c9c3b6" strokeWidth={3} opacity={p} fill="none" />)}
+          <path d={`M ${540 - tw / 2 - 8} 612 Q 540 ${596 + pinch * 0.3} ${540 + tw / 2 + 8} 612 L ${540 + tw / 2 + 4} 632 L ${540 - tw / 2 - 4} 632 Z`} fill="#9a2b30" />
+          <text x={540} y={760} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={34} fill="#9a2b30" opacity={0.75}>ICE</text>
+        </g>
+        <g transform="translate(-5 0)" filter="url(#blur3)">{hand('#d6e6ff')}</g>
+        {hand(SIL)}
+      </Cam>
+      <Where t={t} a={T.s(7) + 0.05} lines={['台所', '握りつぶされたカップ']} />
+    </g>
+  );
+};
+// K — the next morning: her mother, from the house next door, comes to the door
+const ShotMorning: React.FC<{t: number; v: number; d: number}> = ({t, v, d}) => {
+  const go = clamp(v / 3.2);
+  return (
+    <g>
+      <Cam v={v} d={d} cx={560} cy={860} s0={1} s1={1.06}>
+        <rect width={W} height={H} fill="#a9c6e6" />
+        <rect width={W} height={1000} fill="url(#sMorning)" />
+        <Glow x={120} y={620} r={420} c="gSun" o={0.55} />
+        <Trees y={985} seed={7} n={14} r0={56} c1="#6d8a7a" c2="#86a28c" />
+        <Trees y={1005} seed={2} n={15} r0={80} c1="#4c6a52" c2="#62845f" />
+        <rect x={0} y={1000} width={W} height={H - 1000} fill="#9aa0a8" />
+        <Wires a={[-20, 640]} b={[1100, 600]} n={3} gap={14} sag={60} c="#3a4050" />
+        <House t={t} x={-300} on={0} porch={0} />
+        <House t={t} x={330} on={0} porch={0} />
+        <rect width={W} height={1100} fill="#fff4e0" opacity={0.18} style={{mixBlendMode: 'soft-light'}} />
+        <BlockWall x0={-40} x1={860} y={1085} gap={[612, 702]} />
+        <rect x={0} y={1080} width={W} height={26} fill="#b3b7bf" />
+        <rect x={0} y={1104} width={W} height={H - 1104} fill="#8a909a" />
+        <Sil x={lerp(330, 650, go)} y={1170} h={300} kind="woman" walk={(t - T.s(8)) * 5.5} c="#2b2f3a" />
+        {[0, 1].map(i => { const bx = (200 + i * 120 + t * 50) % 1300 - 100, by = 420 + i * 40 + Math.sin(t * 2 + i) * 6, fl = Math.sin(t * 9 + i) * 4; return <path key={i} d={`M ${bx - 12} ${by - fl} Q ${bx - 6} ${by - 4} ${bx} ${by} Q ${bx + 6} ${by - 4} ${bx + 12} ${by - fl}`} fill="none" stroke="#3a4050" strokeWidth={3} />; })}
+      </Cam>
+      <Where t={t} a={T.s(8) + 0.05} lines={['12月31日　朝', '隣に住む妻の母親']} />
+    </g>
+  );
+};
+// L1 — what he left: the sweatshirt (light grey body, light purple raglan sleeves), laid out as evidence
+const ShotShirt: React.FC<{t: number; v: number; d: number}> = ({t, v, d}) => (
+  <g>
+    <rect width={W} height={H} fill="#4a505c" />
+    {Array.from({length: 20}, (_, i) => <line key={i} x1={0} x2={W} y1={i * 100 + 40} y2={i * 100 + 40} stroke="#454b57" strokeWidth={2} />)}
+    <Glow x={540} y={760} r={620} ry={560} c="gCool" o={0.3} />
+    <Cam v={v} d={d} cx={540} cy={780} s0={1.08} s1={1}>
+      <g filter="url(#drop)">
+        <path d="M 400 480 Q 540 520 680 480 L 820 560 L 930 840 L 840 880 L 760 700 L 760 1080 L 320 1080 L 320 700 L 240 880 L 150 840 L 260 560 Z" fill="#c9ccd2" />
+      </g>
+      <path d="M 400 480 L 260 560 L 150 840 L 240 880 L 320 700 L 330 620 Z" fill="#b9a7cf" />
+      <path d="M 680 480 L 820 560 L 930 840 L 840 880 L 760 700 L 750 620 Z" fill="#b9a7cf" />
+      <path d="M 400 480 Q 540 520 680 480 Q 650 560 540 566 Q 430 560 400 480 Z" fill="#9fa3ab" />
+      <path d="M 420 490 Q 540 530 660 490" fill="none" stroke="#b5b9c1" strokeWidth={10} />
+      <rect x={320} y={1040} width={440} height={40} fill="#b4b8c0" />
+      <path d="M 150 840 L 240 880 L 228 906 L 140 864 Z M 930 840 L 840 880 L 852 906 L 940 864 Z" fill="#a693bd" />
+      {[0, 1, 2, 3, 4].map(i => <path key={i} d={`M ${380 + i * 80} ${640 + (i % 2) * 120} q 30 40 10 120`} stroke="#b9bcc3" strokeWidth={4} fill="none" />)}
+      <g transform="translate(800 1110) rotate(8)">
+        <path d="M -30 -10 L 150 -10 L 170 30 L 150 70 L -30 70 Z" fill="#e5cf9a" />
+        <circle cx={-12} cy={30} r={8} fill="#4a505c" />
+        <path d="M -12 30 Q -60 -10 -110 -60" stroke="#d8d2c4" strokeWidth={3} fill="none" />
+        <text x={70} y={22} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={24} fill="#7a2b20">遺留品</text>
+        <text x={70} y={54} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={22} fill="#3a3020">Lサイズ</text>
+      </g>
+    </Cam>
+    <Where t={t} a={T.s(9) + 0.05} lines={['犯人が残したトレーナー']} />
+  </g>
+);
+// L2 — 130 sold in the whole country; 12 of the buyers found
+const shirtIcon = (x: number, y: number, s: number, c: string, sl: string) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M -10 -14 Q 0 -11 10 -14 L 20 -8 L 26 6 L 19 9 L 15 0 L 15 16 L -15 16 L -15 0 L -19 9 L -26 6 L -20 -8 Z" fill={c} />
+    <path d="M -10 -14 L -20 -8 L -26 6 L -19 9 L -15 0 L -14 -6 Z M 10 -14 L 20 -8 L 26 6 L 19 9 L 15 0 L 14 -6 Z" fill={sl} />
+  </g>
+);
+const ShotCount: React.FC<{t: number; v: number; d: number}> = ({t, v, d}) => {
+  const a = T.at(9, '全国') - 0.1, k12 = prog(t, T.at(9, '12枚') - 0.1, 0.35);
+  const shown = Math.round(lerp(0, 130, easeOut(prog(t, a, 1.1))));
+  const pick = new Set(Array.from({length: 130}, (_, i) => i).sort((p, q) => rnd(p + 900) - rnd(q + 900)).slice(0, 12));
+  return (
+    <g>
+      <rect width={W} height={H} fill="#3a3f4b" />
+      <Glow x={540} y={760} r={640} ry={600} c="gCool" o={0.22} />
+      <Cam v={v} d={d} cx={540} cy={800} s0={1} s1={1.05}>
+        <text x={540} y={450} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={84} fill="#f1f3f7">{`全国で ${shown}枚`}</text>
+        {Array.from({length: 130}, (_, i) => {
+          if (i >= shown) return null;
+          const c = i % 13, r = Math.floor(i / 13), x = 130 + c * 68, y = 540 + r * 64;
+          const hit = pick.has(i);
+          return <g key={i} opacity={hit ? 1 : lerp(1, 0.28, k12)}>{shirtIcon(x, y, 1.3, hit && k12 > 0 ? '#ffd36a' : '#c9ccd2', hit && k12 > 0 ? '#ffb347' : '#b9a7cf')}</g>;
+        })}
+        <g opacity={k12}><Typed t={t} a={T.at(9, '12枚')} text="購入者が判明　12枚" x={540} y={1240} size={52} color="#ffd36a" anchor="middle" font={SANS} cps={18} /></g>
+      </Cam>
+      <Where t={t} a={a + 0.05} lines={['トレーナーの販売数']} />
+    </g>
+  );
+};
+// M1 — the footprint: a Korean shoe, 27.5 cm
+const ShotFoot: React.FC<{t: number; v: number; d: number}> = ({t, v, d}) => {
+  const tape = prog(t, T.s(10) + 0.3, 0.9);
+  const sole = 'M 540 470 Q 640 470 650 600 Q 660 720 630 800 Q 610 860 620 960 Q 630 1060 540 1070 Q 450 1060 460 960 Q 470 860 450 800 Q 420 720 430 600 Q 440 470 540 470 Z';
+  return (
+    <g>
+      <rect width={W} height={H} fill="#7a5a40" />
+      {Array.from({length: 14}, (_, i) => <rect key={i} x={i * 80} y={0} width={78} height={H} fill={i % 2 ? '#86654a' : '#7f5e44'} />)}
+      {Array.from({length: 14}, (_, i) => <line key={'j' + i} x1={i * 80 + (i % 3) * 7} x2={i * 80 + (i % 3) * 7} y1={0} y2={H} stroke="#6a4c36" strokeWidth={3} />)}
+      <Glow x={540} y={760} r={600} ry={560} c="gAmber" o={0.25} />
+      <Cam v={v} d={d} cx={540} cy={770} s0={1.08} s1={1}>
+        <g transform="rotate(8 540 770)">
+          <path d={sole} fill="#3a2c22" opacity={0.75} />
+          <clipPath id="soleClip"><path d={sole} /></clipPath>
+          <g clipPath="url(#soleClip)">
+            {Array.from({length: 26}, (_, i) => <path key={i} d={`M 420 ${490 + i * 23} l 30 10 l 30 -10 l 30 10 l 30 -10 l 30 10 l 30 -10 l 30 10`} stroke="#7a5a40" strokeWidth={6} fill="none" />)}
+          </g>
+          <path d={sole} fill="none" stroke="#2a1e16" strokeWidth={6} opacity={0.6} />
+        </g>
+        <g opacity={tape}>
+          <rect x={720} y={470} width={70} height={600 * tape} fill="#f2c73a" />
+          {Array.from({length: Math.floor(28 * tape)}, (_, i) => <line key={i} x1={720} x2={i % 5 ? 738 : 752} y1={470 + i * 21.5} y2={470 + i * 21.5} stroke="#3a2c10" strokeWidth={2.5} />)}
+          {tape > 0.95 && <g><line x1={690} x2={800} y1={1061} y2={1061} stroke={RED} strokeWidth={5} /><text x={810} y={1074} fontFamily={SANS} fontWeight={900} fontSize={48} fill="#fff3d0" stroke="#2a1e16" strokeWidth={8} paintOrder="stroke">27.5cm</text></g>}
+        </g>
+        <g transform="translate(250 1000) rotate(-6)">
+          <path d="M -40 30 L 0 -40 L 40 30 Z" fill="#f2c73a" stroke="#3a2c10" strokeWidth={3} />
+          <text x={0} y={22} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={30} fill="#3a2c10">1</text>
+        </g>
+      </Cam>
+      <Where t={t} a={T.s(10) + 0.05} lines={['現場に残された足跡', '韓国製の靴　27.5cm']} />
+    </g>
+  );
+};
+// M2 — the shoe shop: every size but that one
+const ShotShelf: React.FC<{t: number; v: number; d: number}> = ({t, v, d}) => {
+  const x = prog(t, T.at(10, 'その') + 0.3, 0.3);
+  const sizes = ['25.5', '26.0', '26.5', '27.0', '27.5', '28.0'];
+  return (
+    <g>
+      <rect width={W} height={H} fill="#e8dfcf" />
+      <rect x={0} y={1200} width={W} height={H - 1200} fill="#b9a68a" />
+      <Glow x={540} y={500} r={600} c="gAmber" o={0.3} />
+      <Cam v={v} d={d} cx={540} cy={800} s0={1} s1={1.07}>
+        {[0, 1, 2].map(r => (
+          <g key={r}>
+            <rect x={70} y={560 + r * 220} width={940} height={16} fill="#8a6a4a" />
+            {sizes.map((s, i) => {
+              const bx = 90 + i * 152, by = 560 + r * 220 - 120, empty = s === '27.5';
+              return (
+                <g key={i}>
+                  {empty ? <rect x={bx} y={by} width={130} height={116} fill="none" stroke="#a08a6a" strokeWidth={4} strokeDasharray="12 9" />
+                    : <g><rect x={bx} y={by} width={130} height={116} fill={['#d0563f', '#3f6fb0', '#e0a43a', '#4f8a5a'][(i + r) % 4]} /><rect x={bx} y={by} width={130} height={22} fill="#000" opacity={0.15} /><rect x={bx + 30} y={by + 50} width={70} height={36} fill="#fff" opacity={0.85} /></g>}
+                  <text x={bx + 65} y={by + 76} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={28} fill={empty ? '#8a7558' : '#2a2420'}>{s}</text>
+                </g>
+              );
+            })}
+          </g>
+        ))}
+        {x > 0 && <g opacity={x}>{[0, 1, 2].map(r => <path key={r} d={`M ${90 + 4 * 152 + 20} ${440 + r * 220 + 18} l 90 80 M ${90 + 4 * 152 + 110} ${440 + r * 220 + 18} l -90 80`} stroke={RED} strokeWidth={12} strokeLinecap="round" />)}</g>}
+        <Stamp t={t} a={T.at(10, '日本') - 0.05} text="日本で販売なし" x={540} y={1105} size={70} rot={-6} />
+      </Cam>
+      <Where t={t} a={T.at(10, 'その') + 0.05} lines={['靴売り場', 'このサイズは日本で売られていない']} />
+    </g>
+  );
+};
+// N1 — 280,000 investigators, all told
+const ShotPolice: React.FC<{t: number; v: number; d: number}> = ({t, v, d}) => {
+  const a = T.s(11) - 0.05, n = Math.round(lerp(0, 280000, ease(prog(t, a, 1.4))));
+  const rows = [{y: 820, h: 120, n: 12}, {y: 930, h: 150, n: 10}, {y: 1060, h: 185, n: 8}, {y: 1210, h: 230, n: 6}];
+  return (
+    <g>
+      <rect width={W} height={H} fill="#5b6478" />
+      <rect width={W} height={760} fill="url(#sNight)" opacity={0.6} />
+      <Glow x={540} y={560} r={600} c="gCool" o={0.3} />
+      <Cam v={v} d={d} cx={540} cy={900} s0={1} s1={1.06}>
+        <text x={540} y={520} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={44} fill="#e8ecf3">捜査員　延べ</text>
+        <text x={540} y={650} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={120} fill="#ffffff" stroke="#1a1f2b" strokeWidth={10} paintOrder="stroke">{`${n.toLocaleString('ja-JP')}人`}</text>
+        {rows.map((r, ri) => Array.from({length: r.n}, (_, i) => {
+          const k = ri * 12 + i, at = a + 0.1 + rnd(k + 500) * 1.0;
+          const o = prog(t, at, 0.25);
+          return o > 0 ? <Sil key={k} x={60 + (i + 0.5) * (960 / r.n) + (rnd(k) - 0.5) * 20} y={r.y} h={r.h} kind="man" c={ri === 3 ? '#151a24' : ['#3a4152', '#2b3140', '#1f2430'][ri]} o={o} /> : null;
+        }))}
+      </Cam>
+    </g>
+  );
+};
+// N2 — and still no name: the board of the investigation, the unknown man in the middle
+const ShotBoard: React.FC<{t: number; v: number; d: number}> = ({t, v, d}) => {
+  const q = prog(t, T.at(11, '名前') + 0.1, 0.4);
+  const cards: {x: number; y: number; s: string; r: number}[] = [
+    {x: 230, y: 520, s: 'トレーナー', r: -5}, {x: 850, y: 520, s: '靴　27.5cm', r: 4}, {x: 230, y: 1080, s: '帽子', r: 3}, {x: 850, y: 1080, s: 'ヒップバッグ', r: -4},
+  ];
+  return (
+    <g>
+      <rect width={W} height={H} fill="#9a7550" />
+      {Array.from({length: 160}, (_, i) => <circle key={i} cx={rnd(i + 1000) * W} cy={rnd(i + 2000) * 1400} r={2 + rnd(i + 3000) * 3} fill="#7f5f3f" opacity={0.6} />)}
+      <Cam v={v} d={d} cx={540} cy={800} s0={1.05} s1={1}>
+        {cards.map((c, i) => <line key={'l' + i} x1={c.x} y1={c.y} x2={540} y2={800} stroke={RED} strokeWidth={4} />)}
+        {cards.map((c, i) => (
+          <g key={i} transform={`translate(${c.x} ${c.y}) rotate(${c.r})`} filter="url(#drop)">
+            <rect x={-130} y={-60} width={260} height={120} fill="#f4efe2" />
+            <text x={0} y={14} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={36} fill="#2a2420">{c.s}</text>
+            <circle cx={0} cy={-48} r={11} fill={RED} />
+          </g>
+        ))}
+        <g transform="translate(540 800) rotate(-2)" filter="url(#drop)">
+          <rect x={-190} y={-250} width={380} height={480} fill="#f4efe2" />
+          <rect x={-160} y={-220} width={320} height={330} fill="#c9ced8" />
+          <Sil x={0} y={210} h={420} kind="killer" c="#2a2f3a" />
+          <rect x={-160} y={110} width={320} height={10} fill="#f4efe2" />
+          <rect x={-190} y={120} width={380} height={110} fill="#f4efe2" />
+          <text x={0} y={190} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={50} fill="#2a2420">氏名不詳</text>
+          <circle cx={0} cy={-236} r={13} fill="#d9a520" />
+          <text x={0} y={-10} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={240} fill={RED} opacity={q} transform={`translate(0 ${-10}) scale(${lerp(1.4, 1, easeOut(q))}) translate(0 ${10})`}>?</text>
+        </g>
+      </Cam>
+    </g>
+  );
+};
+// the white jizo, small, on the far bank
+const Jizo: React.FC<{x: number; y: number; s: number; glow?: number}> = ({x, y, s, glow = 0}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    {glow > 0 && <Glow x={0} y={-40} r={110} c="gMoon" o={glow} />}
+    <ellipse cx={0} cy={2} rx={34} ry={7} fill="#000" opacity={0.25} />
+    <path d="M -26 0 L -24 -52 Q -24 -66 0 -66 Q 24 -66 24 -52 L 26 0 Z" fill="#f3f1ea" />
+    <circle cx={0} cy={-82} r={19} fill="#f6f4ee" />
+    <path d="M -10 -34 Q 0 -26 10 -34" stroke="#d6d2c8" strokeWidth={3} fill="none" />
+    <path d="M -24 -52 Q 0 -40 24 -52" stroke="#e0ddd4" strokeWidth={3} fill="none" />
+  </g>
+);
+// the little river with concrete walls; the far bank at y0, the near bank below
+const River: React.FC<{t: number; night?: boolean}> = ({t, night}) => (
+  <g>
+    <rect x={0} y={700} width={W} height={180} fill={night ? '#2f3a2e' : '#7fa86a'} />
+    {Array.from({length: 40}, (_, i) => <path key={i} d={`M ${rnd(i + 70) * W} ${720 + rnd(i + 90) * 150} l 6 -18 l 6 18`} stroke={night ? '#243022' : '#5f8a4f'} strokeWidth={3} fill="none" />)}
+    <rect x={0} y={880} width={W} height={70} fill={night ? '#4a505c' : '#b9b5ab'} />
+    {Array.from({length: 14}, (_, i) => <line key={i} x1={i * 80} x2={i * 80} y1={880} y2={950} stroke={night ? '#3d424c' : '#a6a298'} strokeWidth={3} />)}
+    <rect x={0} y={950} width={W} height={190} fill={night ? '#26324a' : '#6f93a8'} />
+    {Array.from({length: 12}, (_, i) => <rect key={i} x={((rnd(i + 30) * W + t * 60) % (W + 200)) - 100} y={970 + rnd(i + 40) * 150} width={60 + rnd(i + 50) * 80} height={4} rx={2} fill="#ffffff" opacity={night ? 0.25 : 0.45} />)}
+    <rect x={0} y={1140} width={W} height={80} fill={night ? '#3a404c' : '#a9a59b'} />
+    <rect x={0} y={1220} width={W} height={H - 1220} fill={night ? '#20262f' : '#8d8a82'} />
+  </g>
+);
+// O — 100 days after: across the river, a white jizo
+const ShotJizo: React.FC<{t: number; v: number; d: number}> = ({t, v, d}) => {
+  const ring = prog(t, T.at(12, '白い') - 0.1, 0.6);
+  return (
+    <g>
+      <Cam v={v} d={d} cx={720} cy={760} s0={1} s1={1.25}>
+        <rect width={W} height={H} fill="#b8d6ee" />
+        <rect width={W} height={720} fill="url(#sSpring)" />
+        <Trees y={705} seed={11} n={13} r0={70} c1="#6f9a62" c2="#8fbb7a" />
+        <River t={t} />
+        <Jizo x={720} y={850} s={0.9} />
+        <circle cx={720} cy={790} r={80} fill="none" stroke={RED} strokeWidth={6} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - ring} strokeLinecap="round" />
+        {Array.from({length: 18}, (_, i) => { const px = ((rnd(i + 5) * W + t * (30 + rnd(i) * 30)) % (W + 100)) - 50, py = ((rnd(i + 8) * 1200 + t * (50 + rnd(i + 2) * 40)) % 1250); return <ellipse key={i} cx={px} cy={py} rx={7} ry={4} fill="#f7d9e0" opacity={0.85} transform={`rotate(${t * 90 + i * 40} ${px} ${py})`} />; })}
+      </Cam>
+      <Where t={t} a={T.s(12) + 0.05} lines={['事件から100日目', '仙川の対岸']} />
+    </g>
+  );
+};
+// P1 — someone kneeling before it, hands together
+const ShotPray: React.FC<{t: number; v: number; d: number}> = ({t, v, d}) => (
+  <g>
+    <Cam v={v} d={d} cx={600} cy={820} s0={1.05} s1={1.12}>
+      <rect width={W} height={H} fill="#e9d7c0" />
+      <rect width={W} height={900} fill="url(#sSpring)" />
+      <Glow x={700} y={600} r={500} c="gSun" o={0.4} />
+      <rect x={0} y={900} width={W} height={H - 900} fill="#7fa86a" />
+      {Array.from({length: 60}, (_, i) => <path key={i} d={`M ${rnd(i + 170) * W} ${920 + rnd(i + 190) * 350} l 8 -26 l 8 26`} stroke="#5f8a4f" strokeWidth={4} fill="none" />)}
+      <Jizo x={720} y={1040} s={2.6} />
+      <g transform="translate(400 1180)">
+        <ellipse cx={0} cy={0} rx={110} ry={16} fill="#000" opacity={0.2} />
+        <path d="M -105 0 Q -112 -40 -88 -60 Q -98 -120 -66 -156 Q -34 -180 0 -182 Q 34 -180 66 -156 Q 98 -120 88 -60 Q 112 -40 105 0 Z" fill="#3a3540" />
+        <circle cx={0} cy={-196} r={40} fill="#3a3540" />
+        <path d="M -40 -200 Q 0 -252 40 -200" fill="#3a3540" />
+      </g>
+      {[0, 1, 2].map(i => { const p = ((t * 0.25 + i * 0.33) % 1); return <path key={i} d={`M ${860 + Math.sin(p * 6 + i) * 10} ${1000 - p * 260} q 10 -20 0 -40`} stroke="#ffffff" strokeWidth={4} opacity={0.5 * (1 - p)} fill="none" />; })}
+      <rect x={852} y={1000} width={6} height={70} fill="#7a5a3a" />
+      <circle cx={855} cy={998} r={5} fill="#ff9a4a" />
+    </Cam>
+  </g>
+);
+// P2 — or the man of that night, standing beside it in the dark
+const ShotHim: React.FC<{t: number; v: number; d: number}> = ({t, v, d}) => {
+  const man = prog(t, T.at(13, 'あの夜') - 0.1, 0.6);
+  return (
+    <g>
+      <Cam v={v} d={d} cx={720} cy={780} s0={1.2} s1={1.3}>
+        <rect width={W} height={H} fill="url(#sNight)" />
+        <Stars t={t} n={50} y1={600} />
+        <Glow x={300} y={380} r={220} c="gMoon" o={0.7} />
+        <circle cx={300} cy={380} r={40} fill="#f6f1e2" />
+        <Trees y={705} seed={11} n={13} r0={70} c1="#1d3027" c2="#2c4a37" />
+        <River t={t} night />
+        <Jizo x={720} y={850} s={0.9} glow={0.6} />
+        <Sil x={800} y={860} h={240} kind="killer" o={man} rim="#c7dbff" rimDx={-3} />
+        <Mist t={t} y={880} o={0.4} seed={6} />
+      </Cam>
+    </g>
+  );
+};
+// Q — back to the house, the window dark; the case still open
+const ShotEnd: React.FC<{t: number; v: number; d: number}> = ({t, v, d}) => (
+  <g>
+    <Cam v={v} d={d} cx={540} cy={900} s0={1.12} s1={1.02}>
+      <rect width={W} height={H} fill="url(#sNight)" />
+      <Stars t={t} />
+      <Glow x={820} y={560} r={260} c="gMoon" o={0.8} />
+      <circle cx={820} cy={560} r={46} fill="#f6f1e2" />
+      <Trees y={985} seed={7} n={14} r0={56} c1="#3a4e66" c2="#4b6080" />
+      <Trees y={1005} seed={2} n={15} r0={80} />
+      <rect x={0} y={1000} width={W} height={H - 1000} fill="#2b3346" />
+      <Wires a={[-20, 640]} b={[1100, 600]} n={3} gap={14} sag={60} />
+      <Pole x={150} y={1085} h={560} s={1.05} />
+      <House t={t} on={0} porch={0} />
+      <BlockWall x0={250} x1={830} y={1085} gap={[560, 640]} />
+      <rect x={0} y={1080} width={W} height={26} fill="#4c5466" />
+      <rect x={0} y={1104} width={W} height={H - 1104} fill="url(#road)" />
+      <Mist t={t} y={1080} o={0.45} />
+    </Cam>
+    <rect x={0} y={0} width={W} height={520} fill="url(#topShade)" />
+    <rect x={(W - 470) / 2} y={176} width={470} height={54} fill={RED} />
+    <text x={W / 2} y={215} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={32} fill="#fff" letterSpacing={5}>日本を震撼させた事件</text>
+    <text x={W / 2} y={334} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={92} fill="#fbfaf6" stroke="#05060a" strokeWidth={14} paintOrder="stroke" strokeLinejoin="round" letterSpacing={4}>世田谷一家殺害事件</text>
+    <text x={W / 2} y={410} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={36} fill="#dfe5ee" stroke="#05060a" strokeWidth={6} paintOrder="stroke">2000.12.30 ― 現在</text>
+    <Stamp t={t} a={T.at(14, '出て') - 0.1} text="未解決" x={540} y={525} size={84} rot={-7} />
+    <text x={W / 2} y={1500} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={28} fill="#dfe5ee" stroke="#05060a" strokeWidth={6} paintOrder="stroke" opacity={prog(t, T.s(14) + 0.3, 0.5)}>情報提供：成城警察署 特別捜査本部　03-3482-0110</text>
+  </g>
+);
+
 // ---------- the order of the pictures ----------
 type Shot = {a: number; draw: (t: number, v: number, d: number) => React.ReactNode};
 const shots: Shot[] = [
@@ -754,6 +1203,21 @@ const shots: Shot[] = [
   {a: T.s(3) - 0.1, draw: (t, v, d) => <ShotMap t={t} v={v} d={d} />},
   {a: T.s(4) - 0.1, draw: (t, v, d) => <ShotShopping t={t} v={v} d={d} />},
   {a: T.at(4, '家で') - 0.08, draw: (t, v, d) => <ShotTV t={t} v={v} d={d} />},
+  {a: T.s(5) - 0.1, draw: (t, v, d) => <ShotWindow t={t} v={v} d={d} />},
+  {a: T.s(6) - 0.05, draw: (t, v, d) => <ShotCandles t={t} v={v} d={d} />},
+  {a: T.at(6, '4人とも') - 0.1, draw: (t, v, d) => <ShotLightsOut t={t} v={v} d={d} />},
+  {a: T.s(7) - 0.05, draw: (t, v, d) => <ShotHand t={t} v={v} d={d} />},
+  {a: T.s(8) - 0.1, draw: (t, v, d) => <ShotMorning t={t} v={v} d={d} />},
+  {a: T.s(9) - 0.1, draw: (t, v, d) => <ShotShirt t={t} v={v} d={d} />},
+  {a: T.at(9, '全国') - 0.1, draw: (t, v, d) => <ShotCount t={t} v={v} d={d} />},
+  {a: T.s(10) - 0.1, draw: (t, v, d) => <ShotFoot t={t} v={v} d={d} />},
+  {a: T.at(10, 'その') - 0.05, draw: (t, v, d) => <ShotShelf t={t} v={v} d={d} />},
+  {a: T.s(11) - 0.1, draw: (t, v, d) => <ShotPolice t={t} v={v} d={d} />},
+  {a: T.at(11, '名前') - 0.1, draw: (t, v, d) => <ShotBoard t={t} v={v} d={d} />},
+  {a: T.s(12) - 0.1, draw: (t, v, d) => <ShotJizo t={t} v={v} d={d} />},
+  {a: T.s(13) - 0.05, draw: (t, v, d) => <ShotPray t={t} v={v} d={d} />},
+  {a: T.at(13, 'それとも') - 0.05, draw: (t, v, d) => <ShotHim t={t} v={v} d={d} />},
+  {a: T.s(14) - 0.05, draw: (t, v, d) => <ShotEnd t={t} v={v} d={d} />},
 ];
 
 // ---------- the words, one phrase at a time ----------
@@ -800,7 +1264,7 @@ const Picture: React.FC<{i: number; t: number}> = ({i, t}) => {
   return <>{s.draw(t, t - s.a, Math.max(1, next - s.a))}</>;
 };
 
-export const SetagayaVideo: React.FC<{end?: number}> = ({end}) => {
+export const SetagayaVideo: React.FC<{end?: number}> = ({end = SETAGAYA_SECONDS}) => {
   const f = useCurrentFrame(), t = f / 30;
   const [handle] = useState(() => delayRender('fonts'));
   useEffect(() => {
@@ -811,7 +1275,7 @@ export const SetagayaVideo: React.FC<{end?: number}> = ({end}) => {
   let i = 0;
   shots.forEach((s, k) => { if (t >= s.a) i = k; });
   const fade = clamp((t - shots[i].a) / 0.25);
-  const out = end ? prog(t, end - 0.45, 0.45) : 0;
+  const out = prog(t, end - 0.6, 0.6);
   return (
     <AbsoluteFill style={{backgroundColor: '#1a1f2b'}}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
