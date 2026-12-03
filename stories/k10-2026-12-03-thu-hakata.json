@@ -1,0 +1,27 @@
+{
+  "channel": "k10",
+  "stage": "find",
+  "trial": true,
+  "title": "【試し・画像検索のみ】博多・明治通りで多重事故、車が歩道に（ニュース tin-tuc/ の写真さがし、kênh 11）",
+  "date": "2026-12-03",
+  "searches": [
+    "wiki:明治通り (福岡市)",
+    "wiki:呉服町駅 (福岡県)",
+    "wiki:博多区",
+    "web:博多区 明治通り 多重事故 歩道 => a car crashed onto a sidewalk at night, news photo",
+    "web:福岡 博多 多重事故 車5台 => several damaged cars on a city street at night, news photo",
+    "web:博多 上呉服町 交差点 => a busy intersection in Hakata, Fukuoka",
+    "web:明治通り 博多 夜 => Meiji-dori avenue in Fukuoka city at night",
+    "web:福岡県警 事故 現場 夜 パトカー => police cars at a traffic accident scene at night in Japan",
+    "web:救急車 夜 事故 => an ambulance at night in Japan",
+    "web:歩道 ガードレール 交差点 歩行者 福岡 => pedestrians on a sidewalk next to a busy road",
+    "web:交通事故 歩道 乗り上げ => a car that drove onto a sidewalk",
+    "page:https://news.yahoo.co.jp/articles/620d34e393383355be6689592f5d8ab8ce503788",
+    "page:https://news.yahoo.co.jp/articles/6d65ea99c45352b292a26fae543a718112367b08",
+    "page:https://kbc.co.jp/news/article.php?id=18631821&ymd=2026-12-03",
+    "page:https://www.beloud.com/news/150580956"
+  ],
+  "scenes": [
+    {"label": "博多", "headline": "博多で多重事故\n車が歩道に", "lines": [{"text": "福岡市博多区の明治通りで車5台が絡む事故があり、1台が歩道に乗り上げました。", "quote": true}]}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "channel": "k10",
+  "stage": "find",
+  "trial": true,
+  "title": "【試し・画像検索のみ】三本木農業高校の牛舎事故、青森県に賠償命令（ニュース tin-tuc/ の写真さがし、kênh 11）",
+  "date": "2026-12-03",
+  "searches": [
+    "wiki:青森県立三本木農業高等学校",
+    "wiki:青森地方裁判所",
+    "wiki:十和田市",
+    "web:三本木農業高校 牛舎事故 判決 青森地裁 => a Japanese district court building, news photo",
+    "web:三本木農業高校 牛舎 => a cattle barn at an agricultural high school in Japan",
+    "web:三本木農業恵拓高校 校舎 => a Japanese high school building",
+    "web:三本木農業高校 実習 牛 => students caring for cattle at an agricultural high school",
+    "web:農業高校 牛舎 実習 生徒 => Japanese high school students in a cattle barn",
+    "web:牛舎 牛 黒毛和牛 => Japanese black cattle in a barn",
+    "web:ピッチフォーク 牛舎 農具 => a pitchfork in a cattle barn",
+    "web:青森地裁 外観 => the exterior of the Aomori District Court",
+    "web:裁判所 法廷 イメージ => an empty Japanese courtroom",
+    "web:ヘルメット 農作業 安全 => a safety helmet for farm work",
+    "page:https://news.yahoo.co.jp/articles/5e123f3ab8a0222692ecf8a93d5bffb140817bc7",
+    "page:https://news.yahoo.co.jp/articles/e9929f8a86d2bbe186f1465639f145462628648a",
+    "page:https://news.yahoo.co.jp/articles/78e9d3e9fb294c190a9ee21c50668706f105943d",
+    "page:https://news.yahoo.co.jp/articles/1ff3da1d4498fc8ce8413890d9c0ea4f35188d71",
+    "page:https://news.yahoo.co.jp/articles/707a6af62714e828a755c5c877ce4bab71cb0e61",
+    "page:https://news.yahoo.co.jp/articles/21bb4de9f875d41a46b3072a1fe29e64726ef827",
+    "page:https://news.yahoo.co.jp/articles/e61e570bcca86e21ba7b5517899e88686fd0c1ba",
+    "page:https://www.tokyo-np.co.jp/article/532499",
+    "page:https://news.yahoo.co.jp/articles/a941439177fb1d49a5f1a3ed894902a3e7535d29"
+  ],
+  "scenes": [
+    {"label": "判決", "headline": "牛舎事故\n県に賠償命令", "lines": [{"text": "実習中の事故で亡くなった男子生徒の遺族の訴えを認め、青森地裁は県に賠償を命じました。", "quote": true}]}
+  ]
+}
