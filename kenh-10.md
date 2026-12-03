@@ -4,6 +4,7 @@ Video của kênh, mới nhất ở trên. Bấm **video**, rồi nút tải v�
 
 Video bị xóa khỏi đây 2 ngày sau khi đóng phiếu, hoặc sau 14 ngày phiếu không có hoạt động: hãy tải về sớm.
 
+- 2026-12-03 · **18歳から78年、コーギーと生きたエリザベス女王 最後の日に城の前で待っていた2匹のコーギー** (1:05) — [video](k10-2026-12-03-corgi/video.mp4) · [caption](k10-2026-12-03-corgi/caption.txt) · [phụ đề](k10-2026-12-03-corgi/subtitles.srt) · [nguồn ảnh](k10-2026-12-03-corgi/credits.txt)
 - 2026-12-02 · **妹の恋を引き裂いたと50年言われたエリザベス女王 本当は、妹の幸せを邪魔したくなかった** (1:07) — [video](k10-2026-12-02-margaret-sisters/video.mp4) · [caption](k10-2026-12-02-margaret-sisters/caption.txt) · [phụ đề](k10-2026-12-02-margaret-sisters/subtitles.srt) · [nguồn ảnh](k10-2026-12-02-margaret-sisters/credits.txt)
 - 2026-12-02 · **「爆撃されてよかった」 空襲で怒る国民の前に立ち続けたエリザベス女王の母** (1:07) — [video](k10-2026-12-02-blitz/video.mp4) · [caption](k10-2026-12-02-blitz/caption.txt) · [phụ đề](k10-2026-12-02-blitz/subtitles.srt) · [nguồn ảnh](k10-2026-12-02-blitz/credits.txt)
 - 2026-12-01 · **地雷原を歩き「何をしでかすかわからない人」と呼ばれたダイアナ妃 22年後、同じアンゴラを歩いた息子ハリー王子** (1:07) — [video](k10-2026-12-01-diana-jirai/video.mp4) · [caption](k10-2026-12-01-diana-jirai/caption.txt) · [phụ đề](k10-2026-12-01-diana-jirai/subtitles.srt) · [nguồn ảnh](k10-2026-12-01-diana-jirai/credits.txt)
