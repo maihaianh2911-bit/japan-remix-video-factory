@@ -1,0 +1,125 @@
+{
+  "channel": "k10",
+  "issue": 48,
+  "stage": "find",
+  "title": "18歳の誕生日の子犬 エリザベス女王とコーギー",
+  "date": "2026-12-03",
+  "searches": [
+    "wiki:Elizabeth II",
+    "wiki:Susan (dog)",
+    "wiki:Royal corgis",
+    "wiki:Windsor Castle",
+    "web:Queen Elizabeth corgis smiling => Queen Elizabeth II smiling with her corgi dogs",
+    "web:エリザベス女王 コーギー => Queen Elizabeth II with her corgis",
+    "web:Princess Elizabeth Susan corgi 1944 => young Princess Elizabeth holding her corgi Susan in the 1940s",
+    "web:Princess Elizabeth corgi 1940s colorized => colorized photo of young Princess Elizabeth with a corgi",
+    "web:Princess Elizabeth Philip honeymoon 1947 Broadlands corgi => Princess Elizabeth and Prince Philip on honeymoon in 1947 with a corgi",
+    "web:Queen Elizabeth corgi 1950s => young Queen Elizabeth II with her corgi in the 1950s",
+    "web:Susan corgi grave Sandringham headstone => the gravestone of the Queen's corgi Susan at Sandringham",
+    "web:Queen Elizabeth corgis 1970s family => Queen Elizabeth II walking with several corgis",
+    "web:Queen corgis Buckingham Palace walking => the Queen's corgis walking at Buckingham Palace",
+    "web:Queen Elizabeth corgis James Bond 2012 Olympics => the Queen's corgis on the stairs at Buckingham Palace in 2012",
+    "web:Queen Elizabeth Willow corgi portrait 2016 => Queen Elizabeth II with her corgi Willow",
+    "web:Queen Elizabeth Prince Philip 2021 hospital => Prince Philip in 2021",
+    "web:Queen Elizabeth new puppy Muick 2021 => Queen Elizabeth II with a corgi puppy in 2021",
+    "web:Queen Elizabeth walking dogs Windsor 2021 => elderly Queen Elizabeth II walking with her dogs at Windsor",
+    "web:Prince Philip funeral 2021 Queen alone => Queen Elizabeth alone at Prince Philip's funeral in 2021",
+    "web:Queen corgis Muick Sandy Windsor funeral 2022 => two corgis waiting outside Windsor Castle for the Queen's coffin",
+    "web:女王 コーギー 葬儀 ウィンザー城 => two corgis waiting at Windsor Castle at the Queen's funeral",
+    "web:Queen coffin arrives Windsor Castle Long Walk 2022 => the Queen's coffin arriving at Windsor Castle along the Long Walk",
+    "web:Queen Elizabeth corgi Platinum Jubilee 2022 => Queen Elizabeth II in 2022 with her corgi"
+  ],
+  "scenes": [
+    {
+      "label": "棺を待つ",
+      "era": "2022年9月",
+      "headline": "女王を\n待つ2匹",
+      "lines": [
+        {
+          "text": "18歳から78年、コーギーとともに生きたエリザベス女王の棺を、最後に城の前で待っていたのは、2匹のコーギーでした。",
+          "quote": true
+        }
+      ]
+    },
+    {
+      "label": "スーザン",
+      "era": "1944年",
+      "headline": "18歳の\n誕生日",
+      "lines": [
+        "1944年、18歳の誕生日に、王女は父から1匹の子犬を贈られます。名前は、スーザン。"
+      ]
+    },
+    {
+      "label": "新婚旅行",
+      "era": "1947年",
+      "headline": "新婚旅行も\n一緒に",
+      "lines": [
+        "3年後の新婚旅行にも、王女はスーザンを馬車の毛布の下に隠して連れて行ったといいます。"
+      ]
+    },
+    {
+      "label": "墓石",
+      "era": "1959年",
+      "headline": "忠実な\n友",
+      "lines": [
+        "1959年、スーザンが亡くなると、女王は自ら墓石の言葉を考えました。「ほぼ15年、女王の忠実な友」。"
+      ]
+    },
+    {
+      "label": "14代",
+      "era": "1959〜2018年",
+      "headline": "14代の\nコーギー",
+      "lines": [
+        "スーザンの子どもや孫たちは、14代にわたって、女王のそばで暮らします。"
+      ]
+    },
+    {
+      "label": "残したくない",
+      "era": "2010年代",
+      "headline": "残したく\nない",
+      "lines": [
+        "けれど女王は、やがて新しい子犬を迎えるのをやめました。自分がいなくなったあと、若い犬を残したくなかったといいます。"
+      ]
+    },
+    {
+      "label": "子犬",
+      "era": "2021年",
+      "headline": "息子からの\n贈り物",
+      "lines": [
+        "2021年、夫フィリップ殿下が入院すると、息子のアンドルー王子が、母に2匹の子犬を贈ります。"
+      ]
+    },
+    {
+      "label": "夫の死",
+      "era": "2021年4月",
+      "headline": "夫との\n別れ",
+      "lines": [
+        "2か月後、夫は99歳で亡くなります。"
+      ]
+    },
+    {
+      "label": "足音",
+      "era": "2021年",
+      "headline": "小さな\n足音",
+      "lines": [
+        "ひとりになった女王のそばには、いつも、小さな足音がありました。"
+      ]
+    },
+    {
+      "label": "帰還",
+      "era": "2022年9月",
+      "headline": "ウィンザー城\nの門",
+      "lines": [
+        "2022年9月、女王の棺がウィンザー城に帰ってきた日、門の前では、2匹のコーギーが静かに待っていました。"
+      ]
+    },
+    {
+      "label": "最後の日",
+      "era": "2022年9月",
+      "headline": "最後の\n日まで",
+      "lines": [
+        "18歳の誕生日に始まった女王とコーギーの物語は、最後の日まで、続いていたのです。"
+      ]
+    }
+  ]
+}
