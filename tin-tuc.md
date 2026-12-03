@@ -5,6 +5,8 @@ video; **caption** là lời giới thiệu để đăng kèm video.
 
 Video bị xoá khỏi đây sau 14 ngày: hãy tải về sớm.
 
+- 2026-12-03 · kênh 11. Tin xã hội · **博多・明治通りで車5台の多重事故 1台が歩道に、歩行者3人巻き込まれ** (1:03) · phiếu #50 — [video](tin-hakata/video.mp4) · [caption](tin-hakata/caption.txt) · [phụ đề](tin-hakata/subtitles.srt) · [nguồn](tin-hakata/credits.txt)
+- 2026-12-03 · kênh 11. Tin xã hội · **農業高校の実習中に農具が頭に刺さり生徒死亡 県に1億1470万円の賠償命令** (1:03) · phiếu #49 — [video](tin-sanbongi/video.mp4) · [caption](tin-sanbongi/caption.txt) · [phụ đề](tin-sanbongi/subtitles.srt) · [nguồn](tin-sanbongi/credits.txt)
 - 2026-12-02 · kênh 11. Tin xã hội · **カメラ仕掛け自宅を監視か 留守を狙った窃盗 愛知・津島市** (1:03) · phiếu #44 — [video](tin-tsushima/video.mp4) · [caption](tin-tsushima/caption.txt) · [phụ đề](tin-tsushima/subtitles.srt) · [nguồn](tin-tsushima/credits.txt)
 - 2026-12-02 · kênh 11. Tin xã hội · **東関東道でトレーラー横転相次ぐ ドラレコが捉えた瞬間** (1:04) · phiếu #43 — [video](tin-trailer/video.mp4) · [caption](tin-trailer/caption.txt) · [phụ đề](tin-trailer/subtitles.srt) · [nguồn](tin-trailer/credits.txt)
 - 2026-12-02 · kênh 10. Tin thể thao · **大の里、豊昇龍らが熊本城で献花 被災の義ノ富士「早い復旧復興を」** (1:03) · phiếu #46 — [video](tin-kumamoto/video.mp4) · [caption](tin-kumamoto/caption.txt) · [phụ đề](tin-kumamoto/subtitles.srt) · [nguồn](tin-kumamoto/credits.txt)
