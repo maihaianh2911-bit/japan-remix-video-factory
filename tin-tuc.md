@@ -5,6 +5,8 @@ video; **caption** là lời giới thiệu để đăng kèm video.
 
 Video bị xoá khỏi đây sau 14 ngày: hãy tải về sớm.
 
+- 2026-12-03 · kênh 10. Tin thể thao · **井上尚弥戦にバム陣営「再交渉する価値がない」** (1:04) · phiếu #52 — [video](tin-bamsaikosho/video.mp4) · [caption](tin-bamsaikosho/caption.txt) · [phụ đề](tin-bamsaikosho/subtitles.srt) · [nguồn](tin-bamsaikosho/credits.txt)
+- 2026-12-03 · kênh 10. Tin thể thao · **「月面宙返り」の塚原光男さん死去 78歳 五輪金5個** (1:03) · phiếu #51 — [video](tin-tsukahara/video.mp4) · [caption](tin-tsukahara/caption.txt) · [phụ đề](tin-tsukahara/subtitles.srt) · [nguồn](tin-tsukahara/credits.txt)
 - 2026-12-03 · kênh 11. Tin xã hội · **博多・明治通りで車5台の多重事故 1台が歩道に、歩行者3人巻き込まれ** (1:03) · phiếu #50 — [video](tin-hakata/video.mp4) · [caption](tin-hakata/caption.txt) · [phụ đề](tin-hakata/subtitles.srt) · [nguồn](tin-hakata/credits.txt)
 - 2026-12-03 · kênh 11. Tin xã hội · **農業高校の実習中に農具が頭に刺さり生徒死亡 県に1億1470万円の賠償命令** (1:03) · phiếu #49 — [video](tin-sanbongi/video.mp4) · [caption](tin-sanbongi/caption.txt) · [phụ đề](tin-sanbongi/subtitles.srt) · [nguồn](tin-sanbongi/credits.txt)
 - 2026-12-02 · kênh 11. Tin xã hội · **カメラ仕掛け自宅を監視か 留守を狙った窃盗 愛知・津島市** (1:03) · phiếu #44 — [video](tin-tsushima/video.mp4) · [caption](tin-tsushima/caption.txt) · [phụ đề](tin-tsushima/subtitles.srt) · [nguồn](tin-tsushima/credits.txt)
