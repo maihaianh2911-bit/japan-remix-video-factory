@@ -5328,5 +5328,175 @@
   "ranked": true,
   "candidates": 31,
   "left_out": 15
+ },
+ {
+  "k": 24,
+  "query": "file:stories/media/k10-2026-12-03-corgi/s-20-3.jpg",
+  "results": [
+   {
+    "title": "s-20-3.jpg",
+    "page": "",
+    "width": 2400,
+    "height": 2400,
+    "license": "",
+    "license_url": "",
+    "artist": "元動画",
+    "description": "from the source video: stories/media/k10-2026-12-03-corgi/s-20-3.jpg",
+    "file": "24-1.jpg"
+   }
+  ]
+ },
+ {
+  "k": 25,
+  "query": "file:stories/media/k10-2026-12-03-corgi/s-9-1.jpg",
+  "results": [
+   {
+    "title": "s-9-1.jpg",
+    "page": "",
+    "width": 2400,
+    "height": 1600,
+    "license": "",
+    "license_url": "",
+    "artist": "元動画",
+    "description": "from the source video: stories/media/k10-2026-12-03-corgi/s-9-1.jpg",
+    "file": "25-1.jpg"
+   }
+  ]
+ },
+ {
+  "k": 26,
+  "query": "file:stories/media/k10-2026-12-03-corgi/s-9-3.jpg",
+  "results": [
+   {
+    "title": "s-9-3.jpg",
+    "page": "",
+    "width": 2400,
+    "height": 1350,
+    "license": "",
+    "license_url": "",
+    "artist": "元動画",
+    "description": "from the source video: stories/media/k10-2026-12-03-corgi/s-9-3.jpg",
+    "file": "26-1.jpg"
+   }
+  ]
+ },
+ {
+  "k": 27,
+  "query": "file:stories/media/k10-2026-12-03-corgi/s-9-11.jpg",
+  "results": [
+   {
+    "title": "s-9-11.jpg",
+    "page": "",
+    "width": 1865,
+    "height": 2400,
+    "license": "",
+    "license_url": "",
+    "artist": "元動画",
+    "description": "from the source video: stories/media/k10-2026-12-03-corgi/s-9-11.jpg",
+    "file": "27-1.jpg"
+   }
+  ]
+ },
+ {
+  "k": 28,
+  "query": "file:stories/media/k10-2026-12-03-corgi/s-11-1.jpg",
+  "results": [
+   {
+    "title": "s-11-1.jpg",
+    "page": "",
+    "width": 2400,
+    "height": 2211,
+    "license": "",
+    "license_url": "",
+    "artist": "元動画",
+    "description": "from the source video: stories/media/k10-2026-12-03-corgi/s-11-1.jpg",
+    "file": "28-1.jpg"
+   }
+  ]
+ },
+ {
+  "k": 29,
+  "query": "file:stories/media/k10-2026-12-03-corgi/s-15-9.jpg",
+  "results": [
+   {
+    "title": "s-15-9.jpg",
+    "page": "",
+    "width": 1801,
+    "height": 2400,
+    "license": "",
+    "license_url": "",
+    "artist": "元動画",
+    "description": "from the source video: stories/media/k10-2026-12-03-corgi/s-15-9.jpg",
+    "file": "29-1.jpg"
+   }
+  ]
+ },
+ {
+  "k": 30,
+  "query": "file:stories/media/k10-2026-12-03-corgi/s-15-17.jpg",
+  "results": [
+   {
+    "title": "s-15-17.jpg",
+    "page": "",
+    "width": 2400,
+    "height": 2400,
+    "license": "",
+    "license_url": "",
+    "artist": "元動画",
+    "description": "from the source video: stories/media/k10-2026-12-03-corgi/s-15-17.jpg",
+    "file": "30-1.jpg"
+   }
+  ]
+ },
+ {
+  "k": 31,
+  "query": "file:stories/media/k10-2026-12-03-corgi/s-23-3.jpg",
+  "results": [
+   {
+    "title": "s-23-3.jpg",
+    "page": "",
+    "width": 2400,
+    "height": 1200,
+    "license": "",
+    "license_url": "",
+    "artist": "元動画",
+    "description": "from the source video: stories/media/k10-2026-12-03-corgi/s-23-3.jpg",
+    "file": "31-1.jpg"
+   }
+  ]
+ },
+ {
+  "k": 32,
+  "query": "file:stories/media/k10-2026-12-03-corgi/s-19-10.jpg",
+  "results": [
+   {
+    "title": "s-19-10.jpg",
+    "page": "",
+    "width": 2400,
+    "height": 2340,
+    "license": "",
+    "license_url": "",
+    "artist": "元動画",
+    "description": "from the source video: stories/media/k10-2026-12-03-corgi/s-19-10.jpg",
+    "file": "32-1.jpg"
+   }
+  ]
+ },
+ {
+  "k": 33,
+  "query": "file:stories/media/k10-2026-12-03-corgi/s-15-13.jpg",
+  "results": [
+   {
+    "title": "s-15-13.jpg",
+    "page": "",
+    "width": 2400,
+    "height": 1500,
+    "license": "",
+    "license_url": "",
+    "artist": "元動画",
+    "description": "from the source video: stories/media/k10-2026-12-03-corgi/s-15-13.jpg",
+    "file": "33-1.jpg"
+   }
+  ]
  }
 ]
