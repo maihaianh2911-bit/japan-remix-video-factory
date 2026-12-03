@@ -27,7 +27,17 @@
     "web:Queen corgis Muick Sandy Windsor funeral 2022 => two corgis waiting outside Windsor Castle for the Queen's coffin",
     "web:女王 コーギー 葬儀 ウィンザー城 => two corgis waiting at Windsor Castle at the Queen's funeral",
     "web:Queen coffin arrives Windsor Castle Long Walk 2022 => the Queen's coffin arriving at Windsor Castle along the Long Walk",
-    "web:Queen Elizabeth corgi Platinum Jubilee 2022 => Queen Elizabeth II in 2022 with her corgi"
+    "web:Queen Elizabeth corgi Platinum Jubilee 2022 => Queen Elizabeth II in 2022 with her corgi",
+    "file:stories/media/k10-2026-12-03-corgi/s-20-3.jpg",
+    "file:stories/media/k10-2026-12-03-corgi/s-9-1.jpg",
+    "file:stories/media/k10-2026-12-03-corgi/s-9-3.jpg",
+    "file:stories/media/k10-2026-12-03-corgi/s-9-11.jpg",
+    "file:stories/media/k10-2026-12-03-corgi/s-11-1.jpg",
+    "file:stories/media/k10-2026-12-03-corgi/s-15-9.jpg",
+    "file:stories/media/k10-2026-12-03-corgi/s-15-17.jpg",
+    "file:stories/media/k10-2026-12-03-corgi/s-23-3.jpg",
+    "file:stories/media/k10-2026-12-03-corgi/s-19-10.jpg",
+    "file:stories/media/k10-2026-12-03-corgi/s-15-13.jpg"
   ],
   "scenes": [
     {
@@ -36,10 +46,29 @@
       "headline": "女王を\n待つ2匹",
       "lines": [
         {
-          "text": "18歳から78年、コーギーとともに生きたエリザベス女王の棺を、最後に城の前で待っていたのは、2匹のコーギーでした。",
+          "text": "18歳から78年、コーギーと生きたエリザベス女王の棺を、城の前で待っていたのは、2匹のコーギーでした。",
           "quote": true
         }
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "8-2",
+          "focus": [
+            0.45,
+            0.22
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "24-1",
+          "focus": [
+            0.7,
+            0.6
+          ],
+          "move": "push-in"
+        }
+      ],
+      "why": "Mở đầu: Elizabeth hồi trẻ ôm corgi (ảnh tô màu, lớn, nét), mặt ở nửa trên; rồi chú corgi đợi ở Windsor năm 2022 (đã làm nét). Câu mở in to."
     },
     {
       "label": "スーザン",
@@ -47,7 +76,27 @@
       "headline": "18歳の\n誕生日",
       "lines": [
         "1944年、18歳の誕生日に、王女は父から1匹の子犬を贈られます。名前は、スーザン。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "9-5",
+          "focus": [
+            0.45,
+            0.25
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "25-1",
+          "focus": [
+            0.45,
+            0.35
+          ],
+          "move": "pan-right"
+        }
+      ],
+      "cut": "page",
+      "why": "Công chúa tuổi đôi mươi ôm chú corgi (ảnh lớn), rồi cô cười với chú chó (đã làm nét)."
     },
     {
       "label": "新婚旅行",
@@ -55,7 +104,27 @@
       "headline": "新婚旅行も\n一緒に",
       "lines": [
         "3年後の新婚旅行にも、王女はスーザンを馬車の毛布の下に隠して連れて行ったといいます。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "26-1",
+          "focus": [
+            0.6,
+            0.35
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "27-1",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "fade",
+      "why": "Tuần trăng mật 1947 ở Broadlands: hai người tươi cười, rồi đi dạo cùng chú corgi (đều đã làm nét)."
     },
     {
       "label": "墓石",
@@ -63,7 +132,27 @@
       "headline": "忠実な\n友",
       "lines": [
         "1959年、スーザンが亡くなると、女王は自ら墓石の言葉を考えました。「ほぼ15年、女王の忠実な友」。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "28-1",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "move": "rise"
+        },
+        {
+          "pick": "17-5",
+          "focus": [
+            0.6,
+            0.3
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "dip",
+      "why": "Bia mộ thật của Susan với dòng chữ Nữ hoàng tự nghĩ (đã làm nét), rồi Nữ hoàng trẻ bên chú corgi (ảnh màu)."
     },
     {
       "label": "14代",
@@ -71,7 +160,19 @@
       "headline": "14代の\nコーギー",
       "lines": [
         "スーザンの子どもや孫たちは、14代にわたって、女王のそばで暮らします。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "29-1",
+          "focus": [
+            0.6,
+            0.3
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "fade",
+      "why": "Nữ hoàng giữa cả đàn corgi (ảnh màu, đã làm nét)."
     },
     {
       "label": "残したくない",
@@ -79,7 +180,27 @@
       "headline": "残したく\nない",
       "lines": [
         "けれど女王は、やがて新しい子犬を迎えるのをやめました。自分がいなくなったあと、若い犬を残したくなかったといいます。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "15-16",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "move": "pan-right"
+        },
+        {
+          "pick": "30-1",
+          "focus": [
+            0.6,
+            0.4
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "fade",
+      "why": "Nữ hoàng tuổi già đi dạo bãi biển với corgi, rồi áp má vào chú chó (đã làm nét): bà không muốn để lại chó nhỏ."
     },
     {
       "label": "子犬",
@@ -87,7 +208,27 @@
       "headline": "息子からの\n贈り物",
       "lines": [
         "2021年、夫フィリップ殿下が入院すると、息子のアンドルー王子が、母に2匹の子犬を贈ります。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "16-9",
+          "focus": [
+            0.35,
+            0.45
+          ],
+          "move": "push-in"
+        },
+        {
+          "pick": "31-1",
+          "focus": [
+            0.6,
+            0.45
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "page",
+      "why": "Philip trên xe vào viện năm 2021, rồi Nữ hoàng với chú chó bên bàn (đã làm nét)."
     },
     {
       "label": "夫の死",
@@ -95,7 +236,19 @@
       "headline": "夫との\n別れ",
       "lines": [
         "2か月後、夫は99歳で亡くなります。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "32-1",
+          "focus": [
+            0.5,
+            0.3
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "dip",
+      "why": "Nữ hoàng ngồi một mình ở đám tang Philip (đã làm nét): chuyển tối vì là cái chết."
     },
     {
       "label": "足音",
@@ -103,7 +256,19 @@
       "headline": "小さな\n足音",
       "lines": [
         "ひとりになった女王のそばには、いつも、小さな足音がありました。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "33-1",
+          "focus": [
+            0.55,
+            0.5
+          ],
+          "move": "pan-right"
+        }
+      ],
+      "cut": "fade",
+      "why": "Nữ hoàng đi dạo cùng chó ở Windsor (đã làm nét): những bước chân nhỏ bên bà."
     },
     {
       "label": "帰還",
@@ -111,7 +276,27 @@
       "headline": "ウィンザー城\nの門",
       "lines": [
         "2022年9月、女王の棺がウィンザー城に帰ってきた日、門の前では、2匹のコーギーが静かに待っていました。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "22-3",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "move": "rise"
+        },
+        {
+          "pick": "20-2",
+          "focus": [
+            0.6,
+            0.45
+          ],
+          "move": "push-in"
+        }
+      ],
+      "cut": "dip",
+      "why": "Ngày đưa tang 2022: đoàn xe đi giữa biển người về Windsor, rồi hai chú corgi đợi trước cổng."
     },
     {
       "label": "最後の日",
@@ -119,7 +304,19 @@
       "headline": "最後の\n日まで",
       "lines": [
         "18歳の誕生日に始まった女王とコーギーの物語は、最後の日まで、続いていたのです。"
-      ]
+      ],
+      "photo": [
+        {
+          "pick": "8-2",
+          "focus": [
+            0.45,
+            0.3
+          ],
+          "move": "pull-back"
+        }
+      ],
+      "cut": "fade",
+      "why": "Kết, quay về câu mở: cô gái ôm chú corgi đầu tiên, kéo rộng ra."
     }
   ]
 }
