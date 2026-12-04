@@ -124,7 +124,7 @@ makes what.** This repo makes the British royal family, in **one chat, "Hoàng g
 | # | Channel (issue label) | The one format of the channel | Its rules | State on 4/12/2026 | Evidence (TikTok views, 4/12/2026) |
 | --- | --- | --- | --- | --- | --- |
 | 2 | Hoàng gia Anh | **Elizabeth II and her generation** (Philip, Margaret, her parents George VI and the Queen Mother) | "The rules and risks of the channel" below (the five points; Elizabeth at the centre) | runs | 101K Philip and Elizabeth; 4,871 Margaret (posted on account 12); 993, 871, 673, 632; Diana and the Queen Mother in the Blitz 169–399 |
-| 12 | Hoàng gia Anh 2 | **Diana and her two sons, through to William, Catherine and their children** | none of its own yet: the iron rules, the rule changes and the edit of k10; its writing is set by a trial script the owner approves | **new** (health stopped) | own: none of this kind yet (the two Diana videos of channel 2 were an interview and a minefield, not love or family); market: Japanese shorts of 510K–1.4M on Diana, William and Catherine (read in search results, not opened) |
+| 12 | Hoàng gia Anh 2 | **Diana and her two sons, through to William, Catherine and their children** | "Channel 12 (Hoàng gia Anh 2): Claude's basic rules of 4/12/2026" below, with the iron rules, the rule changes and the edit of k10 | **new** (health stopped) | own: none of this kind yet (the two Diana videos of channel 2 were an interview and a minefield, not love or family); market: Japanese shorts of 510K–1.4M on Diana, William and Catherine (read in search results, not opened) |
 
 - **The two never tell the same story**: Elizabeth's own life and her generation to 2; Diana, her sons and the Wales
   family today to 12. A story with both (Diana's wedding seen by the Queen) goes where its main person is. Read both
@@ -137,46 +137,70 @@ makes what.** This repo makes the British royal family, in **one chat, "Hoàng g
   Rumours of the Wales family (the tabloid Camilla feuds, Catherine's illness) are told as told and corrected in the
   caption's ※ note, as k10 does; living children are never the target of a rumour.
 - **Channels 10 and 11 left this repo**: they are famous-people channels of `japan-news-video-factory` now (Người nổi
-  tiếng C and D). **Stopped on 4/12/2026** (kept as a record, no video unless the owner brings one back): sports news
-  and society news (`tin-tuc/`), health (`health-sign5/`), and the psychology videos of channel 14 drawn in
-  `doodle/remotion`. Their publish scripts check channels 10, 11 and 12 by their old titles and refuse the new ones on
-  purpose.
-- The bullets of the 30/11 section below about issues, pushes, setup, find folders and lengths still hold.
+  tiếng C and D). **Stopped on 4/12/2026**: sports news and society news (`tin-tuc/`), health (`health-sign5/`), and the
+  psychology videos of channel 14 drawn in `doodle/remotion`. Their rules were taken out of this file the same day
+  (owner: "các kênh cũ k hiệu quả thì xoá đi"; the section "Trials and stopped projects" says where they can still be
+  read). Their publish scripts check channels 10, 11 and 12 by their old titles and refuse the new ones on purpose.
+- The bullets of "How every chat works here" below about issues, pushes, setup, find folders and lengths still hold.
 
-## The 14 channels after 30/11/2026 (its table replaced on 4/12/2026 by the section above; its bullets still hold)
-The owner went through every channel on 30/11/2026 and opens **one chat for each channel**. A chat reads the iron
-rules and the rule changes above, then **its own channel's rules only**. The whole list of the 14 channels is the
-first section of `docs/KENH-NHAT.md` in `maihaianh2911-bit/japan-video-factory`; ten of them are made in
-`japan-news-video-factory` (its `CLAUDE.md` has the same table).
+### Channel 12 (Hoàng gia Anh 2): Claude's basic rules of 4/12/2026
+The owner, 4/12/2026: "m tự học cách viết, thêm luật cơ bản vào các kênh mới (các kênh cũ đã hiệu quả thì để nguyên
+luật), các kênh cũ k hiệu quả thì xoá đi". Channel 2's rules ("The rules and risks of the channel" below) are not
+changed. Channel 12 starts from **the five points of "What got views"** there (the hit `k10-2026-11-24-philip-elizabeth`,
+101K, was written on them), and from what all the videos with views share (the block "What the videos with views share"
+of `japan-news-video-factory`'s `CLAUDE.md`). The first script is still shown to the owner before anything is built;
+what the owner corrects on it is written here.
+- **The subject**: a love or family story of Diana and her two sons, then of William and Catherine and their three
+  children, and of Harry as Diana's son: a mother and her boys, a couple, a father and his children; never prices,
+  scandals for their own sake or a person the Japanese audience does not know. Elizabeth II's own life and her
+  generation are channel 2's; a story with both goes where its main person is.
+- **Already made on channel 2, not made again** (`DA-LAM.md`): the BBC interview, the revenge dress, the proposal with
+  Diana's ring, the last phone call, the year of Catherine's cancer, the walk through the minefield, the wedding dress.
+  Stories still free, to be checked before writing: the funeral walk of 1997 (William 15, Harry 12) and what the brothers
+  said of it twenty years later; Diana taking the boys to the homeless and William's work for them since; Diana's hand
+  on an AIDS patient in 1987 and Harry's public HIV test in 2016; Diana's wedding of 1981 and her sons' weddings.
+- **The writing**: the five points (one arc of a life; the hook of about 45–50 characters with the name everyone knows,
+  two numbers or two moments that make a contrast, and one poignant image the viewer has already seen; a real quote of
+  one of them; the ending back to the opening), and what the hits share: the story in the order it happened, few
+  moments, each a scene; two to four real lines of the people themselves (Diana's interviews and letters, William's and
+  Harry's speeches, interviews and documentaries, Harry's book, Catherine's message of 2024), quoted short; one small
+  thing to see in each scene. A narrator's line that carries the feeling is allowed (as on channel 2). No hook on an
+  anger or a criticism.
+- **Rumours** (the tabloid feuds, Camilla, the quarrel of the brothers, the rumours of early 2024 about Catherine) may
+  be told, framed as told once at the key line (「…と報じられています」), and corrected in the caption's ※ note. **The
+  living children** (George, Charlotte, Louis, Archie, Lilibet) are never the target of a rumour and are shown only in
+  the photographs their parents or the palace released or at public events. Diana's death: never a conspiracy told as
+  true; the crash in one plain sentence; never a picture of the car or the tunnel after it.
+- **The pictures**: real photographs only (a real person by a real photograph): the best-known ones (Diana with the
+  boys, the funeral walk, the engagement and wedding photographs, the family photographs of Kensington Palace), large,
+  sharp and in colour; a small or soft one enlarged with `tools/upscale.py` as on channel 2; the first picture the
+  mother and child or the couple together, faces large in the upper half. The library first
+  (`stories/media/library/`: `k10-2026-11-24-william-kate-ring`, `k10-2026-11-27-diana-last-call`,
+  `k10-2026-11-21-bbc-interview`, `k10-2026-11-21-revenge-dress`, `k10-2026-11-19-wedding-dress`).
+- **The settings**: those of k10 (the `story` frame, the voice, the flute, the loudness; a little over 61 s, measured
+  with `tools/readings.py`), the story `stories/k10-<date>-<name>.json`, the issue `python tools/video_issue.py 12 …`, its
+  line in the table "Kênh 12" of `DA-LAM.md`.
 
-| # | Channel | Its rules | How a video is made (issue title = its label) | What the owner sends |
-| --- | --- | --- | --- | --- |
-| 2 | British royal family (k10) | "The rules and risks of the channel" below: the five points of "What got views" (back since 02/12/2026; the script rules of 29/11/2026 no longer hold for k10) | issue `[2. Hoàng gia Anh] …`, the workflow (`AGENT_REMIX.md`) | a source video, or nothing (Claude proposes) |
-| 10 | Sports news | "Luật 2 kênh tin tức" at the end of `tin-tuc/README.md` | Remotion in a session (`tin-tuc/`), issue `[10. Tin thể thao] …`, `tin-tuc/scripts/publish.py` | nothing: the owner starts the chat each day |
-| 11 | Society news | the same section of `tin-tuc/README.md`; faces covered with `tools/mask_faces.py` | the same, issue `[11. Tin xã hội] …` | the same |
-| 12 | Health (the signs format) | "Luật kênh sức khỏe" at the top of `health-sign5/README.md` | Remotion in a session (`health-sign5/`), issue `[12. Sức khỏe] …`, `health-sign5/scripts/publish.py` | **the script**, then **the AI pictures** made from Claude's prompts |
+## How every chat works here (30/11/2026; still holds)
+A chat reads the iron rules and the rule changes above, then **its own channel's rules only** (channel 2: "The rules and
+risks of the channel"; channel 12: its basic rules above). Which chat makes which channel: the section above.
 
 - **Every video has one issue, opened with `tools/video_issue.py`, its title starting with the exact name of its
   channel** (owner, 30/11/2026, looking at GitHub's "Created by me" list: "Làm cách nào để tất cả video mai làm đều đc đẩy
   lên phần created by me, và phần tên kênh chính xác (cẩn thận nhầm)"). As soon as the owner approves the script, before
-  any story file is pushed or a video is published: `python tools/video_issue.py <2|10|11|12> "<Japanese title>" "<the
+  any story file is pushed or a video is published: `python tools/video_issue.py <2|12> "<Japanese title>" "<the
   idea in Vietnamese>"`. It writes the title `[<number>. <channel name>] <Japanese title> — <the idea in Vietnamese>`
-  (the names of `docs/KENH-NHAT.md`), puts the channel's label (the same words) and `remix-busy` on it (channel 2 also
-  `remix`, `k10`, `remix-plan`, which `AGENT_REMIX.md` reads), prints its number, and refuses a channel of the other repo
-  or a GitHub account that is not the owner's (the issue would not stand in "Created by me"). **Sports and society news
-  are two channels**: 10 for sports, 11 for society, never one `[Tin tức]` for both; `tin-tuc/scripts/publish.py`
-  publishes only on an issue of channel 10 or 11, `health-sign5/scripts/publish.py` only on one of channel 12. Never type a
+  (the names of `docs/KENH-NHAT.md`), puts the channel's label (the same words) and `remix-busy` on it (and `remix`, `k10`,
+  `remix-plan`, which `AGENT_REMIX.md` reads), prints its number, and refuses a channel of the other repo
+  or a GitHub account that is not the owner's (the issue would not stand in "Created by me"). Never type a
   title by hand, never use an old one: this wins over every older title in this file and the READMEs (`[K10]`,
   `[Tin tức]`). The workflow's opening step runs only for titles starting with `[K` (the k10 form): in a chat nothing is
   lost, the tool gives the labels that step gave, and the find and render steps move the step labels by the story's
   `"issue"`, whatever the title. `python tools/video_issue.py --list` shows the 14 channels and the repo of each;
   `--check <issue> <channel>` says whether an issue is one of that channel.
-- **Not channels** (made only when the owner asks): the drawn videos (`doodle/`: four made, and the animal kind tried on
-  30/11/2026 was not taken: "ko ổn lắm"), the style-of-art videos (`gallery`), `car-tips/`, the map trials.
 - **The length is measured before a number is given**: `python tools/readings.py stories/<name>.json` for a k10 story
   (brought here on 30/11/2026; it reads the channel's pace; on the two k10 videos still published it was 0.4 and 0.9 s
-  off). The scripts of `tin-tuc/` and `health-sign5/` are measured with the same tool of `japan-news-video-factory`
-  (a measuring story with their lines and their pace).
+  off).
 - **First thing in a new chat: `bash tools/setup_session.sh`** (k10), or `bash tools/setup_session.sh tin-tuc` /
   `health` / `doodle` for the videos rendered in the session: it installs the fonts, ffmpeg, the Python packages, the
   typeface, the project's node packages, and **fetches and starts the voice engine in the session**
@@ -189,79 +213,15 @@ first section of `docs/KENH-NHAT.md` in `maihaianh2911-bit/japan-video-factory`;
   `<dir>/<story>/find`.
 - **Several chats push to `main` on the same day**: `git pull --rebase origin main` right before every push; a push
   that is refused is pulled and pushed again, never forced. Touch only the files of your own video and your own
-  channel's notes (k10: `stories/`, `captions/`, `DA-LAM.md`; news: `tin-tuc/`; health: `health-sign5/`).
+  channel's notes (`stories/`, `captions/`, your table of `DA-LAM.md`).
 - **Make every video in its chat**: `remix-busy` on the issue while working, `remix-done` at the end. Whether GitHub
   can call a Claude task for this repo (the two secrets) was not checked on 30/11/2026; in `japan-news-video-factory` it
   cannot (the workflow says so on the issues).
 
-The section below is the plan as it stood on 29/11/2026 with the changes of 30/11 written into it. Where it differs
-from the table above, the table wins.
-
-## The plan of 29/11/2026: 14 channels on 9 topics — what this repo makes (owner)
-The owner moved the 14 channels onto the strongest topics for Japanese viewers of 35 and over ("Bây giờ sẽ đẩy 14 kênh
-của mình về 7 chủ đề mạnh nhất, giữ 1 kênh hoàng gia nhật và 1 kênh hoàng gia anh"). The whole plan, with the owner's
-words and what is still only Claude's proposal, is the first section of `docs/KENH-NHAT.md` in
-`maihaianh2911-bit/japan-video-factory`. **A chat knows only what is written on `main`**: the owner opens one chat a
-kind, so what a kind's chat learns is written into its section here (or its README) and pushed. This repo makes:
-
-| Topic of the plan | Here | State on 29/11/2026 |
-| --- | --- | --- |
-| British royal family (1 channel) | k10 | running |
-| ~~The economy: the economy news channel~~ **Sports news** (since 30/11/2026) | `tin-tuc/` | new: no rules, no video yet |
-| News (1 channel): **everyday life and society**, no politics | `tin-tuc/` | trial videos made, the owner has not judged them |
-| Shōwa–Heisei nostalgia, channel B | the drawn videos, `doodle/` | three videos |
-| Health and long life (1 channel) | `health-sign5/` | **confirmed on 30/11/2026**, its pictures and way of working set (`health-sign5/README.md`); the writing waits for the owner's model script |
-
-- **30/11/2026: the economy news channel is dropped, sports news takes its place** (owner: "bỏ tin kinh tế, thay bằng
-  tin nào đc nhỉ", then, of Claude's proposal: "chốt 3 kênh, 1 kênh sức khoẻ, 2 kênh tin tức về thể thao và xã hội").
-  `tin-tuc/` now serves **sports news** (the latest of 大谷翔平, baseball, sumo, figure skating, the national teams: the
-  match, the record, the moment; an athlete's love or private life belongs to the famous-people channel of
-  `japan-news-video-factory`) and **society and everyday life** (as below). Neither has its own rules yet: the next chat
-  of tin-tuc follows the owner's steps for them. **What the owner set for the society news on 30/11/2026**: (1) written
-  as news ("viết theo dạng tin tức, ít câu cảm thán, nhưng mỗi câu đều phải có ý nghĩa"): a plain report, no
-  exclamations or rhetorical questions, every sentence a fact, nothing said twice; (2) crimes, fires and accidents are
-  society news ("tin cháy nhà và án mạng, vụ án cũng đc mà, đấy là tin xã hội còn gì"): only what the police and the
-  press have made public, an unconfirmed identity said as unconfirmed, a minor never named; (3) real photographs of
-  the people and the scene with the middle of every face covered ("dùng ảnh người thật, hiện trường đc nhưng che mặt
-  đi, chỉ cần che phần giữa mặt, khoảng 1/2 là đc"): `python tools/mask_faces.py <pictures> --out <folder> --sheet`
-  lays a mosaic on the middle half of every face it finds and says how many; a face it misses is given with `--box`;
-  look at the sheet before using the pictures. **The rules of both news channels, society and sports, with three
-  model scripts, were approved the same day** ("ổn, chau chuốt hơn r đẩy lên, thế là xong 2 kênh tin tức"): the
-  section "Luật 2 kênh tin tức" at the end of `tin-tuc/README.md`; it wins over the older lines about tin-tuc here and
-  there. The whole list of the channels after 30/11/2026 is the first section of
-  `docs/KENH-NHAT.md` in `maihaianh2911-bit/japan-video-factory`. What follows was written before that day.
-- **`tin-tuc/` serves two channels** (owner, 29/11/2026: "Mấy kênh tin tức t nghĩ chỉ làm 1 kênh thôi, lấy đâu ra
-  nhiều tin tức mà làm 2 kênh", then "Tao tưởng kênh kinh tế sẽ làm 1 kênh tin tức kinh tế hiện nay"): the economy
-  news of the last days (prices, the yen, taxes, wages, shares: the key figure, what happened, what it does to
-  people's purse), and the news of everyday life and society with figures (education, population, tourism, health
-  and the like). **No politics and no celebrity news on either** (owner, 28/11/2026, in the tin-tuc chat: "bỏ dạng tin
-  tức nghệ sĩ", then "giảm xuống 2 tin, bỏ tin chính trị"; the plan of 29/11 first said "politics and society", Claude's
-  wording in another chat, corrected the same day; news about people's money counts as economy even when a party or
-  the government proposes it, `tin-tuc/README.md`). Claude's reading, not the owner's words: the two news a day of
-  28/11 are one for each of the two channels. A story goes to one of the two, never both. The economy *explainer* ("why …?", "how much …?") was a third channel (dropped by the owner on 30/11/2026), made in
-  `japan-news-video-factory`.
-- **Health: the way of working and the pictures were set by the owner on 30/11/2026** ("hợp lí rồi, chốt kênh sức
-  khoẻ, t sẽ gửi kịch bản mẫu, m cho t biết cần những ảnh nào, t gửi cho m rồi m edit, chốt"): the signs format; the
-  owner sends the script, Claude returns it in Japanese with its Vietnamese meaning, every health point checked against
-  official Japanese guidance, and a numbered list of English prompts, one a picture; **the owner makes the AI pictures
-  and sends them**, Claude checks each and edits the video. The pictures: no text, no formulas, charts or figures in
-  them, medically correct, vertical, one idea each and one style, body illustrations mixed with ordinary Japanese people
-  of 40–60 showing the sign, one doctor character for every video, the AI ※ note in the caption. The whole of it, with
-  the fixed prompt tails, is the section "Luật kênh sức khỏe" at the top of `health-sign5/README.md`; it wins over the
-  older lines here. The writing waits for the owner's model script. What follows was written before that day.
-- **Health** (confirmed as a channel by the owner on 30/11/2026: "1 kênh sức khoẻ"; Claude's proposal for how it is made, heard by the owner, not approved): 「〜のサイン5選」 in a full video of 61–65 s with
-  the voice 青山龍星; only what official guidance says (厚生労働省 and its e-ヘルスネット, the medical societies), the
-  sources in the caption; it ends by sending the viewer to a doctor, never a diagnosis or a cure. Wrong advice can
-  hurt a viewer: where the guidance is unclear, leave it out.
-- **The drawn videos as nostalgia B** (Claude's proposal; the owner had not said which channel the format is for):
-  the story of one person who made a thing all Japan uses, as the three made so far.
-- **Not among the 14 channels** — made only when the owner asks for one: the style-of-art videos (`gallery`),
-  `car-tips/`, the map trials (`anim/`).
-- The second British-royal account moves to another topic (Claude proposed business B; the owner has not settled
-  which account goes where).
 
 ## What this repo makes
-Vertical Japanese shorts (1080×1920, a little over 61 s) for **one channel, k10 (世界の王室)**. Until 26/11/2026 it made
+Vertical Japanese shorts (1080×1920, a little over 61 s) of the British royal family, **in the engine's channel k10
+(世界の王室)**, for two TikTok channels since 4/12/2026: 2 (Hoàng gia Anh) and 12 (Hoàng gia Anh 2). Until 26/11/2026 it made
 four (k8 芸能人3人, k9 ネット炎上, k10, k11 歴史のなぜ); the owner dropped three of them (26/11/2026: "tao đã bỏ cả 8 9 10
 rồi, xoá phần này đi", and asked which, since k10 had two videos that day: "8, 9, 11 — giữ kênh 10"). Their channel
 files, issue forms, labels, samples, stories and captions were taken out; the three channel files live on in
@@ -409,111 +369,6 @@ iron rule 1). A new look is a change of the channel file and of the frame code, 
      before a number is given (owner: "Vẫn 64s à ?"), 12–15 sentences, and no `say` with a comma after every word
      (it slows the voice and leaves room for only 9–10 sentences).
 
-## A trial: videos that explain a style of art (the `gallery` frame) — not a channel yet
-Owner, 26/11/2026: sent three Vietnamese TikTok videos of one channel (each explains one style: Deco Noir, Art
-Nouveau, Dark Fantasy; about 2 min 15 s; a film or a game everyone knows first, then where the style came from, the
-signs that tell it — shape, light, colour, material —, where it lives today, a question to the viewer at the end) and
-asked "Đây là dạng nội dung gì? Dựng cho nhật đc ko? Có làm nhiều video đủ xây kênh đc ko", then "làm thử".
-- **What the owner was told:** it can be made for Japan (Mucha is loved there, Dark Souls, Elden Ring and Berserk are
-  Japanese, Art Nouveau learned from ukiyo-e); there are well over 100 topics (Western styles, Japanese ones, the
-  styles of films, games and the internet, then comparisons and the style of one artist or film); whether it gets
-  views in Japan is **not known** (no Japanese channel of this kind was found; on the owner's channels only love
-  stories of famous people had views): try 2–3 videos before deciding. It is not k10 and none of the 14 channels: it
-  would be a new channel, with no number, name, voice or hashtags yet. The owner decides after the trial.
-- **How a script of this kind is written: as the three sources are** (owner, 27/11/2026, on a first script about
-  ukiyo-e that opened on a banknote and a price and listed "three points to recognise it": "Vớ vẩn, đọc lại nội dung
-  tao gửi, m viết cái đéo gì vậy". Claude had read only the openings; the captions come in word by word, so read
-  the frame where each phrase stands whole, every phrase of every source). What the three do, and ours must:
-  - the subject is **a look met in films, games and manga** (an aesthetic: Deco Noir, Art Nouveau, Dark Fantasy),
-    not an art genre told as facts and prices;
-  - **the hook names works everyone knows, then the style**: "Nếu bạn từng bị hút hồn trước thành phố Gotham trong
-    phim Người Dơi … thì bạn đã gặp phong cách Deco Noir"; "Trong game Elden Ring hay bộ truyện Berserk, ta thường
-    gặp … Đó là Dark Fantasy, một phong cách u tối, vậy mà càng nhìn lại càng thấy say mê"; or a striking quote
-    turned round (Ruskin, for Art Nouveau);
-  - then where it came from, with names and years (Paris 1925, The Maltese Falcon 1941, the French critics of 1946;
-    Ruskin, Morris, Bing's shop of 1895; the writer Charles Grant; the sham ruins of 18th-century English gardens);
-  - **what the eye sees, told for the senses**: shape, material, colour, light (stepped towers drawn with ruler and
-    compass, black marble and chrome, black and gold, one hard light from the side; iron and glass bent into
-    whiplash curves; broken spires, moss on the steps, dented armour, earth brown and ash grey, one torch);
-  - **why it moves us, in everyday comparisons and a warm first person** ("giống như khi ta lật lại một cuốn album
-    ảnh cũ của gia đình", "như đang đi giữa một khu vườn", "ngồi trong nhà nhìn ra cơn giông", "Mình thích nhất ở
-    phong cách này một suy nghĩ rất giản dị…"): this is the heart of the script, never a list of points;
-  - where it lives today (the 1992 Batman series and its "Dark Deco", Sin City, Gatsby, BioShock; Rivendell, Arcane;
-    Guts, the bonfire of Dark Souls), sometimes a tie to the viewer's own country (Art Nouveau in Hanoi and Saigon);
-  - a question to the viewer at the end. The sources run about 2 min 15 s; ours keeps iron rule 3 (63–70 s) until
-    the owner says otherwise, so each part is one or two sentences.
-- **AI pictures, for this kind of video only** (owner: "Cho phép m dùng ảnh AI", then "Ảnh AI tìm kiếm thôi, k
-  tạo"): an AI picture found by a search (`web:`, `page:`) may be used and is credited to its site like any web
-  picture; none is made for a video (neither Claude's session nor the machine has an image generator). How Claude
-  uses them, as told to the owner: an AI picture only shows the mood of a style, it is never named as a real work, a
-  real film still or a real person (the source videos print "Đại gia Gatsby 2013" and "Guts – Kentaro Miura" on AI
-  pictures: never here); what exists (a painting, a building) is shown by its real picture; when posting, a
-  realistic AI picture needs the platform's "AI content" label. (Since 29/11/2026 AI pictures are allowed on every
-  video, k10 too: the rule above "Claude looks at every picture".)
-- **The `gallery` frame** (`"style": "gallery"`, `news/render.py`), made for the trial. **Its second form, after
-  the owner saw the first** (26/11/2026: "cái màn đen và chữ che mất nhiều tranh quá, k nên để màn đen nữa, còn chữ
-  thì cho chạy dọc ở 1 bên (tùy theo ảnh, chọn bên nào ít chi tiết để chữ chạy)"; the first form had the text across
-  the foot of the picture on a dark shade, a boxed card for the name and a dimmed picture under the big title):
-  - **nothing dark is laid on the picture**: no shade, no box, no dimming. The text is light with a dark outline.
-    The cut `dip` (the scene goes dark and comes back) is a slow cross-fade in this frame: use `fade`, `page`, `hard`;
-  - **all the text is written vertically** (as Japanese is: top to bottom, 、。「」ー turned or placed as vertical
-    writing asks, digits upright) **in a narrow strip on one side of the frame**: at the edge the label of the
-    picture (its `"name"`, and under it, smaller and in gold, its `"note"`: who made it, when, where), beside it
-    the caption, one column at a time (58 px; pale, gold while the voice reads it, light once read). The hook line
-    (a quote) runs the same way, larger (70 px), its first column there from frame 0: it is not printed as a block
-    over the picture any more;
-  - **the side** is the one with less to see: a picture's `"side": "left"` or `"right"`; without it the machine
-    takes the calmer side of the scene's pictures (fewer lines and textures in the strip, no face there), one side
-    for the whole scene so that the text does not jump while a sentence is read; a picture with its own `"side"`
-    decides for the pictures of its scene that have none. Look at every still and set `"side"` where the machine's
-    choice covers what matters; when two pictures of one sentence need different sides, give each its own scene
-    and sentence. On the right the strip stands 150 px in from the edge (the apps' buttons are there), so it
-    covers more of the picture: the left wins a near tie;
-  - a scene with a `"value"` prints the big title at the edge of the strip: its headline as one tall column (the
-    name of the style in Japanese), and beside it the value lying on its side when it is in Latin letters
-    ("ART NOUVEAU"). Its `"evidence"` is not drawn;
-  - **a picture shown whole** (`"fit": "contain"`: a document, a poster whose words must be read, a picture too
-    small to fill the frame sharply) stands on a light blurred copy of itself, never a dark bed, with a thin gold
-    line, and leaves the strip free: the text stands beside it, not on it. A horizontal work fills the frame
-    better: take a larger copy (a `url:` search of the 3840 px Commons thumbnail; the search keeps 2400 px) and
-    pan across it;
-  - `kicker` is the name of the video, small above the strip from scene 2 on (not with a big title); `era` stands
-    at the other top corner; the credits are small at the bottom (the picture's at the left, music and voice at
-    the right);
-  - the machine warns of a face standing in the strip when the story gives the `"side"`; a painting as the first
-    picture is not warned about as a flat picture.
-  Not made: the drawn diagrams and maps of the source (the outline of a tower, colour swatches, a map with routes),
-  moving footage, a new channel file. Each needs new code and the owner's word.
-- **The trial video:** `stories/k10-2026-11-26-thu-art-nouveau.json` (about 26 s, `"trial": true`; under k10 only
-  because a story needs a channel, so it had k10's voice of that day, もち子さん, and its loudness, its own music, Debussy's Clair de
-  lune from a `music:` search, and the one edit warning that its style is not `story`). Real pictures only, nine of
-  them, all from Wikimedia Commons. Its find folder and its video were made by the workflow run from the session's
-  branch (Run workflow with that branch as the ref: the workflow reads the story and the code of the branch it is
-  run from).
-- **The second video, a full one: `stories/k10-2026-11-27-thu-taisho-roman.json`** (大正ロマン, 71 s, 12 scenes, 24
-  pictures, `"trial": true` under k10 for the same reason; owner, 27/11/2026, on the script shown in the chat: "ok dựng
-  đi"). The owner had asked for a script on a subject tied to Japan ("Viết 1 kịch bản, chọn chủ đề liên quan đến
-  nhật"); the script follows the sources' way (the bullet above). What was learned making it:
-  - a hook that names an anime: the real frames found are horizontal and small (1200 × 670), so the first picture
-    is a vertical fan-made picture in that world (probably AI), **labelled 「イメージ画」** and never named as the work;
-    the caption says so in a ※ note. The same for a free illustration of a café;
-  - the pictures of a scene share its time equally, so **order and count them by the phrases**: three pictures for
-    a hook of three phrases, four postcards for a line that names four things, each on screen when it is named;
-  - old postcards are horizontal and under 1200 px: they are shown whole (`"fit": "contain"`), text on the left
-    (the left leaves them 862 px, the right only 752); a vertical poster or painting fills the frame;
-  - a painting of a face: put the text on the side of the bare paper (`"side"`), not over the hair;
-  - its posting caption was first sent only as a file in the chat, because the caption check asked for k10's
-    hashtags; the owner looked for it on GitHub ("caption đâu rồi ?"). Since then **the caption of a trial
-    (`"trial": true`) carries its own hashtags** (`news/captions.py`), and it is in `captions/` and published
-    beside the video like any other: write it there for every video of this kind.
-- **State on 26/11/2026:** the first form was sent to the owner in the chat and turned down for its dark shade and
-  its text over the picture; the second form (vertical text on one side) was sent the same day and is **not
-  approved yet** in words; on 27/11/2026 the owner had the 大正ロマン video made in it without asking for a change.
-  The frame and the two stories were made on the branch of that chat session and **are on `main` since 27/11/2026**
-  (owner, after the 大正ロマン video was delivered: "video chưa đc đẩy lên nhánh chính à, đẩy đi"; the frame and the
-  first trial had already come to `main` with a merge of that branch by another session). Still no channel for it:
-  its videos stay trials under k10 until the owner opens one, and k10 keeps the `story` frame.
-
 ## The edit: the channel edits as Tin Nhật does
 Owner, 18/11/2026: "cho 4 kênh này học cách edit của kênh tin nhật đi, học tốt vào" — the channels of this repo (k10 alone since 26/11/2026) edit exactly as
 the Tin Nhật channel (`japan-news-video-factory`) does now, with every one of its decisions:
@@ -643,9 +498,9 @@ The owner sends someone else's short or video (a file or a link) for channel 10 
      and spaces not counted). Under 61 s add true details of the same story (never encyclopedic padding such as
      numbers of trees or treaty years); longer, cut to the main thread and its most gripping details.
    - Tell the owner in the chat what you added or left out, and why.
-3. **Open the issue** with `python tools/video_issue.py 2 "<Japanese title>" "<main idea in Vietnamese>" --note "<the
+3. **Open the issue** with `python tools/video_issue.py <2|12> "<Japanese title>" "<main idea in Vietnamese>" --note "<the
    source link or 'đã gửi trong chat', the source words, the owner's wishes, 'kịch bản đã viết lại bằng lời của mình
-   (biến tấu)'>"` (since 30/11/2026: the title `[2. Hoàng gia Anh] …`, "The 14 channels after 30/11/2026"; before, `[K10]
+   (biến tấu)'>"` (since 30/11/2026: the title `[2. Hoàng gia Anh] …` or, since 4/12/2026, `[12. Hoàng gia Anh 2] …`, "How every chat works here"; before, `[K10]
    …` from the issue form). The tool puts `remix`, `k10`, `remix-plan`, the channel's label and `remix-busy` on it,
    then do the steps of `AGENT_REMIX.md` for that issue right away. Keep `remix-busy` while you work and
    wait in the chat: for an issue with a fresh `remix-busy` (added less than 2 hours ago) the workflow does not call
@@ -687,7 +542,7 @@ allow `main`.
      story reaches today). `"music": {"pick": "<k>-<n>", "volume": 1}` from a search `music:<words>` (recordings on
      Wikimedia Commons with a free licence, e.g. `music:Schumann Träumerei piano`, `music:Gymnopédie Satie piano`;
      index.json gives title, `seconds` and licence; the piece loops, fades in and out, about 17 dB under the voice,
-     credited on screen and in credits.txt). (`"style": "gallery"` is the frame of the trial above; `"style": "news"` and `"paper"`, the other frames of the engine, are
+     credited on screen and in credits.txt). (`"style": "gallery"` is the frame of the style-of-art trials, "Trials and stopped projects"; `"style": "news"` and `"paper"`, the other frames of the engine, are
      not part of the edit of these channels.)
    - `"fx"` (inherited, all four on): `motion` (the camera starts quick and settles), `depth` (a picture that fills
      the frame gets a light depth from a depth map, Depth Anything V2 Small; **a flat picture gets `"depth": false`**
@@ -808,72 +663,17 @@ need not carry the channel's hashtags: it has its own (27/11/2026, the videos th
 render publishes it as `renders/<name>/caption.txt`; a push that changes only the caption publishes only the
 caption (no new render). Write it before the closing comment and link it there.
 
-## Drawn videos (`doodle/`): a trial of 26/11/2026, not a channel yet
-On 26/11/2026 the owner sent a hand-drawn explainer (a Vietnamese TikTok) and asked "dựng đc hình ảnh dạng này ko?",
-then chose a history story and had two videos made in that look: `doodle/stories/shinkansen-uso` (新幹線は、ひとつのウソから
-生まれた; 69.7 s) and `doodle/stories/chikatetsu-horafuki` (the first subway; 66.9 s), voice 青山龍星, the flute as music; since
-27/11/2026 they are drawn with Remotion (`doodle/remotion/`, the owner: "ổn hơn r, dựng lại 2 video kia theo cách này đi"). Its pictures are drawn by code (no photographs, no
-pictures of an image generator), its voice is VOICEVOX as everywhere. **Read `doodle/README.md` before a second one**:
-the owner's words about the script of such a video ("học cách viết chứ k phải sao chép", "của mình chỉ 65s thôi"), how
-a video is made, and the list of the drawn videos (a story that is there is not made again). **Published like the
-other videos** (owner, 27/11/2026, asked why they were not in the issue list, then chose "Như video khác"): the code is
-on `main`, each video has an issue `[Vẽ] <Japanese title> — <idea>` (a title that does not start with `[K`, so the
-remix workflow leaves it alone) and a folder `renders/ve-<story>/` (`video.mp4`, `caption.txt`, `subtitles.srt`,
-`credits.txt`, `cover.jpg`, `status.json`) listed on `renders/ve.md`; the video is rendered in a session (no workflow
-runs Remotion here yet) and pushed to `renders` by hand. The weekly clean-up deletes such a folder 14 days after it was
-published (it has no story under `stories/`). Open points: the owner has not said which channel the format is for.
-**29/11/2026: the first drawn video retold from a source video the owner sent** (a Vietnamese animal explainer about
-centipedes: "dựng lại nội dung này bằng tiếng nhật đc ko ?", then "ok dựng đi"): `mukade` (69.3 s), retold in our own
-words as the remix rules ask, cut to the length, its Vietnamese parts changed for Japan (`doodle/README.md`). An animal
-video is not the nostalgia B of the plan: which channel it is for is open.
-
-## The health channel (`health-sign5/`): a Remotion project of 27/11/2026 — STOPPED 4/12/2026 (was channel 12)
-**Stopped on 4/12/2026** (its three videos drew 41–98 views on an account where British-royal videos had drawn 795
-and 4,871): channel 12 is Hoàng gia Anh 2 now. What follows is the record.
-**Its rules of 30/11/2026 are the first section of `health-sign5/README.md`** and win over this section, which tells
-how the 20-second sample was made.
-Owner, 27/11/2026: asked for a new Remotion project in `health-sign5/` for a Japanese health TikTok channel in the
-format 「〜のサイン5選」 (real photographs filling the frame, text and frames made by code), with the first 20 seconds
-of 「睡眠不足のサイン5選」 as `out/intro.mp4` (a 20-second sample, so iron rule 2 does not apply to it). **Read
-`health-sign5/README.md` before working on it**: the script is `src/script.ts` (changing the topic = that file and the
-pictures), the look is `src/theme.ts`, and four stills are checked before every render. The owner first asked for the
-Pexels API with a key in `.env`; there is no key in a session and Pexels refuses the cloud session, and the owner said
-"repo này có chỗ tìm ảnh mà": **its pictures are found with this repo's picture search**, through a search-only story
-(`stories/k10-2026-11-27-thu-suimin-sign5.json`, `"stage": "find"`, `"trial": true`, never rendered; `web:pexels …`
-searches bring Pexels pictures, a `url:` search of `images.pexels.com/photos/<id>/…?h=2400` brings the large copy),
-then `node scripts/use-picks.mjs <find folder> <scene>=<k>-<n> …` copies the picks and writes `credits.md` (author
-names are read on the Pexels page and kept in `scripts/authors.json`). It is rendered in a session
-(`--browser-executable=/usr/bin/google-chrome --chrome-mode=chrome-for-testing`), no workflow runs it, it has no
-channel file, no issue and no voice yet (`voiceFile` in `src/script.ts`). Open points: signs 3–5 and the ending, the
-voice, the channel's name and number.
-
-## The car-tips trial (`car-tips/`): a Remotion project of 27/11/2026, not a channel yet
-Owner, 27/11/2026: sent a horizontal Japanese car-tips video (a ranking 第N位, green-board frame, real photo in the
-middle, big outlined text with red keywords, subtitles, a stick figure with a pointer) and asked if it can be made;
-then chose: **vertical, about 65 s**, real pictures found by the search + pictures drawn by code, **AI pictures
-allowed for this format** (found on the web, or made by the owner from prompts Claude writes; Claude has no image
-generator). Claude chose the topic; the owner read the script (Japanese + Vietnamese) and said "Ok dựng thử xem nào".
-First video: 「雪の日にやりがちな、危ない行動3選」 (64.8 s, JAF figures), sent in the chat. **Read `car-tips/README.md`
-before a second one.** Its pictures came from the search-only story `stories/k10-2026-11-27-thu-yuki-ng3.json`; the
-voice is 青山龍星 made with `python -m doodle.voice`, the sound with `python -m doodle.sound`. Open points: the owner
-has not judged the video yet, no channel, no issue, the small sounds were never heard by Claude.
-
-## The news trial (`tin-tuc/`): a Remotion project of 28/11/2026 — STOPPED 4/12/2026 (was channels 10 and 11)
-**Stopped on 4/12/2026** (sports news 290–780 views; society news 10–980, two videos of 3,106 and 2,490): channels 10
-and 11 are famous-people channels of `japan-news-video-factory` now. What follows is the record.
-Owner, 28/11/2026: sent a Vietnamese TikTok news video (cream paper, a square card with a thick black border, big
-counting numbers, black-and-red VS bars, a "TIN NÓNG" window, red stamps, a stick figure, karaoke subtitles with red
-keywords) and asked if it can be made for Japan; then "không cần dùng chung loại kịch bản, chỉ cần là dạng tin tức",
-real pictures and pictures of the articles from the picture search mixed in, "Kênh mới, đặt tên tin tức, làm thử đi".
-A new channel, not Tin Nhật; on screen it is called 「数字で読むニュース」 (Claude's choice, may change). First video:
-「訪日客、中国半減でも過去最多」 (68.3 s, JNTO figures of 18/11/2026), sent in the chat. **Read `tin-tuc/README.md`
-before a second one.** Pictures: search-only story `stories/k10-2026-11-28-thu-hounichi.json` (`web:` and `page:` of
-the articles); the article pictures used are Travel Voice's JNTO charts, which the article says may be reposted.
-Headlines of articles are redrawn, not screenshotted. **The hook shows real pictures from frame 0** (owner, after the
-first cut opened on a drawn card: "Phần hook có thể đưa hình ảnh bài báo và hình ảnh du khách trung quốc đến nhật luôn
-đc ko, như thế sẽ trực quan và mn sẽ ở lại"): a photo of the people the news is about with a red stamp of the key
-figure, then a news report's own picture of the story (here a 日テレNEWS frame) with the second stamp; an older photo
-is labelled 資料写真 in the source line. **Only fresh news** (owner: "đừng làm tin cũ"): search the news of the last days before writing. Second video (same day, the owner chose it from a list of that week's news): 「いじめ79万件で過去最多、性的いじめ初調査」 (70.2 s, MEXT survey published 26/11/2026; no children's faces, the 24時間子供SOSダイヤル at the end). Then (owner: "dựng cho giống tin tức hơn đc ko, và có 1 tiêu đề ở trên") the frame got a news header with a big title standing for the whole video and telop subtitles; the いじめ hook became a staged bullying photo (owner: "ảnh cái bàn thì có ý nghĩa đ gì"). No celebrity news (owner: "bỏ dạng tin tức nghệ sĩ"). A political video was made, 「関文科相の問責決議案、4票差で否決」 (70.2 s), then the owner dropped politics too: **two videos a day, economy and everyday-life news with figures, no politics, no celebrities** (owner, 28/11/2026: "giảm xuống 2 tin, bỏ tin chính trị"); pick them by the checklist in `tin-tuc/README.md` ("Cách tìm tin mỗi ngày": the Yahoo!ニュース access ranking first, the TV news rankings, Google Trends Japan, the owner's Vietnamese reference channel; news about people's money counts as economy even when a party proposes it), after Claude missed 「第3子生まれたら1000万円」 (owner: "Sao tin kiểu này m ko làm ? Trời ơi"). The owner starts Claude each day ("tao sẽ là ng gọi m"). That video was then made: `daisanshi` (65.8 s). **Published like the drawn videos** (owner, 29/11/2026: "Đẩy mấy video tin tức lên đây đi"): an issue `[Tin tức] <Japanese title> — <idea>` per video and a folder `renders/tin-<name>/` listed on `renders/tin-tuc.md`, made by `tin-tuc/scripts/publish.py` (steps in `tin-tuc/README.md`); issues #24–#27. Since then each video is `tin-tuc/stories/<name>/` + `src/videos/<Name>.tsx` + a composition `<name>` in `src/Root.tsx`. Open points: the owner has not judged them; no channel file, no issue.
+## Trials and stopped projects (not channels)
+Their rules were taken out of this file on 4/12/2026 (owner: "các kênh cũ k hiệu quả thì xoá đi"); none is made unless
+the owner asks for it again. Each folder keeps its README, and the version of this file before that day keeps their
+sections: `git show cb5c2da:CLAUDE.md`.
+- **Health** (`health-sign5/`, was channel 12) and **sports and society news** (`tin-tuc/`, were channels 10 and 11):
+  stopped on 4/12/2026 (health 41–98 views; sports 290–780; society 10–980, two of 3,106 and 2,490). Their READMEs keep
+  their rules; their videos stay in `renders/tin-tuc.md` and the issues.
+- **The drawn videos** (`doodle/`, Remotion: `doodle/README.md`, its list of videos), also used for the psychology
+  videos of channel 14 of `japan-news-video-factory` (stopped on 4/12/2026).
+- **The style-of-art videos** (the `gallery` frame of `news/render.py`, two trials under k10:
+  `k10-2026-11-26-thu-art-nouveau`, `k10-2026-11-27-thu-taisho-roman`) and **the car tips** (`car-tips/README.md`).
 
 ## Changing the pipeline
 Before pushing a change of `news/`, `tools/`, `channels/` or `tests/`: `bash tools/check.sh <out folder>` (add
