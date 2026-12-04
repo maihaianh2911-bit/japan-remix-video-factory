@@ -48,6 +48,12 @@ def main():
         (stops(both, new, 12), "… and stops on the side it names far less"),
         (not stops(diana, old, 2), "a story made before the split is left alone"),
         (not stops(diana, new, 5), "a channel outside the pair is not judged by it"),
+        (not stops(story("キャサリン妃が少年に見せた神対応。", channel="k10", kicker="英国王室の物語"), new, 2),
+         "a sealed channel-2 story about Catherine passes on channel 2"),
+        (not stops(story("エリザベス女王が晩餐会で見せた視線。", channel="k10", kicker="英国王室秘話"), new, 12),
+         "a sealed channel-12 story about Elizabeth passes on channel 12"),
+        (tool.SEALS["英国王室の物語"] == {2} and tool.SEALS["英国王室秘話"] == {12},
+         "British-royal seals belong solely to channels 2 and 12"),
         # the three list channels in the showa frame
         (not stops(story("日本に実在した、幻の民族3選。", style="showa"), "2026-12-05-x", 9), "a hidden-Japan list is 9's"),
         (stops(story("日本に実在した、幻の民族3選。", style="showa"), "2026-12-05-x", 14), "… and not 14's"),

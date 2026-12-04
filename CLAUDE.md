@@ -121,14 +121,45 @@ nói". The whole table, the evidence and the four chats are the section "The 14 
 `maihaianh2911-bit/japan-video-factory`. **This section wins over every older line of this file about which channel
 makes what.** This repo makes the British royal family, in **one chat, "Hoàng gia Anh"**, opened anew every day:
 
-| # | Channel (issue label) | The one format of the channel | Its rules | State on 4/12/2026 | Evidence (TikTok views, 4/12/2026) |
+| # | Channel (issue label) | The one format of the channel | Its rules | State on 5/12/2026 | Evidence (TikTok & Japanese YouTube Shorts) |
 | --- | --- | --- | --- | --- | --- |
-| 2 | Hoàng gia Anh | **Elizabeth II and her generation** (Philip, Margaret, her parents George VI and the Queen Mother) | "The rules and risks of the channel" below (the five points; Elizabeth at the centre) | runs | 101K Philip and Elizabeth; 4,871 Margaret (posted on account 12); 993, 871, 673, 632; Diana and the Queen Mother in the Blitz 169–399 |
-| 12 | Hoàng gia Anh 2 | **Diana and her two sons, through to William, Catherine and their children** | "Channel 12 (Hoàng gia Anh 2): Claude's basic rules of 4/12/2026" below, with the iron rules, the rule changes and the edit of k10 | **new** (health stopped) | own: none of this kind yet (the two Diana videos of channel 2 were an interview and a minefield, not love or family); market: Japanese shorts of 510K–1.4M on Diana, William and Catherine (read in search results, not opened) |
+| 2 | Hoàng gia Anh | **Light (`光`) — `神対応`, British wit & warm family moments (`英国王室の物語` / `英国王室の神対応`)**: one single incident of wit, poise or human warmth around the **4 faces Japan recognises at once** (Elizabeth II, Diana, Catherine, William + Charlotte/Louis) | "Channel 2 (Hoàng gia Anh): approved rules of 5/12/2026" below | **locked in 5/12** | own: 101K Philip–Elizabeth, 4,871 Margaret; market Shorts: **3.63M** Elizabeth state banquet, **1.75M** Queen/Princess child `神対応`, **1.73M** William & Harry ceremony laugh, **994K** American tourists camera, **908K** Diana family photo, **596K** matching outfit, **325K** cake sword, **316K** veteran soldier |
+| 12 | Hoàng gia Anh 2 | **Shadow & Palace Secrets (`影` / `英国王室秘話`) — palace winds, `スカッと` counter-moves, contrasts & hidden royal rules** (Diana vs Camilla/Charles, Elizabeth/Catherine/William vs Meghan/Harry, secret palace protocols) | "Channel 12 (Hoàng gia Anh 2)" below (awaiting trial script approval) | **awaiting trial script approval** | market Shorts: **3.14M** Diana 10 days before death, **2.22M** Catherine cold glare at Meghan, **1.46M** Diana last trip tears, **1.21M** Diana unreturned jewel, **586K** Queen table/handbag secrets, **340K** Kate defending Charlotte |
 
-- **The two never tell the same story**: Elizabeth's own life and her generation to 2; Diana, her sons and the Wales
-  family today to 12. A story with both (Diana's wedding seen by the Queen) goes where its main person is. Read both
-  tables of `DA-LAM.md` before writing.
+- **Zero-overlap split by content angle ("Light vs Shadow", approved 5/12/2026 — replacing the 4/12 generation split)**:
+  - **Channel 2 (`[2. Hoàng gia Anh]`, seal `英国王室の物語` or `英国王室の神対応`)** tells **warmth, `神対応`, British wit and loving family moments** (1 incident = 1 video).
+  - **Channel 12 (`[12. Hoàng gia Anh 2]`, seal `英国王室秘話`)** tells **palace tension, `スカッと` counter-moves, contrasts and hidden royal protocols/tragedies**.
+  - Read both tables of `DA-LAM.md` before proposing any story so no event is ever told twice.
+
+### Channel 2 (Hoàng gia Anh): approved rules of 5/12/2026 (owner: "ổn , đẩy đi")
+Replaces the 5-point lifelong-arc biography rules of 26/11–02/12/2026 (which exhausted Elizabeth's romantic biography and left 17 of 19 videos at 86–993 views). **Every new Channel 2 video follows these 6 rules:**
+1. **Topic & faces (`神対応` · British wit · warm family moments — 4 instantly recognised faces only)**:
+   - Lead every story with one of the **4 British royals Japanese viewers recognise in 1 second**: **Queen Elizabeth II, Princess Diana, Princess Catherine (Kate), or Prince William** (Princess Charlotte and Prince Louis appear beside them). Drop minor/older royals unfamiliar in Japan (George VI, Queen Mother, Edward VIII, James Wessex).
+   - Three proven pillars on Japanese YouTube (`60K–3.63M` views):
+     1. **Queen Elizabeth's legendary British wit & `神対応`** (handing her the camera at Balmoral 994K, protecting the Emperor at the state banquet 3.63M, cutting a cake with a ceremonial sword 325K, teasing a veteran guard 316K, matching outfits 596K, driving the Saudi Crown Prince…).
+     2. **Diana's & Catherine's warm `神対応` breaking cold protocol for children, patients & ordinary people** (908K, 1.75M, 180K, 150K, 60K in 5d).
+     3. **Heartwarming or funny family moments** of Elizabeth with her grandchildren, Diana with her boys, or William & Kate with George, Charlotte and Louis (1.73M, 280K, 213K, 140K).
+2. **Script structure — ONE single incident (`1事件 = 1動画`), never a 50–78-year biography timeline**:
+   - **Hook (≤ 56 characters, `"quote": true`, 4 rows max)**: jump straight into **the exact moment the unexpected or charming incident happens**, naming the famous royal in the first half and **holding back what they did or said next** (never give away a funeral/lifetime summary in line 1, and never jump back 50 years in sentence 2).
+   - **Body**: stay locked onto that **one single occasion** in chronological order, carried by **2–3 short, natural spoken quotes in `「」`** and concrete visual details.
+   - **Ending**: land on the witty punchline, the warm reaction on the spot, or a lingering visual image — never a moralising summary.
+   - **Length & pace**: `11–15` sentences, `"pace": {"speed": 1.25, "line_pause": 0.05, "scene_pause": 0.15}`, measured with `tools/readings.py` at **`63–64 s`** (rendered `61–65 s`).
+3. **Visuals, `<= 5s` clips & fast pacing (no `hold` on hook, no tiny `contain` boxes)**:
+   - **3–4.5 s per visual** (`16–22` photos/clips in a 64 s video; hook picture ≤ **5 s**, 2 visuals if scene 1 > 5 s; ≥ 2 visuals for any scene > 6 s, 3–4 if > 10 s). Every visual moves (`push-in`, `pull-back`, `pan-left`, `pan-right`); avoid `"fit": "contain"` unless showing a real letter/gravestone.
+   - **Short moving clips (`<= 5s`)**: when the owner sends a source video with clean real expressions/gestures, cut `<= 5s` clips (`stories/media/<story>/<clip>.mp4`, `file:…`), cropped clean of any burnt-in text/logos, **never placing two adjacent cuts from consecutive timestamps back-to-back** (interleave crisp high-res press photos `wiki:` / `web:` / `page:`).
+4. **Frame, seal, automatic sharpening (`enhance`) & hashtags**:
+   - Rotate among the three bright, warm frames **`"full"` · `"album"` · `"story"`** (never more than 2 videos in a row in the same frame; `"full"` first when tall crisp photos are available).
+   - Carry `"kicker": "英国王室の物語"` (or `"英国王室の神対応"`) — enforced by `tools/video_issue.py` from 5/12/2026 so Channel 2 and Channel 12 (`英国王室秘話`, `"magazine"`) never mix up!
+   - Carry `"fx": {"motion": true, "depth": true, "text": true, "face": true, "enhance": true}` so dull/small photos are automatically lit and upscaled with Real-ESRGAN (`news/enhance.py`).
+   - Posting caption hashtags: include `#イギリス王室 #英国王室` alongside `#世界の王室 #王室 #shorts` (plus character tags `#エリザベス女王` / `#キャサリン妃` / `#ダイアナ妃`).
+5. **Loudness & mood-matched music**:
+   - Carry `"audio": {"loudness": 2.4, "voice": 1.4}` (~`-9 LUFS`, matching `japan-news-video-factory`'s `"voice": 2.4`).
+   - **Music by mood**: **gentle piano** (`music:Gymnopédie Satie piano`, `music:Chopin Nocturne piano`, `music:Debussy Clair de lune piano` at `"volume": 0.7`) for witty / lighthearted `神対応` episodes; **the channel's bamboo flute** (`music/k10-sao-truc.mp3`, inherited default) for tender family / mother-and-child stories.
+6. **Autonomous daily topic radar**:
+   - Scan proven `60K–3.63M` Shorts on `王室の光と影` (`@Light-and-Shadow-of-Royalty`, `UCUx7BQWRiO1JWpY1yhfpHOQ`), `Royal Secrets 王室の秘密` (`@secretsofroyal`, `UCP03JOOZhsqQWyo5mLZj7Yg`), `ロイヤル・アーカイブ` (`UCiQ8wwKNSpMZ4COFJkQlPxg`) and `記憶映像` (`UCm57Yb5LbEVfXng1mS1DeiQ`), cross-check in royal memoirs / BBC / Telegraph (e.g. protection officer Richard Griffin, royal chef Darren McGrady), rewrite 100% in our own words, and note memoir/recollection context in `※` in the caption.
+- **Approved model script of 5/12/2026** (American tourists at Balmoral handing their camera to Queen Elizabeth without recognising her — 994K views on Japanese YouTube; 14 sentences, ~63.6 s at 1.25; `"style": "full"`, `"kicker": "英国王室の物語"`, gentle piano; owner: "ổn , đẩy đi"):
+  散歩中のエリザベス女王に、それとは気づかずカメラを渡して撮影を頼んだ観光客がいました。スコットランドのバルモラル城の近くを、女王が飾らないコートとスカーフ姿で歩いていたときのことです。そばにいたのは、長年女王を守り続けた警護官のグリフィンただ一人でした。そこへアメリカ人の旅行者が通りかかり、目の前の老婦人が女王とは気づかず話しかけます。「このあたりにはよく来られるのですか」と聞かれると、女王は穏やかに微笑んで答えました。「ええ、子どものころから八十年以上ずっと来ていますよ」。驚いた旅行者が、「八十年も来ているなら、エリザベス女王に会ったことがあるでしょう」と尋ねます。すると女王は顔色ひとつ変えず、隣の警護官を指さしてこう返しました。「私はないけれど、こちらのディッキーはいつも女王に会っていますよ」。すっかり信じた旅行者は警護官と肩を組み、なんと女王本人にカメラを手渡したのです。「すみません、僕たち二人の写真を撮ってもらえますか」。女王は正体を隠したまま快くシャッターを切り、さらに自分も並んで記念写真に収まりました。手を振って去る背中を見送りながら、女王はいたずらっぽく笑って言いました。「あの子たちが帰国して友人に写真を見せたとき、誰かが私の正体を教えてくれたら、どんな顔をするかしらね」。
+  (※ note: recounted by former royal protection officer Richard Griffin on Sky News during the June 2022 Platinum Jubilee.)
 - **How a channel-12 video is made**: as a k10 video (`AGENT_REMIX.md`, the find and render workflow, the k10 frame,
   voice, flute and loudness): the story is `stories/k10-<date>-<name>.json` with `"channel": "k10"` (the engine's
   British-royal settings; no second channel file), its `"issue"` the channel-12 issue opened with

@@ -10,8 +10,10 @@ import subprocess
 import budoux
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
+from .clips import WARN as CLIP_WARN
 from . import faces
 from .edits import AUTO_CUT, CUTS, MOVES, edit_list
+from .enhance import SOFT, sharp
 from .story import japanese_date, voice_credit
 
 W, H, FPS = 1080, 1920, 30
@@ -70,6 +72,26 @@ STYLES = {
                      photo_tag_text="#f7f0e1", value="#f7f0e1", card="#0f1b2d", card_ink="#f7f0e1",
                      card_muted="#c3ccd6", rule="#d9b566", caption_box="", caption_text="#f7f0e1", grain=False,
                      layout="gallery"),
+    "full": Style(family="Serif", background="#0d0a08", text="#ffffff", muted="#f4ead2", accent="#b3261e",
+                  tag="#b3261e", tag_text="#f4ead2", photo_bed="#0d0a08", photo_tag="#0d0a08",
+                  photo_tag_text="#f4ead2", value="#ffe9a8", card="#1b1612", card_ink="#f4ead2",
+                  card_muted="#857b68", rule="#5a4d33", caption_box="", caption_text="#ffe9a8", grain=False,
+                  layout="full"),
+    "band": Style(family="Serif", background="#0e0b09", text="#ffffff", muted="#d9cdb4", accent="#b3261e",
+                  tag="#b3261e", tag_text="#f4ead2", photo_bed="#0e0b09", photo_tag="#0e0b09",
+                  photo_tag_text="#f4ead2", value="#ffe9a8", card="#1b1612", card_ink="#f4ead2",
+                  card_muted="#857b68", rule="#7a6744", caption_box="", caption_text="#f3dfae", grain=False,
+                  layout="band"),
+    "album": Style(family="Serif", background="#efe4cf", text="#2f2116", muted="#7a6a55", accent="#b3452f",
+                   tag="#b3452f", tag_text="#fff8ee", photo_bed="#efe4cf", photo_tag="#efe4cf",
+                   photo_tag_text="#2f2116", value="#b3452f", card="#fbf6ec", card_ink="#2f2116",
+                   card_muted="#7a6a55", rule="#b9a789", caption_box="", caption_text="#2f2116", grain=False,
+                   layout="album"),
+    "magazine": Style(family="Sans", background="#fbfaf7", text="#111111", muted="#6b6b6b", accent="#c8102e",
+                      tag="#c8102e", tag_text="#ffffff", photo_bed="#fbfaf7", photo_tag="#fbfaf7",
+                      photo_tag_text="#111111", value="#c8102e", card="#f2f0eb", card_ink="#111111",
+                      card_muted="#6b6b6b", rule="#d8d4cc", caption_box="", caption_text="#1b1b1b", grain=False,
+                      layout="magazine"),
 }
 style = STYLES["news"]
 
@@ -117,7 +139,12 @@ def display_face(path, size):
 @lru_cache(maxsize=128)
 def face_of(family, size, bold):
     weight = "Bold" if bold else "Regular"
-    return ImageFont.truetype(f"{FONT.format(family)}-{weight}.ttc", size, index=0)
+    linux_path = f"{FONT.format(family)}-{weight}.ttc"
+    if os.path.exists(linux_path):
+        return ImageFont.truetype(linux_path, size, index=0)
+    win = ("C:/Windows/Fonts/YuGothB.ttc" if bold else "C:/Windows/Fonts/YuGothM.ttc") if family == "Sans" else (
+        "C:/Windows/Fonts/yuminb.ttf" if bold else "C:/Windows/Fonts/yumin.ttf")
+    return ImageFont.truetype(win if os.path.exists(win) else "C:/Windows/Fonts/msgothic.ttc", size, index=0)
 
 
 # Japanese line breaking rules (kinsoku): a line never ends with an opening bracket and never starts with
@@ -265,6 +292,15 @@ def paper_grain(color):
 # --- motion: pictures that move, text that comes in, transitions between scenes, film grain (paper) ---
 PHOTO_TOP, PHOTO_HEIGHT = 338, 700
 STORY_TOP, STORY_HEIGHT = 172, 1258     # "story": the picture from under the masthead to above the captions
+FULL_TEXT_CENTRE, FULL_TEXT_FOOT, OUTLINE = 1300, 1420, "#140e08"
+BAND_TOP, BAND_HEIGHT, BAND_QUOTE_CENTRE = 470, 780, 1490
+BAND_GOLD, BAND_IVORY = "#d9b96a", "#e9dcbd"
+ALBUM_X, ALBUM_TOP, ALBUM_W, ALBUM_SHOWN = 80, 196, 920, 1000
+ALBUM_HEIGHT = round(ALBUM_SHOWN * W / ALBUM_W)
+ALBUM_INK = "#2f2116"
+MAG_HEIGHT = 1130
+BOXES = {"story": (STORY_TOP, STORY_HEIGHT), "gallery": (0, H), "full": (0, H),
+         "band": (BAND_TOP, BAND_HEIGHT), "album": (ALBUM_TOP, ALBUM_HEIGHT), "magazine": (0, MAG_HEIGHT)}
 
 
 GALLERY_INK = (7, 13, 22)     # "gallery": the dark of the outline and the shadow of its text
@@ -273,21 +309,24 @@ WHOLE_ROOM = (196, 306)       # "gallery": what a picture shown whole leaves fre
 
 def photo_box():
     """Top and height of the picture in the current frame."""
-    if style.layout == "gallery":
-        return 0, H
-    return (STORY_TOP, STORY_HEIGHT) if style.layout == "story" else (PHOTO_TOP, PHOTO_HEIGHT)
+    return BOXES.get(style.layout, (PHOTO_TOP, PHOTO_HEIGHT))
 
 
 def page_area():
     """The part of the frame that turns like a page, goes dark in a dip (the rest stays)."""
-    if style.layout == "gallery":
+    if style.layout == "band":
+        return (0, BAND_TOP - 90, W, H)
+    if style.layout in ("gallery", "full", "magazine"):
         return (0, 0, W, H)
+    if style.layout == "album":
+        return (0, 150, W, H)
     return (0, 0, W, 1752) if style.layout == "story" else (0, 245, W, 1700)
 
 
 def caption_centre():
-    return 1590 if style.layout == "story" else 1598   # ("gallery": its captions are columns, draw_gallery_caption)
+    return {"story": 1590, "full": 1560, "band": 1590, "album": 1652, "magazine": 1622}.get(style.layout, 1598)
 TEXT_IN, CAPTION_IN, PHOTO_FADE, TRANSITION = 0.45, 0.2, 0.5, 0.5   # seconds
+HOOK_SECONDS = 5.0   # the first picture of a video with "fx" stays at most this long (owner, 21/11/2026)
 MOTIONS = ("in", "right", "out", "left")   # one per picture, in turn
 
 
@@ -325,6 +364,13 @@ def gallery_bed(key, height):
 
 def whole_photo(image, position, height, side=""):
     """Show the whole picture (portraits, charts, documents) over a blurred copy of itself; it grows slowly."""
+    if image.info.get("clip"):
+        soft = crop_photo(image, height).resize((W // 8, height // 8)).filter(ImageFilter.GaussianBlur(6))
+        frame = Image.eval(soft.resize((W, height), Image.Resampling.BICUBIC), lambda level: level * 0.45)
+        scale = min(W / image.width, height / image.height) * (0.86 + 0.14 * position)
+        size = (round(image.width * scale), round(image.height * scale))
+        frame.paste(image.resize(size, Image.Resampling.BICUBIC), ((W - size[0]) // 2, (height - size[1]) // 2))
+        return frame
     BACKDROPS[id(image)] = image
     if style.layout == "gallery":
         # No dark bed (owner, 26/11/2026: "k nên để màn đen nữa"): the blurred copy is lifted towards the colour
@@ -444,8 +490,7 @@ def named_photo(photo, t, name, seconds, height=PHOTO_HEIGHT, delay=0.0):
         size = {"push-in": small + (1 - small) * min(1, p), "pull-back": 1 - (1 - small) * min(1, p)}.get(name, 1.0)
         return whole_photo(photo.image, (size - 0.86) / 0.14, height, photo.side)
     image = with_depth(photo, name, t if name in ("reveal", "punch-in") else p)
-    # at least 16 % closer or wider, so that even a 2-second picture is seen to move; 30 % at most
-    gain = clamp(0.05 * seconds, 0.16, 0.30)
+    gain = clamp(0.025 * seconds, 0.08, 0.12) if FX.get("gentle") else clamp(0.05 * seconds, 0.16, 0.30)
     if name == "push-in":
         return view(image, height, 1.0 + gain * p, fx, fy)
     if name == "pull-back":
@@ -471,7 +516,18 @@ def named_photo(photo, t, name, seconds, height=PHOTO_HEIGHT, delay=0.0):
         if name == "rise":
             first, last = last, first
         return view(image, height, zoom, fx, first + (last - first) * p)
-    return view(image, height, 1.0, fx, fy)   # hold
+    return view(image, height, 1.0 + clamp(0.03 * seconds, 0.08, 0.15) * p, fx, fy)   # hold: a slow drift, never frozen
+
+
+def clip_frame(photo, seconds):
+    """The frame of a clip `seconds` after it starts, in the tone of its picture entry."""
+    frame = photo.clip.at(seconds)
+    if getattr(photo, "tone", "color") != "color":
+        from .custom import toned
+        frame = toned(frame, photo.tone)
+    frame = frame.copy()
+    frame.info["clip"] = True
+    return frame
 
 
 def move_warning(photo, seconds=5.0, height=PHOTO_HEIGHT):
@@ -496,6 +552,8 @@ def move_warning(photo, seconds=5.0, height=PHOTO_HEIGHT):
 # In the "story" frame the headline is printed on the foot of the picture and the hook line higher still: a face
 # whose middle lies in that part is under the text. The first picture is the best one of the video.
 HEADLINE_ZONE, HOOK_ZONE, HOOK_SIDE = 0.22, 0.34, 900
+HOOK_SIDE_ENHANCED = 640
+FULL_LINE = 0.6
 TEXT_ZONES = {"story": (HEADLINE_ZONE, HOOK_ZONE)}   # the foot of the picture the text covers, by frame
 STRIP_SHARE = (0.2, 0.36)   # "gallery": the share of the width the strip of text takes (captions; the hook line)
 
@@ -540,11 +598,13 @@ def face_warnings(photo, hook=False, seconds=5.0, height=PHOTO_HEIGHT):
     windows = frame_windows(photo, seconds, height)
     zone = TEXT_ZONES.get(style.layout, (0.0, 0.0))[1 if hook else 0]
 
-    def place(box, window):   # how far down the frame the middle of the face is (0 top, 1 bottom)
-        return ((box[1] + box[3]) / 2 - window[1]) / max(0.001, window[3] - window[1])
+    def place(box, window, part=0.5):   # how far down the frame the middle (or `part`) of the face is (0 top, 1 bottom)
+        return (box[1] + (box[3] - box[1]) * part - window[1]) / max(0.001, window[3] - window[1])
     cut = any(not inside(box, window) for box in main for window in windows)
     kept = [box for box in main if all(inside(box, window) for window in windows)]
     under = bool(zone) and any(place(box, window) > 1 - zone for box in kept for window in windows)
+    if style.layout == "full":
+        under = any(place(box, window, 1.0) > FULL_LINE for box in kept for window in windows)
     low = hook and any(place(box, windows[0]) > 0.5 for box in kept)
     beside = False
     if style.layout == "gallery":   # the text runs down one side: a face must not stand in that strip
@@ -591,13 +651,19 @@ def hook_warnings(photo):
     """The first picture of a video (the hook, about its first 5 seconds) is its best one: large and sharp, a
     photograph and not a page, a document or a collage (owner, 19/11/2026)."""
     said = []
-    if min(photo.image.size) < HOOK_SIDE:
-        said.append(f"the hook: the first picture is small ({photo.image.width}x{photo.image.height}, under "
-                    f"{HOOK_SIDE} px on one side), it will look soft: open on the best picture of the video")
+    width, height = getattr(photo, "source", ()) or photo.image.size
+    side = HOOK_SIDE_ENHANCED if getattr(photo, "source", ()) else HOOK_SIDE
+    if min(width, height) < side:
+        said.append(f"the hook: the first picture is small ({width}x{height}, under {side} px on one side), "
+                    "it will look soft: open on the best picture of the video")
     # "gallery": a painting or a poster is what the video is about, and it is marked flat for the depth effect
-    if photo.fit == "contain" or (not photo.depth and style.layout != "gallery"):
+    if photo.fit == "contain" or (not photo.depth and not getattr(photo, "clip", None) and style.layout != "gallery"):
         said.append("the hook: the first picture is shown whole or marked flat (a document, a page, a collage): "
                     "open on a photograph of the person, the place or the thing")
+    crisp = sharp(photo.image)
+    if crisp < SOFT:
+        said.append(f"the hook: the first picture looks soft (sharpness {crisp}, under {SOFT}): look at it in "
+                    f"full size, and open on a crisper picture if it is blurred")
     return said
 
 
@@ -715,9 +781,306 @@ def story_shade(height):
     return shade
 
 
+def outlined(d, x, y, value, size, fill, *, bold=True, anchor="mt", stroke=7):
+    """A line of text with a dark outline, so that it reads on any picture with nothing dark laid under it."""
+    d.text((x, y), value, font=font(size, bold), fill=fill, anchor=anchor, stroke_width=stroke, stroke_fill=OUTLINE)
+
+
+def full_layout(beat, release, has_photo, demo):
+    """The "full" frame: the picture fills the whole frame, headline in the middle with dark outline."""
+    animated, parts = bool(FX.get("text")) and has_photo, []
+    image = Image.new("RGB", (W, H), style.background)
+    if demo:
+        parts.append(piece("fixed", lambda d: outlined(d, W // 2, 90, "動作確認", 28, GOLD, stroke=3)))
+    tag = beat.era or release.kicker or "英国王室の物語"
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    if not has_photo:
+        draw.rounded_rectangle((70, 300, 1010, 1340), radius=18, fill=style.card, outline=style.rule, width=2)
+        draw.rectangle((119, 372, 215, 378), fill=style.accent)
+        headline, size = fit(beat.headline, 840, 68, 3, smallest=40)
+        y = text(draw, 119, 430, headline, size, style.card_ink)
+        if beat.value:
+            value, value_size = fit(beat.value, 840, 120, 1, smallest=56)
+            y = text(draw, 119, y + 70, value, value_size, style.value)
+        if beat.evidence:
+            evidence, evidence_size = fit(beat.evidence, 830, 40, 5, bold=False, smallest=26)
+            text(draw, 119, y + 60, evidence, evidence_size, style.card_ink, bold=False)
+        label(draw, 60, 80, tag, style.tag, style.tag_text)
+        return image, layer, [part for part in parts if part]
+    blocks = []
+    headline, size = fit(beat.headline, 960, 92 if len(beat.headline) < 20 else 72, 3, smallest=48)
+    blocks.append((headline, size, style.text, True, 22))
+    if beat.value:
+        value, value_size = fit(beat.value, 960, 96, 1, smallest=56)
+        blocks.append((value, value_size, style.value, True, 18))
+    if beat.evidence:
+        evidence, evidence_size = fit(beat.evidence, 960, 36, 2, bold=False, smallest=26)
+        blocks.append((evidence, evidence_size, style.muted, False, 12))
+    heights = [block_height(value, size, spacing) for value, size, _, _, spacing in blocks]
+    total = sum(heights) + 22 * (len(blocks) - 1)
+    y = min(FULL_TEXT_CENTRE - total // 2, FULL_TEXT_FOOT - total)
+    if animated:
+        parts.append(piece("tag", lambda d: label(d, 60, 80, tag, style.tag, style.tag_text)))
+    else:
+        label(draw, 60, 80, tag, style.tag, style.tag_text)
+    order = 0
+    for (value, size, colour, bold, spacing), height in zip(blocks, heights):
+        for row, line in enumerate(value.splitlines()):
+            at = y + row * (size + spacing)
+            if animated:
+                parts.append(piece("row", lambda d, line=line, at=at, size=size, colour=colour, bold=bold:
+                                   outlined(d, W // 2, at, line, size, colour, bold=bold,
+                                            stroke=7 if bold else 4), order))
+                order += 1
+            else:
+                outlined(draw, W // 2, at, line, size, colour, bold=bold, stroke=7 if bold else 4)
+        y += height + 22
+    return image, layer, [part for part in parts if part]
+
+
+@lru_cache(maxsize=1)
+def band_shade():
+    shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(shade)
+    bottom = BAND_TOP + BAND_HEIGHT
+    for y in range(H):
+        top = max(0.0, 1 - y / BAND_TOP) ** 1.2 * 110
+        foot = max(0.0, (y - bottom) / (H - bottom)) ** 1.1 * 120
+        draw.line((0, y, W, y), fill=(6, 4, 2, round(min(200, 40 + top + foot))))
+    return shade
+
+
+def band_backdrop(picture):
+    pw, ph = picture.size
+    cw = ph * W / H
+    small = picture.resize((27, 48), Image.Resampling.BILINEAR, box=((pw - cw) / 2, 0, (pw + cw) / 2, ph))
+    soft = small.filter(ImageFilter.GaussianBlur(2.2)).resize((W, H), Image.Resampling.BICUBIC)
+    frame = soft.point(lambda level: round(level * 0.42))
+    frame.paste(band_shade(), (0, 0), band_shade())
+    return frame
+
+
+def band_layout(beat, release, has_photo, demo):
+    animated, parts = bool(FX.get("text")) and has_photo, []
+    image = Image.new("RGB", (W, H), style.background)
+    kicker = release.kicker or "英国王室の物語"
+    title = getattr(release, "masthead", "") or ""
+
+    def masthead(d):
+        size = 38
+        width = font(size).getlength(kicker)
+        y = 132 if title else 210
+        d.text((W // 2, y), kicker, font=font(size), fill=BAND_IVORY, anchor="mm")
+        for x0, x1 in ((70, W // 2 - width / 2 - 26), (W // 2 + width / 2 + 26, W - 70)):
+            d.line((x0, y, x1, y), fill=BAND_GOLD, width=2)
+        if title:
+            words, title_size = fit(title, 940, 112, 1, smallest=72)
+            d.text((W // 2 + 3, 262 + 5), words, font=font(title_size), fill=(0, 0, 0, 150), anchor="mm")
+            d.text((W // 2, 262), words, font=font(title_size), fill="#ffffff", anchor="mm")
+        y = 352 if title else 262
+        d.line((W // 2 - 150, y, W // 2 - 22, y), fill=BAND_GOLD, width=2)
+        d.line((W // 2 + 22, y, W // 2 + 150, y), fill=BAND_GOLD, width=2)
+        d.polygon(((W // 2, y - 10), (W // 2 + 10, y), (W // 2, y + 10), (W // 2 - 10, y)), fill="#c23a26")
+
+    parts.append(piece("fixed", masthead))
+    if demo:
+        parts.append(piece("fixed", lambda d: text(d, W // 2, 40, "動作確認", 26, GOLD, anchor="mt")))
+
+    def era(d):
+        value, size = fit(beat.era, 600, 46, 1, smallest=32)
+        d.text((W - 62, BAND_TOP - 30), value, font=font(size), fill=BAND_GOLD, anchor="rs")
+        width = font(size).getlength(value)
+        d.line((W - 62 - width - 6, BAND_TOP - 16, W - 56, BAND_TOP - 16), fill=BAND_GOLD, width=2)
+
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    if beat.era:
+        if animated:
+            parts.append(piece("tag", era))
+        else:
+            era(draw)
+    if not has_photo:
+        draw.rectangle((0, BAND_TOP, W, BAND_TOP + BAND_HEIGHT), fill=style.card)
+        headline, size = fit(beat.headline, 900, 68, 3, smallest=40)
+        y = text(draw, 90, BAND_TOP + 90, headline, size, style.card_ink)
+        if beat.value:
+            value, value_size = fit(beat.value, 900, 120, 1, smallest=56)
+            y = text(draw, 90, y + 60, value, value_size, style.value)
+        if beat.evidence:
+            evidence, evidence_size = fit(beat.evidence, 900, 40, 5, bold=False, smallest=26)
+            text(draw, 90, y + 50, evidence, evidence_size, style.card_ink, bold=False)
+        return image, layer, [part for part in parts if part]
+    blocks = []
+    headline, size = fit(beat.headline, 960, 70, 2, smallest=40)
+    blocks.append((headline, size, style.text, True, 16))
+    if beat.value:
+        value, value_size = fit(beat.value, 960, 84, 1, smallest=52)
+        blocks.append((value, value_size, style.value, True, 16))
+    if beat.evidence:
+        evidence, evidence_size = fit(beat.evidence, 960, 34, 2, bold=False, smallest=26)
+        blocks.append((evidence, evidence_size, style.muted, False, 10))
+    y = BAND_TOP + BAND_HEIGHT + 44
+    order = 0
+    for value, size, colour, bold, spacing in blocks:
+        for row, line in enumerate(value.splitlines()):
+            at = y + row * (size + spacing)
+            paint = (lambda d, line=line, at=at, size=size, colour=colour, bold=bold:
+                     d.text((W // 2, at), line, font=font(size, bold), fill=colour, anchor="mt"))
+            if animated:
+                parts.append(piece("row", paint, order))
+                order += 1
+            else:
+                part = piece("row", paint)
+                if part:
+                    layer.paste(part[1], part[2], part[1])
+        y += block_height(value, size, spacing) + 18
+    return image, layer, [part for part in parts if part]
+
+
+@lru_cache(maxsize=1)
+def album_page():
+    page = paper_grain(STYLES["album"].background).copy()
+    mat = (ALBUM_X - 26, ALBUM_TOP - 26, ALBUM_X + ALBUM_W + 26, ALBUM_TOP + ALBUM_SHOWN + 96)
+    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rectangle((mat[0] + 8, mat[1] + 14, mat[2] + 8, mat[3] + 16), fill=(60, 40, 20, 120))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(16))
+    page.paste(shadow, (0, 0), shadow)
+    ImageDraw.Draw(page).rectangle(mat, fill="#fffdf8")
+    tape = Image.new("RGBA", (250, 62), (226, 190, 160, 165))
+    ImageDraw.Draw(tape).line((0, 4, 250, 4), fill=(255, 255, 255, 60), width=3)
+    tape = tape.rotate(-4, expand=True, resample=Image.Resampling.BICUBIC)
+    page.paste(tape, (W // 2 - tape.width // 2, mat[1] - 30), tape)
+    return page
+
+
+def album_layout(beat, release, has_photo, demo):
+    animated, parts = bool(FX.get("text")) and has_photo, []
+    image = album_page().copy()
+    kicker = release.kicker or "英国王室の物語"
+
+    def head(d):
+        size = 34
+        width = font(size).getlength(kicker)
+        d.text((W // 2, 92), kicker, font=font(size), fill=ALBUM_INK, anchor="mm")
+        for x0, x1 in ((90, W // 2 - width / 2 - 24), (W // 2 + width / 2 + 24, W - 90)):
+            d.line((x0, 92, x1, 92), fill=style.rule, width=2)
+
+    parts.append(piece("fixed", head))
+    if demo:
+        parts.append(piece("fixed", lambda d: text(d, W // 2, 30, "動作確認", 24, style.accent, anchor="mt")))
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    if not has_photo:
+        draw.rectangle((ALBUM_X, ALBUM_TOP, ALBUM_X + ALBUM_W, ALBUM_TOP + ALBUM_SHOWN), fill=style.card)
+        headline, size = fit(beat.headline, 820, 66, 3, smallest=40)
+        y = text(draw, ALBUM_X + 50, ALBUM_TOP + 90, headline, size, style.card_ink)
+        if beat.value:
+            value, value_size = fit(beat.value, 820, 120, 1, smallest=56)
+            y = text(draw, ALBUM_X + 50, y + 60, value, value_size, style.value)
+        if beat.evidence:
+            evidence, evidence_size = fit(beat.evidence, 820, 40, 5, bold=False, smallest=26)
+            text(draw, ALBUM_X + 50, y + 50, evidence, evidence_size, style.card_ink, bold=False)
+        return image, layer, [part for part in parts if part]
+
+    def era(d):
+        value, size = fit(beat.era, 760, 46, 1, smallest=30)
+        d.text((W // 2, ALBUM_TOP + ALBUM_SHOWN + 48), value, font=font(size), fill="#6b5236", anchor="mm")
+
+    if beat.era:
+        if animated:
+            parts.append(piece("tag", era))
+        else:
+            era(draw)
+    blocks = []
+    headline, size = fit(beat.headline, 940, 62, 2, smallest=44)
+    blocks.append((headline, size, ALBUM_INK, True, 16))
+    if beat.value:
+        value, value_size = fit(beat.value, 940, 62, 1, smallest=44)
+        blocks.append((value, value_size, style.value, True, 16))
+    y = ALBUM_TOP + ALBUM_SHOWN + 128
+    order = 0
+    for value, size, colour, bold, spacing in blocks:
+        for row, line in enumerate(value.splitlines()):
+            at = y + row * (size + spacing)
+            paint = (lambda d, line=line, at=at, size=size, colour=colour, bold=bold:
+                     d.text((W // 2, at), line, font=font(size, bold), fill=colour, anchor="mt"))
+            if animated:
+                parts.append(piece("text", paint, order))
+                order += 1
+            else:
+                paint(draw)
+        y += block_height(value, size, spacing) + 16
+    return image, layer, [part for part in parts if part]
+
+
+def magazine_layout(beat, release, has_photo, demo):
+    animated, parts = bool(FX.get("text")) and has_photo, []
+    image = Image.new("RGB", (W, H), style.background)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, MAG_HEIGHT, W, MAG_HEIGHT + 9), fill=style.accent)
+    draw.line((60, 1826, W - 60, 1826), fill=style.rule, width=2)
+    kicker = release.kicker or "英国王室秘話"
+    parts.append(piece("fixed", lambda d: label(d, 48, 56, kicker, style.tag, style.tag_text)))
+    if demo:
+        parts.append(piece("fixed", lambda d: text(d, W - 60, 70, "動作確認", 24, style.accent, anchor="rt")))
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    if not has_photo:
+        draw.rectangle((0, 0, W, MAG_HEIGHT), fill=style.card)
+        headline, size = fit(beat.headline, 900, 70, 3, smallest=40)
+        y = text(draw, 90, 300, headline, size, style.card_ink)
+        if beat.value:
+            value, value_size = fit(beat.value, 900, 130, 1, smallest=56)
+            y = text(draw, 90, y + 60, value, value_size, style.value)
+        if beat.evidence:
+            evidence, evidence_size = fit(beat.evidence, 900, 40, 5, bold=False, smallest=26)
+            text(draw, 90, y + 50, evidence, evidence_size, style.card_ink, bold=False)
+        return image, layer, [part for part in parts if part]
+
+    def era(d):
+        value, size = fit(beat.era, 800, 38, 1, smallest=28)
+        d.rectangle((60, MAG_HEIGHT + 52, 80, MAG_HEIGHT + 72), fill=style.accent)
+        d.text((96, MAG_HEIGHT + 62), value, font=face_of("Sans", size, True), fill=style.accent, anchor="lm")
+
+    if beat.era:
+        if animated:
+            parts.append(piece("tag", era))
+        else:
+            era(draw)
+    blocks = []
+    headline, size = fit(beat.headline, 960, 70, 2, smallest=40)
+    blocks.append((headline, size, style.text, True, 14))
+    if beat.value:
+        value, value_size = fit(beat.value, 960, 84, 1, smallest=52)
+        blocks.append((value, value_size, style.value, True, 14))
+    y = MAG_HEIGHT + 112
+    order = 0
+    for value, size, colour, bold, spacing in blocks:
+        for row, line in enumerate(value.splitlines()):
+            at = y + row * (size + spacing)
+            paint = (lambda d, line=line, at=at, size=size, colour=colour, bold=bold:
+                     d.text((60, at), line, font=font(size, bold), fill=colour))
+            if animated:
+                parts.append(piece("text", paint, order))
+                order += 1
+            else:
+                paint(draw)
+        y += block_height(value, size, spacing) + 14
+    return image, layer, [part for part in parts if part]
+
+
 def layout(beat, release, has_photo, demo):
     """The page of a scene: the background (what stays still) and the scene's text on a transparent layer
     (it slides in at the start of the scene)."""
+    if style.layout == "album":
+        return album_layout(beat, release, has_photo, demo)
+    if style.layout == "magazine":
+        return magazine_layout(beat, release, has_photo, demo)
+    if style.layout == "band":
+        return band_layout(beat, release, has_photo, demo)
+    if style.layout == "full":
+        return full_layout(beat, release, has_photo, demo)
     if style.layout == "story":
         return story_layout(beat, release, has_photo, demo)
     if style.layout == "gallery":   # the picture is the whole frame: its text is drawn over it (Scene.render_gallery)
@@ -1128,21 +1491,31 @@ class Scene:
             self.credits = (beat.era, voice_credit(release),
                             release.music.title.rsplit(".", 1)[0] if release.music else "", demo)
 
+    def lengths(self):
+        count, total = len(self.photos), self.end - self.start
+        if self.index == 0 and FX and count > 1 and total / count > HOOK_SECONDS:
+            return [HOOK_SECONDS] + [(total - HOOK_SECONDS) / (count - 1)] * (count - 1)
+        return [total / count] * count
+
     def picture(self, moment):
-        count = len(self.photos)
-        length = (self.end - self.start) / count
-        number = min(count - 1, max(0, int((moment - self.start) // length)))
-        local = (moment - self.start - number * length) / length
+        lengths = self.lengths()
+        starts = [self.start + sum(lengths[:number]) for number in range(len(lengths))]
+        number = max([0] + [n for n, start in enumerate(starts) if moment >= start])
+        length = lengths[number]
+        local = (moment - starts[number]) / length
         picture = self.shot(number, local, length)
         # the previous picture fades into this one; a punch-in arrives by a hard cut, or its hit would be hidden
         if number and local * length < PHOTO_FADE and self.photos[number].move != "punch-in":
-            previous = self.shot(number - 1, 1 + local, length)
+            previous = self.shot(number - 1, (moment - starts[number - 1]) / lengths[number - 1], lengths[number - 1])
             picture = Image.blend(previous, picture, ease(local * length / PHOTO_FADE))
         return picture, self.photos[number]
 
     def shot(self, number, local, length):
         """Picture `number` at its time `local`: the move chosen for it, else the four old moves in turn."""
         photo = self.photos[number]
+        if getattr(photo, "clip", None):
+            rate = min(1.0, photo.clip.length() / max(0.1, length + PHOTO_FADE))
+            photo = replace(photo, image=clip_frame(photo, local * length * rate), depth=False)
         if photo.move:
             return named_photo(photo, local, photo.move, length, self.height, delay=0.0 if number else self.arrival)
         return moving_photo(photo, local, MOTIONS[(self.index + number) % len(MOTIONS)], self.height)
@@ -1155,21 +1528,35 @@ class Scene:
         photo = None
         if self.photos:
             picture, photo = self.picture(moment)
-            frame.paste(picture, (0, self.top))
+            if style.layout == "album":
+                frame.paste(picture.resize((ALBUM_W, ALBUM_SHOWN), Image.Resampling.BICUBIC), (ALBUM_X, ALBUM_TOP))
+            elif style.layout == "band":
+                frame = band_backdrop(picture)
+                frame.paste(picture, (0, self.top))
+                draw = ImageDraw.Draw(frame)
+                for y in (self.top - 2, self.top + self.height):
+                    draw.rectangle((0, y, W, y + 1), fill=BAND_GOLD)
+            else:
+                frame.paste(picture, (0, self.top))
             if style.layout == "story":
                 shade = story_shade(self.height)
                 frame.paste(shade, (0, self.top), shade)
+        for kind, part, at, _ in self.parts:
+            if kind == "fixed":
+                frame.paste(part, at, part)
         if QUOTE_ON:   # a quote stands on the picture: the headline comes in after it
             self.quiet_until = moment
+            if style.layout in ("full", "band", "album", "magazine"):
+                self.draw_parts(frame, age, only="tag")
         else:
             age = moment - max(self.start, getattr(self, "quiet_until", self.start))
             amount = ease(age / TEXT_IN) if age < TEXT_IN else 1.0
             layer = faded(self.text, amount) if amount < 1 else self.text
             frame.paste(layer, (self.text_at[0], self.text_at[1] + round(36 * (1 - amount))), layer)
             self.draw_parts(frame, age)
-        if photo:
+        if photo and style.layout not in ("full", "band", "album", "magazine"):
             draw = ImageDraw.Draw(frame)
-            credit = f"写真  {photo.creator}" + (f" / {photo.license}" if photo.license else "")
+            credit = ("映像  " if getattr(photo, "clip", None) else "写真  ") + photo.creator + (f" / {photo.license}" if photo.license else "")
             if style.layout == "story":
                 credit, credit_size = fit(credit, 560, 24, 1, bold=False, smallest=16)
                 text(draw, 60, 1774, credit, credit_size, style.muted, bold=False)
@@ -1239,11 +1626,15 @@ class Scene:
                       stroke_width=2, stroke_fill=GALLERY_INK)
         return frame
 
-    def draw_parts(self, frame, age):
+    def draw_parts(self, frame, age, only=None):
         """The scene's text coming in piece by piece ("fx": text): the tag is wiped in from the left, a red rule is
         drawn, then each row of the headline rises into its place from behind its own lower edge."""
         start = 0.1 + 0.6 * self.arrival   # most of it is seen after the scene has arrived
+        if style.layout == "full":
+            start += 0.15
         for kind, picture, (x, y), order in self.parts:
+            if kind == "fixed" or (only and kind != only):
+                continue
             if kind in ("tag", "rule"):
                 amount = ease((age - start - (0.0 if kind == "tag" else 0.12)) / (0.3 if kind == "tag" else 0.4))
                 width = round(picture.width * amount)
@@ -1271,7 +1662,7 @@ def page_shadow(height=1460):
     return shadow
 
 
-CUT_SECONDS = {"fade": TRANSITION, "page": TRANSITION, "dip": 0.9, "hard": 0.0}
+CUT_SECONDS = {"fade": TRANSITION, "page": TRANSITION, "dip": 0.9, "hard": 0.0, "flash": 0.45, "slide": 0.5, "zoom": 0.6}
 
 
 @lru_cache(maxsize=1)
@@ -1289,6 +1680,33 @@ def transition(old, new, amount, cut=""):
     cut = cut or ("page" if style.grain else "fade")
     if cut == "fade":
         return Image.blend(old, new, amount)
+    if cut == "flash":
+        light = Image.new("RGB", (W, H), "#f6efe0")
+        if amount < 0.25:
+            return Image.blend(old, light, 0.85 * amount / 0.25)
+        return Image.blend(light, new, 0.15 + 0.85 * ease((amount - 0.25) / 0.75))
+    if cut in ("slide", "zoom"):
+        step = ease(amount)
+        frame = Image.blend(old, new, step)
+        area = page_area()
+        left, top, right, bottom = area
+        width, height = right - left, bottom - top
+        before, after = old.crop(area), new.crop(area)
+        if cut == "slide":
+            shift = round(width * step)
+            moving = Image.new("RGB", (width, height))
+            if shift < width:
+                moving.paste(before.crop((shift, 0, width, height)), (0, 0))
+            if shift > 0:
+                moving.paste(after.crop((0, 0, shift, height)), (width - shift, 0))
+        else:
+            scale = 1.0 + 0.35 * step
+            sw, sh = round(width * scale), round(height * scale)
+            zoomed = before.resize((sw, sh), Image.Resampling.BILINEAR).crop(((sw - width) // 2, (sh - height) // 2,
+                                                                               (sw + width) // 2, (sh + height) // 2))
+            moving = Image.blend(zoomed, after, step)
+        frame.paste(moving, (left, top))
+        return frame
     if cut == "dip" and style.layout == "gallery":   # nothing goes dark in this frame: a slow cross-fade instead
         return Image.blend(old, new, ease(amount))
     if cut == "dip":
@@ -1370,8 +1788,12 @@ def caption_art(caption, key):
         layer = Image.new("RGBA", (W, height + 4), (0, 0, 0, 0))
         draw = ImageDraw.Draw(layer)
         for line_index, line in enumerate(contents):
-            draw.text((W / 2, 21 + 83 * line_index), line, font=face, fill=colour, anchor="mt",
-                      stroke_width=1, stroke_fill=colour)
+            if style.layout == "full":
+                draw.text((W / 2, 21 + 83 * line_index), line, font=face, fill=colour, anchor="mt",
+                          stroke_width=6, stroke_fill=OUTLINE)
+            else:
+                draw.text((W / 2, 21 + 83 * line_index), line, font=face, fill=colour, anchor="mt",
+                          stroke_width=1, stroke_fill=colour)
         layers.append(layer)
     edges = [[W / 2 - face.getlength(line) / 2 + face.getlength(line[:count]) for count in range(len(line) + 1)]
              for line in contents]
@@ -1420,7 +1842,7 @@ def draw_spoken_caption(image, caption, age, span, marks=()):
     """The caption of "fx": text: all of it is there from the start (paler), and it darkens to full ink from left
     to right as the voice reads it: with `marks` at the real moment of every character (a touch ahead of the
     voice), else at about the pace of the reading (an estimate by character)."""
-    (pale, full), edges, weights, height = caption_art(caption, (style.caption_text, DISPLAY_FONT))
+    (pale, full), edges, weights, height = caption_art(caption, (style.caption_text, DISPLAY_FONT, style.layout))
     centre = caption_centre()
     amount = ease(age / CAPTION_IN) if age < CAPTION_IN else 1.0
     top = centre - height // 2 + round(14 * (1 - amount))
@@ -1435,8 +1857,9 @@ def draw_spoken_caption(image, caption, age, span, marks=()):
     else:
         done = sum(map(sum, weights)) * clamp((age + 0.1) / max(0.3, span - 0.12), 0.0, 1.0)
     spoken = spoken_mask(pale.size, edges, weights, done)
-    pale_layer = faded(pale, amount) if amount < 1 else pale
-    image.paste(pale_layer, (0, top), pale_layer)
+    if style.layout != "full":
+        pale_layer = faded(pale, amount) if amount < 1 else pale
+        image.paste(pale_layer, (0, top), pale_layer)
     ink = ImageChops.multiply(full.getchannel("A"), spoken)
     image.paste(full, (0, top), ink.point(lambda level: round(level * amount)) if amount < 1 else ink)
 
@@ -1458,9 +1881,10 @@ def draw_captions(image, caption, age=1.0, span=None, marks=(), hook=False, open
     top = 0 if layer else centre - height // 2
     if style.caption_box:
         draw.rounded_rectangle((69, top, 1011, top + height), radius=19, fill=style.caption_box)
+    outline = (6, OUTLINE) if style.layout == "full" else (1, style.caption_text)
     for line_index, line in enumerate(contents):
         draw.text((W / 2, top + 21 + 83 * line_index), line,
-                  font=face, fill=style.caption_text, anchor="mt", stroke_width=1, stroke_fill=style.caption_text)
+                  font=face, fill=style.caption_text, anchor="mt", stroke_width=outline[0], stroke_fill=outline[1])
     if layer:
         layer = faded(layer, amount)
         image.paste(layer, (0, centre - height // 2 + round(14 * (1 - amount))), layer)
@@ -1486,19 +1910,83 @@ def quote_band(height):
     return band
 
 
-def draw_quote(image, line, age):
+QUOTE_ROWS = 4
+HOOK_SIZE = {"full": 124, "band": 124, "album": 108, "magazine": 108}
+PAGE_QUOTE_CENTRE = {"album": 1560, "magazine": 1500}
+
+
+def draw_full_quote(image, rows, size, block, age):
+    y = min(FULL_TEXT_CENTRE - block // 2, FULL_TEXT_FOOT - block)
+    for index, row in enumerate(rows):
+        shown = ease((age - 0.25 - 0.22 * index) / 0.42) if FX.get("text") else ease(age / QUOTE_IN)
+        if shown <= 0:
+            continue
+        ink = Image.new("RGBA", (W, size + 60), (0, 0, 0, 0))
+        outlined(ImageDraw.Draw(ink), W // 2, 24, row, size, style.text)
+        soft = ImageChops.offset(ink.getchannel("A"), 0, 4).filter(ImageFilter.GaussianBlur(7))
+        strip = Image.new("RGBA", ink.size, (10, 6, 2, 0))
+        strip.putalpha(soft.point(lambda level: round(level * 0.6)))
+        strip = Image.alpha_composite(strip, ink)
+        strip = faded(strip, shown) if shown < 1 else strip
+        image.paste(strip, (0, y - 24 + index * (size + 22) + round(30 * (1 - shown))), strip)
+
+
+def draw_band_quote(image, rows, size, block, age):
+    y = BAND_QUOTE_CENTRE - block // 2
+    for index, row in enumerate(rows):
+        shown = ease((age - 0.1 - 0.22 * index) / 0.42) if FX.get("text") else ease(age / QUOTE_IN)
+        if shown <= 0:
+            continue
+        ink = Image.new("RGBA", (W, size + 60), (0, 0, 0, 0))
+        ImageDraw.Draw(ink).text((W // 2, 24), row, font=font(size), fill="#ffffff", anchor="mt",
+                                 stroke_width=2, stroke_fill=(20, 14, 8))
+        soft = ImageChops.offset(ink.getchannel("A"), 0, 5).filter(ImageFilter.GaussianBlur(8))
+        strip = Image.new("RGBA", ink.size, (6, 4, 2, 0))
+        strip.putalpha(soft.point(lambda level: round(level * 0.75)))
+        strip = Image.alpha_composite(strip, ink)
+        strip = faded(strip, shown) if shown < 1 else strip
+        image.paste(strip, (0, y - 24 + index * (size + 22) + round(30 * (1 - shown))), strip)
+
+
+def draw_page_quote(image, rows, size, block, age):
+    y = PAGE_QUOTE_CENTRE[style.layout] - block // 2
+    for index, row in enumerate(rows):
+        shown = ease((age - 0.1 - 0.22 * index) / 0.42) if FX.get("text") else ease(age / QUOTE_IN)
+        if shown <= 0:
+            continue
+        strip = Image.new("RGBA", (W, size + 60), (0, 0, 0, 0))
+        ImageDraw.Draw(strip).text((W // 2, 24), row, font=font(size), fill=style.text, anchor="mt")
+        strip = faded(strip, shown) if shown < 1 else strip
+        image.paste(strip, (0, y - 24 + index * (size + 22) + round(30 * (1 - shown))), strip)
+
+
+def draw_quote(image, line, age, hook=False):
     """A quote printed big while it is spoken. The picture stays bright: the main picture is what keeps the
     viewer (owner, 17/11/2026), so only the foot of the picture gets a soft dark band, the words stand on it
     between two short red rules, and the scene's headline waits (QUOTE_ON) so that nothing is drawn twice."""
     top, height = photo_box()
+    if hook and FX.get("text"):
+        age = max(age, 3.0)
     amount = ease(age / QUOTE_IN) if age < QUOTE_IN else 1.0
     if amount <= 0:
         return
     # break where the captions break (after a comma, between phrases), each piece on its own line if it fits
     pieces = [row for chunk in caption_chunks(line) for row in chunk.splitlines()]
-    words, size = fit("\n".join(pieces), 920, 92, max(len(pieces), 2), smallest=52)
+    joined = "\n".join(pieces) if len(pieces) <= QUOTE_ROWS else "".join(pieces)
+    if style.layout in ("full", "band", "album", "magazine"):
+        largest = HOOK_SIZE[style.layout] if hook and FX.get("text") else (96 if style.layout in ("full", "band") else 84)
+        words, size = fit("".join(pieces), 960, largest, QUOTE_ROWS, smallest=52)
+    else:
+        words, size = fit(joined, 920, 104 if hook and FX.get("text") else 92, min(QUOTE_ROWS, max(len(pieces), 2)),
+                          smallest=52)
     rows = words.splitlines()
     block = block_height(words, size, 22)
+    if style.layout == "full":
+        return draw_full_quote(image, rows, size, block, age)
+    if style.layout == "band":
+        return draw_band_quote(image, rows, size, block, age)
+    if style.layout in ("album", "magazine"):
+        return draw_page_quote(image, rows, size, block, age)
     band_height = min(height, block + 330)
     band = quote_band(band_height)
     band = faded(band, amount) if amount < 1 else band
@@ -1654,7 +2142,7 @@ def encode(beats, release, photos, demo, intervals, captions, wav, out):
     QUOTE_ON = ""
     scenes[0].__dict__.pop("quiet_until", None)   # the cover must not hold back the first scene's text
     if quotes[0] and style.layout != "gallery":
-        draw_quote(cover, quotes[0][0], 1.0)
+        draw_quote(cover, quotes[0][0], 1.0, hook=True)
     else:   # ("gallery": the hook line runs down the side as captions do, larger)
         draw_captions(cover, captions[0].text, hook=bool(quotes[0]))
     cover.save(out / "cover.jpg", quality=92)
@@ -1683,7 +2171,7 @@ def encode(beats, release, photos, demo, intervals, captions, wav, out):
                     frame = frame_at(scenes, number, moment)
                     QUOTE_ON = ""
                     if quotes[shown] and style.layout != "gallery":
-                        draw_quote(frame, quotes[shown][0], moment - quotes[shown][1])
+                        draw_quote(frame, quotes[shown][0], moment - quotes[shown][1], hook=quotes[shown][1] <= 0.0)
                     else:
                         draw_captions(frame, captions[shown].text, moment - captions[shown].start,
                                       captions[shown].end - captions[shown].start,
@@ -1704,22 +2192,26 @@ def stills(beats, release, photos, out):
     global QUOTE_ON
     grain = Grain() if style.grain else None
     tiles = []
-    for index, beat in enumerate(beats):
-        scene = Scene(index, beat, release, photos.get(index), False, 0.0, 10.0)   # a 10-second scene
-        count = max(1, len(scene.photos))
-        for number in range(count):
-            QUOTE_ON = beat.lines[0] if 0 in beat.quotes and number == 0 else ""
-            frame = scene.render(10 * (number + 0.5) / count)
-            QUOTE_ON = ""
-            if 0 in beat.quotes and number == 0 and style.layout != "gallery":
-                draw_quote(frame, beat.lines[0], 1.0)
-            else:
-                draw_captions(frame, caption_chunks(beat.lines[0])[0], hook=0 in beat.quotes)
-            if grain:
-                frame = grain.apply(frame, index * 10 + number)
-            name = f"scene-{index + 1:02}" + (f"-{number + 1}" if count > 1 else "")
-            frame.save(out / f"{name}.jpg", quality=88)
-            tiles.append(frame.resize((405, 720), Image.Resampling.BICUBIC))
+    CLIP_WARN[0] = False
+    try:
+        for index, beat in enumerate(beats):
+            scene = Scene(index, beat, release, photos.get(index), False, 0.0, 10.0)   # a 10-second scene
+            count = max(1, len(scene.photos))
+            for number in range(count):
+                QUOTE_ON = beat.lines[0] if 0 in beat.quotes and number == 0 else ""
+                frame = scene.render(10 * (number + 0.5) / count)
+                QUOTE_ON = ""
+                if 0 in beat.quotes and number == 0 and style.layout != "gallery":
+                    draw_quote(frame, beat.lines[0], 1.0, hook=index == 0)
+                else:
+                    draw_captions(frame, caption_chunks(beat.lines[0])[0], hook=0 in beat.quotes)
+                if grain:
+                    frame = grain.apply(frame, index * 10 + number)
+                name = f"scene-{index + 1:02}" + (f"-{number + 1}" if count > 1 else "")
+                frame.save(out / f"{name}.jpg", quality=88)
+                tiles.append(frame.resize((405, 720), Image.Resampling.BICUBIC))
+    finally:
+        CLIP_WARN[0] = True
     columns = min(5, len(tiles))
     rows = math.ceil(len(tiles) / columns)
     sheet = Image.new("RGB", (columns * 415 + 10, rows * 730 + 10), "#000000")

@@ -58,6 +58,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import sys
 import threading
 import time
@@ -779,18 +780,31 @@ def music_find(query, k, out):
 
 
 REPO = Path(__file__).resolve().parent.parent
+CLIP_SUFFIXES = (".mp4", ".mov", ".m4v", ".webm")
 
 
 def file_find(path, k, out):
-    """One picture kept in the repository under stories/media/."""
+    """One picture or short clip kept in the repository under stories/media/."""
     source = (REPO / path).resolve()
-    if not str(source).startswith(str((REPO / "stories" / "media").resolve()) + "/") or not source.is_file():
+    media_root = (REPO / "stories" / "media").resolve()
+    if not source.is_relative_to(media_root) or not source.is_file():
         raise ValueError(f"file: must name a picture under stories/media/, got {path!r}")
+    if source.suffix.lower() in CLIP_SUFFIXES:
+        from .clips import probe, still
+        width, height, seconds = probe(source)
+        shutil.copyfile(source, out / f"{k}-1{source.suffix.lower()}")
+        still(source, seconds / 2, out / f"{k}-1.jpg")
+        return [{"title": source.name, "page": "", "width": width, "height": height, "license": "",
+                 "license_url": "", "artist": "元動画", "description": f"clip from the source video: {path}",
+                 "file": f"{k}-1.jpg", "clip": f"{k}-1{source.suffix.lower()}", "seconds": round(seconds, 2)}]
     with Image.open(source) as original:
         picture = original.convert("RGB")
     picture.thumbnail((LARGEST, LARGEST))
+    credit = source.with_suffix(".credit.txt")
+    artist = credit.read_text(encoding="utf-8").strip().splitlines()[0] if credit.is_file() else "元動画"
     entry = {"title": source.name, "page": "", "width": picture.width, "height": picture.height, "license": "",
-             "license_url": "", "artist": "元動画", "description": f"from the source video: {path}",
+             "license_url": "", "artist": artist, "description": f"from the source video: {path}" if not credit.is_file()
+             else f"composed from other pictures: {path}",
              "file": f"{k}-1.jpg"}
     picture.save(out / entry["file"], quality=93)
     return [entry]

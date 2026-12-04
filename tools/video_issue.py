@@ -52,27 +52,30 @@ NEWS, REMIX = "maihaianh2911-bit/japan-news-video-factory", "maihaianh2911-bit/j
 # (docs/KENH-NHAT.md; CLAUDE.md, "The 14 channels after 4/12/2026"). Channels 6 and 8–14 changed their format that day,
 # and 10–14 their name: the issues opened before keep their old titles and labels.
 CHANNELS = {
-    1: ("Hoàng gia Nhật", NEWS, "b60205", "Hoàng gia Nhật: các Thiên hoàng đời trước, Shōwa và thời chiến trước hết"),
-    7: ("Hoàng gia 2", NEWS, "0e8a16", "Hoàng gia Nhật: gia đình Reiwa (Masako, Aiko) bị chê trách và câu trả lời thật"),
-    13: ("Hoàng gia 3", NEWS, "d11f1f", "Hoàng gia Nhật: người đã rời hoàng gia, N năm sau giờ ra sao"),
-    14: ("Hoàng gia 4", NEWS, "4b0082", "Hoàng gia Nhật: 皇室の…3選, luật lệ và chuyện ít người biết"),
-    3: ("Người nổi tiếng A", NEWS, "e99695", "Ngôi sao: sao mất N năm, gia đình còn sống giờ ra sao"),
-    4: ("Người nổi tiếng B", NEWS, "f9d0c4", "Ngôi sao: một khoảnh khắc cảm động của danh hài, ông lớn truyền hình"),
-    10: ("Người nổi tiếng C", NEWS, "0052cc", "Ngôi sao: sao, vận động viên còn sống, N năm sau biến cố giờ ra sao"),
-    11: ("Người nổi tiếng D", NEWS, "5319e7", "Ngôi sao: …な芸能人3人, 3 nghệ sĩ chung một điểm"),
-    5: ("Lịch sử A", NEWS, "8b4513", "Lịch sử: trận đánh 'làm thế nào', chỉ tên lớn, khung jidai"),
-    6: ("Lịch sử B", NEWS, "c5a572", "Lịch sử: chuyện thật thời chiến và sau chiến tranh của lính, dân thường"),
-    8: ("Lịch sử C", NEWS, "3a3a3a", "Lịch sử: số phận bi thảm của một người, không máu me"),
-    9: ("Lịch sử D", NEWS, "fbca04", "Lịch sử: 日本に実在した…3選, điều có thật ít người biết, khung showa"),
-    2: ("Hoàng gia Anh", REMIX, "1d76db", "Hoàng gia Anh (k10): Elizabeth II và thế hệ của bà"),
-    12: ("Hoàng gia Anh 2", REMIX, "006b75", "Hoàng gia Anh (k10): Diana và hai con, tới William, Catherine và các cháu"),
+    1: ("Hoàng gia Nhật", NEWS, "b60205", "Hoàng gia Nhật: Chiêu Hòa, Heisei và các đời trước — khí phách và giai thoại"),
+    7: ("Hoàng gia 2", NEWS, "0e8a16", "Hoàng gia Nhật: hậu trường cung đình, đối lập và màn giải vây (皇室秘話)"),
+    13: ("Hoàng gia 3", NEWS, "d11f1f", "Hoàng gia Nhật: gia đình Thiên hoàng Reiwa — 神対応 và tình cảm ấm áp"),
+    14: ("Hoàng gia 4", NEWS, "4b0082", "Đang tạm dừng chờ gán chủ đề mới (đã bỏ 皇室の…3選 từ 4/12/2026)"),
+    3: ("Người nổi tiếng A", NEWS, "e99695", "Ngôi sao giải trí: gia đình sao đã mất & sao còn sống vượt biến cố (家族の物語 / あの人の今)"),
+    4: ("Người nổi tiếng B", NEWS, "f9d0c4", "Ngôi sao: khoảnh khắc cảm động / 神対応 từ radar YouTube 2 tuần gần nhất (人物伝)"),
+    10: ("Người nổi tiếng C", NEWS, "0052cc", "Bóng chày & thể thao Nhật: 1 trận / 1 khoảnh khắc từ radar YouTube 2 tuần (球界秘話 / 伝説の瞬間)"),
+    11: ("Người nổi tiếng D", NEWS, "5319e7", "Đang tạm dừng chờ gán chủ đề mới (đã bỏ …な芸能人3人 từ 4/12/2026)"),
+    5: ("Lịch sử A", NEWS, "8b4513", "Lịch sử: giai thoại đấu trí / đối đáp chúa công & võ tướng, khung sengoku tràn viền"),
+    6: ("Lịch sử B", NEWS, "c5a572", "Ký ức đời thường thời Shōwa (今ならありえない昭和の〇〇4選, tranh AI hoài niệm khung dagashi)"),
+    8: ("Lịch sử C", NEWS, "3a3a3a", "Hồ sơ khoa học · kỹ thuật · khảo cổ & bí ẩn chưa giải mã (深淵のアーカイブ: …3選 & 1 chủ đề sâu, khung shinen)"),
+    9: ("Lịch sử D", NEWS, "fbca04", "Lịch sử: sự thật ẩn giấu / làng biến mất / cấm địa có thật ở Nhật …3選, khung showa"),
+    2: ("Hoàng gia Anh", REMIX, "1d76db", "Hoàng gia Anh (k10): 神対応, hóm hỉnh kiểu Anh & tình cảm gia đình ấm áp (英国王室の物語)"),
+    12: ("Hoàng gia Anh 2", REMIX, "006b75", "Hoàng gia Anh (k10): sóng gió cung đình, đối đầu スカッと & bí mật hậu trường (英国王室秘話)"),
 }
 # The seal (kicker) of a story and the channels it is the seal of (CLAUDE.md of japan-news-video-factory, the table of
 # "The rules of each kind of video"); the list frame showa (no seal) is channels 9, 11 and 14's; a k10 story is
 # channel 2's or 12's. A story whose issue is of another channel was opened under the wrong number.
-SEALS = {"皇室の物語": {1}, "皇室の話題": {1}, "皇室秘話": {7}, "皇室を離れて": {13}, "夫婦の物語": {3}, "家族の物語": {3},
-         "昭和のスター": {3}, "人物伝": {4}, "あの人の今": {10}, "戦国の物語": {5}, "江戸の物語": {5}, "戦争の記憶": {6},
-         "悲運の人": {8}}
+SEALS = {"皇室の物語": {1}, "皇室の話題": {1}, "皇室秘話": {7}, "令和の皇室": {13}, "皇室の絆": {13}, "皇室を離れて": {13},
+         "夫婦の物語": {3}, "家族の物語": {3}, "昭和のスター": {3}, "あの人の今": {3}, "人物伝": {4},
+         "球界秘話": {10}, "伝説の瞬間": {10}, "戦国の物語": {5},
+         "江戸の物語": {5}, "明治の物語": {5}, "幕末の物語": {5}, "平安の物語": {5}, "鎌倉の物語": {5}, "日本の歴史": {5},
+         "戦争の記憶": {6}, "英国王室の物語": {2}, "英国王室の神対応": {2}, "英国王室秘話": {12}}
+REMIX_SEAL_SPLIT = "2026-12-05"
 FRAMES = {"showa": {9, 11, 14}}
 ENGINES = {"k10": {2, 12}}
 # Channels that share one look (2 and 12: the same engine channel, frame, voice and music; 9, 11 and 14: the list
@@ -164,6 +167,8 @@ def alike(story, name, number):
     dated = re.search(r"\d{4}-\d{2}-\d{2}", name)
     if dated and dated[0] < SPLIT:   # made before the formats were split: its channel made every such story then
         return [], []
+    if number in (2, 12) and isinstance(story.get("kicker"), str) and story.get("kicker") in SEALS:
+        return [], []   # from 5/12/2026 channels 2 and 12 carry distinct seals (英国王室の物語 vs 英国王室秘話)
     group = next((words for key, value, words in ALIKE if story.get(key) == value and number in words), None)
     if not group:
         return [], []
@@ -236,6 +241,12 @@ def look(path):
         if isinstance(value, str) and value in table and number not in table[value]:
             channels = ", ".join(f"{n}. {CHANNELS[n][0]}" for n in sorted(table[value]))
             hard.append((f"its {what} {value} is that of {channels}", f"{viet} {value} là của kênh {channels}"))
+    dated = re.search(r"\d{4}-\d{2}-\d{2}", path.stem)
+    if number == 2 and (not dated or dated[0] >= REMIX_SEAL_SPLIT) and not story.get("trial"):
+        allowed = sorted(k for k, group in SEALS.items() if 2 in group)
+        if not (isinstance(seal, str) and seal in SEALS and 2 in SEALS[seal]):
+            hard.append((f'channel 2 requires "kicker" in {" / ".join(allowed)} (got {seal!r})',
+                         f'kênh 2 bắt buộc gắn con dấu {" / ".join(allowed)} (hiện là {seal!r})'))
     listed = table_channel(path.stem)
     if listed is not None and listed != number:
         hard.append((f"DA-LAM.md lists it in the table of channel {listed}",

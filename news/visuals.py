@@ -35,6 +35,9 @@ class Photo:
     name: str = ""                            # "gallery" frame: the name of what the picture shows, on its card
     note: str = ""                            # "gallery" frame: who made it, when, where (small, under the name)
     side: str = ""                            # "gallery" frame: the side its text runs down, "left" or "right"; "" = the calmer one
+    clip: object = None                       # a news.clips.Clip: a moving picture (image is its first frame)
+    tone: str = "color"                       # the tone given to each frame of a clip ("sepia", "mono")
+    source: tuple = ()                        # the size of the file when "fx": enhance enlarged it (news/enhance.py)
 
     def credit(self):
         record = {key: getattr(self, key)

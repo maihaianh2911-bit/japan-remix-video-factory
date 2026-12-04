@@ -20,27 +20,29 @@ from PIL import Image, ImageOps
 
 from . import channels
 from .captions import caption_path, check as check_caption
+from .clips import Clip
 from .edits import cut_problems, move_problems
 from .sources import Release
 from .story import Beat
 from .visuals import Photo
 
 STORY_KEYS = {"stage", "title", "date", "source", "source_url", "searches", "scenes", "issue", "style", "kicker",
-              "music", "pace", "fx", "channel", "trial", "review", "voice", "audio"}
+              "masthead", "music", "pace", "fx", "channel", "trial", "review", "voice", "audio"}
 REVIEW = re.compile(r"^([0-9]+)/([0-9]+)$")   # "review": "<pictures that passed>/<pictures>" (tools/review_picks.py)
-HOOK_LIMIT = 55   # the hook line is said in about 5 seconds: 45-50 characters at speed 1.2; warned above this
+HOOK_LIMIT = 56   # common rule 12b: 4 rows at most on screen (56 characters)
 # Pictures a scene (owner, 19/11/2026: "nếu nội dung quá 6s thì phải tìm 2 ảnh, dưới 6s thì 1 ảnh cũng đc, tự do"):
 # a scene whose words last over TWO_FROM seconds has at least two pictures. Before the voice is made the length
 # is estimated: about SPOKEN written characters a second at speed 1.2, pauses included (CLAUDE.md, "Length").
 TWO_FROM, SPOKEN = 6.0, 6.4
-STYLES = ("news", "paper", "story", "gallery")
+STYLES = ("news", "paper", "story", "gallery", "full", "album", "magazine", "band")
 SCENE_KEYS = {"label", "headline", "lines", "value", "evidence", "photo", "cut", "why", "era"}
 LINE_KEYS = {"text", "say", "quote"}
-PHOTO_KEYS = {"pick", "focus", "fit", "move", "tone", "depth", "name", "note", "side"}
+PHOTO_KEYS = {"pick", "focus", "fit", "move", "tone", "depth", "name", "note", "side", "start", "seconds", "enhance"}
 # The "gallery" frame (the other frames do not use them): "name", "note": what the picture shows and who made it,
 # when, where, written down the edge of the frame; "side": the side of the picture the text runs down, "left" or
 # "right" (without it the machine takes the side with less to see)
-FX_KEYS = {"motion", "depth", "text", "face"}
+CORE_FX_KEYS = ("motion", "depth", "text", "face")
+FX_KEYS = {"motion", "depth", "text", "face", "enhance", "gentle"}
 TONES = ("sepia", "mono", "color")
 MUSIC_KEYS = {"pick", "volume", "start", "file", "title", "creator", "license", "page"}
 ROOT = Path(__file__).resolve().parent.parent   # the repository: "music": {"file": "music/<name>.mp3"} is read from it
@@ -178,6 +180,12 @@ def check_photo(photo, where, searches):
         problems.append(f'{where}: "fit" must be "cover" or "contain", got {photo["fit"]!r}')
     if "depth" in photo and not isinstance(photo["depth"], bool):
         problems.append(f'{where}: "depth" must be true or false (false: a flat picture such as a document), got {photo["depth"]!r}')
+    if "enhance" in photo and not isinstance(photo["enhance"], bool):
+        problems.append(f'{where}: "enhance" must be true or false, got {photo["enhance"]!r}')
+    for key, most in (("start", 600), ("seconds", 20)):
+        if key in photo and (not isinstance(photo[key], (int, float)) or isinstance(photo[key], bool)
+                             or not 0 <= photo[key] <= most or (key == "seconds" and photo[key] < 1)):
+            problems.append(f'{where}: "{key}" must be a number of seconds (of a clip), got {photo[key]!r}')
     if "tone" in photo and photo["tone"] not in TONES:
         problems.append(f'{where}: "tone" must be one of {", ".join(TONES)}, got {photo["tone"]!r}')
     for key in ("name", "note"):
@@ -253,6 +261,9 @@ def validate(data, name=None):
     problems += text_problem(data.get("source"), '"source"', required=False)
     problems += text_problem(data.get("source_url"), '"source_url"', required=False)
     problems += text_problem(data.get("kicker"), '"kicker"', required=False)
+    problems += text_problem(data.get("masthead"), '"masthead"', required=False)
+    if isinstance(data.get("masthead"), str) and len(data["masthead"]) > 12:
+        problems.append(f'"masthead": 12 characters at most, got {len(data["masthead"])}')
     if data.get("style", "news") not in STYLES:
         problems.append(f'"style" must be one of {", ".join(STYLES)}, got {data.get("style")!r}')
     searches = data.get("searches", [])
@@ -426,11 +437,15 @@ def edit_warnings(data, sample=False):
     if not channel or channel.get("edit") != "tin-nhat" or not data.get("scenes"):
         return []
     found, scenes = [], data["scenes"]
-    if data.get("style") != "story":
+    allowed_styles = ("story", "full", "album", "magazine", "band") if data.get("channel") == "k10" else ("story",)
+    if data.get("style") not in allowed_styles:
         found.append(f'"style" is {data.get("style")!r}: the edit uses the "story" frame')
-    if off := [key for key in sorted(FX_KEYS) if not (data.get("fx") or {}).get(key)]:
+    if off := [key for key in sorted(CORE_FX_KEYS) if not (data.get("fx") or {}).get(key)]:
         found.append(f'picture effects off: {", ".join(off)} (the edit has "fx" with all four on)')
-    if (data.get("pace") or {}) != channel["defaults"].get("pace"):
+    allowed_paces = [channel["defaults"].get("pace")]
+    if data.get("channel") == "k10":
+        allowed_paces.append({"speed": 1.25, "line_pause": 0.05, "scene_pause": 0.15})
+    if (data.get("pace") or {}) not in allowed_paces:
         found.append(f'"pace" is {data.get("pace")!r}, not the channel\'s {channel["defaults"].get("pace")!r} (read fast, '
                      "like the source video)")
     first = scenes[0].get("lines") or [""]
@@ -550,7 +565,8 @@ def load_story(path, pictures=None):
                       data.get("source", ""), (), data.get("style", "news"), data.get("kicker", ""), music,
                       float(pace.get("speed", 0.96)), float(pace.get("line_pause", 0.0)),
                       float(pace.get("scene_pause", 0.0)), data.get("fx"),
-                      voice_of(data, channel), channel["id"], bool(data.get("trial")), data.get("audio"))
+                      voice_of(data, channel), channel["id"], bool(data.get("trial")), data.get("audio"),
+                      data.get("masthead", ""))
     report_without_picture(data)
     beats, photos = [], {}
     for index, scene in enumerate(data["scenes"]):
@@ -570,13 +586,30 @@ def load_story(path, pictures=None):
             photos[index] = []
             for pick in picks:
                 entry = found[pick["pick"]]
+                tone = pick.get("tone", "color")
+                if entry.get("clip"):
+                    clip = Clip(Path(pictures) / entry["clip"], pick.get("start", 0.0))
+                    image = toned(clip.at(0.0).copy(), tone)
+                    photos[index].append(Photo(image, entry["page"], entry["title"].removeprefix("File:"),
+                                               entry.get("artist") or "Wikimedia Commons", entry.get("license", ""),
+                                               entry.get("license_url", ""), tuple(pick.get("focus", (0.5, 0.5))),
+                                               pick.get("fit", "cover"), pick.get("move", ""), False,
+                                               pick.get("name", ""), pick.get("note", ""), pick.get("side", ""),
+                                               clip=clip, tone=tone))
+                    continue
                 with Image.open(Path(pictures) / entry["file"]) as original:
-                    image = toned(ImageOps.exif_transpose(original).convert("RGB"), pick.get("tone", "color"))
+                    image = ImageOps.exif_transpose(original).convert("RGB")
+                source = ()
+                if (data.get("fx") or {}).get("enhance") and pick.get("enhance", True):
+                    from .enhance import enhanced
+                    source, image = image.size, enhanced(image)
+                image = toned(image, tone)
                 photos[index].append(Photo(image, entry["page"], entry["title"].removeprefix("File:"),
                                            entry.get("artist") or "Wikimedia Commons", entry.get("license", ""),
                                            entry.get("license_url", ""), tuple(pick.get("focus", (0.5, 0.5))),
                                            pick.get("fit", "cover"), pick.get("move", ""), pick.get("depth", True),
-                                           pick.get("name", ""), pick.get("note", ""), pick.get("side", "")))
+                                           pick.get("name", ""), pick.get("note", ""), pick.get("side", ""),
+                                           tone=tone, source=source))
     return release, beats, photos
 
 

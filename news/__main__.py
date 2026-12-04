@@ -14,6 +14,7 @@ from pathlib import Path
 import tempfile
 import wave
 
+from .clips import close_all as close_clips
 from .custom import StoryError, load_story, read, report_edit
 from .render import encode, stills, use_fx, use_style, write_subtitles
 from .story import voice_credit
@@ -60,7 +61,10 @@ def main():
     use_fx(release.fx)
     if args.stills:
         args.stills.mkdir(parents=True, exist_ok=True)
-        stills(beats, release, scene_photos, args.stills)
+        try:
+            stills(beats, release, scene_photos, args.stills)
+        finally:
+            close_clips()
         return
     script = "\n\n".join("\n".join(beat.lines) for beat in beats) + "\n"
     print(f"{release.channel} | {release.title} | {voice_credit(release)}/{release.voice[1]}")
@@ -86,7 +90,10 @@ def main():
         with wave.open(str(wav)) as voice:
             if voice.getnframes() == 0:
                 raise RuntimeError("No voice audio produced")
-        encode(beats, release, scene_photos, False, intervals, captions, wav, args.out)
+        try:
+            encode(beats, release, scene_photos, False, intervals, captions, wav, args.out)
+        finally:
+            close_clips()
     write_subtitles(captions, args.out / "subtitles.srt")
     (args.out / "script-ja.txt").write_text(script, encoding="utf-8")
     report = {
