@@ -112,7 +112,38 @@ colourised copy too (`web:… colorized`, `カラー化`) and prefer it when it 
 (Before 29/11/2026 the one exception was the videos that explain a style of art, owner 26/11/2026: "Cho phép m dùng
 ảnh AI", then "Ảnh AI tìm kiếm thôi, k tạo".)
 
-## The 14 channels after 30/11/2026 — the four this repo makes (start here)
+## The 14 channels after 4/12/2026: 4 topics, 4 chats — the two this repo makes (start here)
+On 4/12/2026 the owner had the TikTok numbers of all 14 accounts reviewed, then put the 14 channels on four topics, one
+format a channel ("ko, 4 nội dung cho đủ 14 kênh, dĩ nhiên là làm mỗi kênh 1 dạng nội dung, nghiên cứu xem"), with one
+chat a topic instead of one a channel, and said "bây giờ m chỉnh sửa lại 2 repo trên github đi, như những gì m vừa
+nói". The whole table, the evidence and the four chats are the section "The 14 channels after 4/12/2026" of
+`japan-news-video-factory`'s `CLAUDE.md`, and the numbers of every account are in `docs/KENH-NHAT.md` of
+`maihaianh2911-bit/japan-video-factory`. **This section wins over every older line of this file about which channel
+makes what.** This repo makes the British royal family, in **one chat, "Hoàng gia Anh"**, opened anew every day:
+
+| # | Channel (issue label) | The one format of the channel | Its rules | State on 4/12/2026 | Evidence (TikTok views, 4/12/2026) |
+| --- | --- | --- | --- | --- | --- |
+| 2 | Hoàng gia Anh | **Elizabeth II and her generation** (Philip, Margaret, her parents George VI and the Queen Mother) | "The rules and risks of the channel" below (the five points; Elizabeth at the centre) | runs | 101K Philip and Elizabeth; 4,871 Margaret (posted on account 12); 993, 871, 673, 632; Diana and the Queen Mother in the Blitz 169–399 |
+| 12 | Hoàng gia Anh 2 | **Diana and her two sons, through to William, Catherine and their children** | none of its own yet: the iron rules, the rule changes and the edit of k10; its writing is set by a trial script the owner approves | **new** (health stopped) | own: none of this kind yet (the two Diana videos of channel 2 were an interview and a minefield, not love or family); market: Japanese shorts of 510K–1.4M on Diana, William and Catherine (read in search results, not opened) |
+
+- **The two never tell the same story**: Elizabeth's own life and her generation to 2; Diana, her sons and the Wales
+  family today to 12. A story with both (Diana's wedding seen by the Queen) goes where its main person is. Read both
+  tables of `DA-LAM.md` before writing.
+- **How a channel-12 video is made**: as a k10 video (`AGENT_REMIX.md`, the find and render workflow, the k10 frame,
+  voice, flute and loudness): the story is `stories/k10-<date>-<name>.json` with `"channel": "k10"` (the engine's
+  British-royal settings; no second channel file), its `"issue"` the channel-12 issue opened with
+  `python tools/video_issue.py 12 …` (title `[12. Hoàng gia Anh 2] …`, labels `remix`, `k10`, `remix-plan` like channel
+  2), and its line in the table "Kênh 12" of `DA-LAM.md`. The list `renders/kenh-10.md` shows the videos of both.
+  Rumours of the Wales family (the tabloid Camilla feuds, Catherine's illness) are told as told and corrected in the
+  caption's ※ note, as k10 does; living children are never the target of a rumour.
+- **Channels 10 and 11 left this repo**: they are famous-people channels of `japan-news-video-factory` now (Người nổi
+  tiếng C and D). **Stopped on 4/12/2026** (kept as a record, no video unless the owner brings one back): sports news
+  and society news (`tin-tuc/`), health (`health-sign5/`), and the psychology videos of channel 14 drawn in
+  `doodle/remotion`. Their publish scripts check channels 10, 11 and 12 by their old titles and refuse the new ones on
+  purpose.
+- The bullets of the 30/11 section below about issues, pushes, setup, find folders and lengths still hold.
+
+## The 14 channels after 30/11/2026 (its table replaced on 4/12/2026 by the section above; its bullets still hold)
 The owner went through every channel on 30/11/2026 and opens **one chat for each channel**. A chat reads the iron
 rules and the rule changes above, then **its own channel's rules only**. The whole list of the 14 channels is the
 first section of `docs/KENH-NHAT.md` in `maihaianh2911-bit/japan-video-factory`; ten of them are made in
@@ -333,6 +364,8 @@ iron rule 1). A new look is a change of the channel file and of the frame code, 
   **Channel 2 is the British royal family only** (owner, 02/12/2026, when Claude proposed a script on Grace Kelly and
   the Prince of Monaco: "cái gì v, đang làm hoàng gia anh cơ mà"): no Monaco, no other country's royals, no old
   Chinese dynasty, whatever the channel's older name 世界の王室 or older lines here say.
+  **Since 4/12/2026 a second British-royal channel, 12 (Hoàng gia Anh 2), tells Diana, her sons and the Wales family
+  today** (section "The 14 channels after 4/12/2026"); channel 2 keeps Elizabeth II and her generation, as below.
   **Elizabeth II at the centre** (owner, 02/12/2026, after a script on Charles and his mother was judged "k hay" and one on
   Harry and Diana's forget-me-nots was set aside: "làm về nữ hoàng elizabet đi, ng nhật chỉ quen bà này thôi"): every
   story is one of Elizabeth II's own life (her love, her family, her losses), she is the name in the hook and the face
@@ -794,7 +827,9 @@ centipedes: "dựng lại nội dung này bằng tiếng nhật đc ko ?", then 
 words as the remix rules ask, cut to the length, its Vietnamese parts changed for Japan (`doodle/README.md`). An animal
 video is not the nostalgia B of the plan: which channel it is for is open.
 
-## The health channel (`health-sign5/`): a Remotion project of 27/11/2026, a channel since 30/11/2026
+## The health channel (`health-sign5/`): a Remotion project of 27/11/2026 — STOPPED 4/12/2026 (was channel 12)
+**Stopped on 4/12/2026** (its three videos drew 41–98 views on an account where British-royal videos had drawn 795
+and 4,871): channel 12 is Hoàng gia Anh 2 now. What follows is the record.
 **Its rules of 30/11/2026 are the first section of `health-sign5/README.md`** and win over this section, which tells
 how the 20-second sample was made.
 Owner, 27/11/2026: asked for a new Remotion project in `health-sign5/` for a Japanese health TikTok channel in the
@@ -823,7 +858,9 @@ before a second one.** Its pictures came from the search-only story `stories/k10
 voice is 青山龍星 made with `python -m doodle.voice`, the sound with `python -m doodle.sound`. Open points: the owner
 has not judged the video yet, no channel, no issue, the small sounds were never heard by Claude.
 
-## The news trial (`tin-tuc/`): a Remotion project of 28/11/2026, not a channel yet
+## The news trial (`tin-tuc/`): a Remotion project of 28/11/2026 — STOPPED 4/12/2026 (was channels 10 and 11)
+**Stopped on 4/12/2026** (sports news 290–780 views; society news 10–980, two videos of 3,106 and 2,490): channels 10
+and 11 are famous-people channels of `japan-news-video-factory` now. What follows is the record.
 Owner, 28/11/2026: sent a Vietnamese TikTok news video (cream paper, a square card with a thick black border, big
 counting numbers, black-and-red VS bars, a "TIN NÓNG" window, red stamps, a stick figure, karaoke subtitles with red
 keywords) and asked if it can be made for Japan; then "không cần dùng chung loại kịch bản, chỉ cần là dạng tin tức",

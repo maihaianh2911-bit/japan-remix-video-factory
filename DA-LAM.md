@@ -28,6 +28,15 @@ Cùng một người thì được làm tiếp, cùng một chuyện thì không
 | 02/12/2026 | 妹の恋と女王 エリザベス女王とマーガレット王女 | Nữ hoàng bị nói 50 năm là chia cắt mối tình của em gái Margaret; hồ sơ mật cho thấy bà không muốn cản (kể lại chuyện 24/11 theo góc Nữ hoàng, chủ kênh bảo thử lại, có ảnh cắt từ video nguồn) | `k10-2026-12-02-margaret-sisters` |
 | 03/12/2026 | 18歳の誕生日の子犬 エリザベス女王とコーギー | Nữ hoàng sống cùng corgi 78 năm từ chú chó cha tặng năm 18 tuổi; ngày quan tài bà về Windsor, hai chú corgi đứng đợi | `k10-2026-12-03-corgi` |
 
+## Kênh 12 — Hoàng gia Anh 2 (từ 4/12/2026: Diana, hai con, gia đình William)
+
+Bảng trên là kênh 2 (Elizabeth và thế hệ của bà). Chuyện đã có ở bảng nào thì không làm ở kênh kia.
+
+| Ngày | Chuyện (tiếng Nhật) | Ý chính | Tên kịch bản |
+| --- | --- | --- | --- |
+
+_Chưa có video nào._
+
 Bản thử, không tính là video: `k10-2026-11-25-thu-giong-nu-himari`, `k10-2026-11-25-thu-giong-nu-no7` (thử giọng nữ, 25/11/2026).
 
 Bản thử dạng video giải thích một phong cách mỹ thuật (chưa có kênh, tạm để dưới tên kênh 10; không phải video kênh 10),

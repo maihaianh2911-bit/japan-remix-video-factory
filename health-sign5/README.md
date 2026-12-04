@@ -1,5 +1,8 @@
 # health-sign5 — video dọc 「〜のサイン5選」 (Remotion)
 
+**DỪNG từ 4/12/2026** (chủ kênh gom 14 kênh về 4 nội dung; 3 video sức khỏe được 41–98 view): kênh 12 nay là Hoàng
+gia Anh 2. Không dựng video sức khỏe nữa trừ khi chủ kênh bảo; file này giữ làm hồ sơ.
+
 Khuôn video TikTok cho kênh sức khỏe tiếng Nhật: ảnh thật phủ kín màn hình + chữ, huy hiệu, hộp giải thích dựng bằng code.
 Bản đang có: 20 giây đầu của 「睡眠不足のサイン5選」 (hook → tiêu đề → サイン1 → サイン2), 1080×1920, 30 fps, H.264 CRF 18.
 

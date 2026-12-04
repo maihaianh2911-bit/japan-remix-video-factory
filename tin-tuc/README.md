@@ -1,5 +1,8 @@
 # tin-tuc — kênh tin tức (bản thử 28/11/2026, Remotion)
 
+**DỪNG từ 4/12/2026** (chủ kênh gom 14 kênh về 4 nội dung): kênh 10 và 11 không còn làm tin tức, nay là kênh người nổi tiếng
+C và D của `japan-news-video-factory`. Không dựng video tin tức nữa trừ khi chủ kênh bảo; file này giữ làm hồ sơ.
+
 Chủ kênh gửi một video tin tức tiếng Việt (khung giấy kem, khung vuông viền đen, số to chạy, cột VS đỏ đen,
 cửa sổ "TIN NÓNG", tem đỏ, nhân vật que, phụ đề tô đỏ) và hỏi làm cho Nhật được không; rồi: "chỉ cần là dạng tin
 tức", kết hợp **ảnh thật** tìm bằng máy tìm ảnh của repo, **kênh mới, tên "tin tức"**, "làm thử đi".
