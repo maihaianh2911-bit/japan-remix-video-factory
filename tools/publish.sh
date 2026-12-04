@@ -79,6 +79,8 @@ from datetime import datetime, timezone
 status = {"stage": os.environ["STAGE"], "outcome": os.environ["OUTCOME"],
           "run_id": os.environ.get("GITHUB_RUN_ID", ""), "run_url": os.environ["RUN_URL"],
           "commit": os.environ["COMMIT"], "published_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+if os.environ.get("KENH", "").isdigit():   # the channel of the 14, from the issue's title (the workflow): its list page
+    status["kenh"] = int(os.environ["KENH"])
 open(sys.argv[1], "w", encoding="utf-8").write(json.dumps(status, indent=1) + "\n")
 PY
   channel_lists "$wt"

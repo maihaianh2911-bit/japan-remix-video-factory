@@ -372,19 +372,27 @@ def lists():
         folder("k8-2026-11-20-b", {"video.mp4": "v", "sources.json": '{"release": {"title": "題"}, "duration_seconds": 100, '
                                                                      '"trial": true}'})
         folder("k8-2026-11-18-c", {"find/index.json": "[]"})   # pictures found, no video yet: not listed
-        folder("k10-2026-11-19-d", {"video.mp4": "v"})
+        folder("k10-2026-11-19-d", {"video.mp4": "v"})          # made before 4/12/2026, no "kenh": channel 2's
+        folder("k10-2026-12-05-e", {"video.mp4": "v", "status.json": '{"kenh": 12}'})   # its issue "[12. …]"
+        folder("k10-2026-12-05-f", {"video.mp4": "v", "status.json": '{"kenh": 2}'})
         folder("mau-k8", {"video.mp4": "v"})                    # not a story of a channel: not listed
         (tree / "kenh-9.md").write_text("old", encoding="utf-8")
+        (tree / "kenh-10.md").write_text("the k10 page of before 4/12/2026", encoding="utf-8")
         result = subprocess.run([sys.executable, str(REPO / "tools" / "channel_lists.py"), str(tree),
                                  str(channels.FOLDER)], capture_output=True, text=True, check=True)
-        k8, k9, k10 = ((tree / f"kenh-{n}.md").read_text(encoding="utf-8") for n in (8, 9, 10))
+        k8, k9, k2, k12 = ((tree / f"kenh-{n}.md").read_text(encoding="utf-8") for n in (8, 9, 2, 12))
+        # the k10 videos stand on the pages of the 14 channels, never on "Kênh 10" (Người nổi tiếng C since 4/12/2026)
+        assert not (tree / "kenh-10.md").exists() and "removed kenh-10.md" in result.stdout, result.stdout
+        assert k2.startswith("# Kênh 2 · Hoàng gia Anh\n") and k12.startswith("# Kênh 12 · Hoàng gia Anh 2\n"), (k2, k12)
+        assert "k10-2026-11-19-d/" in k2 and "k10-2026-12-05-f/" in k2 and "k10-2026-12-05-e/" not in k2, k2
+        assert "k10-2026-12-05-e/" in k12 and "k10-2026-12-05-f/" not in k12 and "-d/" not in k12, k12
         assert k8.startswith("# Kênh 8 · 芸能人3人 (3 nghệ sĩ…)"), k8
         rows = [row for row in k8.splitlines() if row.startswith("- ")]
         assert len(rows) == 2 and rows[0].startswith("- 2026-11-20 · **題** (1:40) · *thử* — [video](k8-2026-11-20-b/video.mp4)"), rows
         assert rows[1] == ("- 2026-11-19 · **実は\\[東大\\]卒の芸能人3人** (1:32) — [video](k8-2026-11-19-a/video.mp4) · "
                            "[caption](k8-2026-11-19-a/caption.txt) · [phụ đề](k8-2026-11-19-a/subtitles.srt) · "
                            "[nguồn ảnh](k8-2026-11-19-a/credits.txt)"), rows[1]
-        assert "_Chưa có video nào._" in k9 and "k10-2026-11-19-d/video.mp4" in k10 and "kenh-11.md: 0" in result.stdout
+        assert "_Chưa có video nào._" in k9 and "kenh-11.md: 0" in result.stdout
 
 
 def length_rules():

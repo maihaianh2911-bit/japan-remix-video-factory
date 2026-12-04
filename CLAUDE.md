@@ -133,7 +133,8 @@ makes what.** This repo makes the British royal family, in **one chat, "Hoàng g
   voice, flute and loudness): the story is `stories/k10-<date>-<name>.json` with `"channel": "k10"` (the engine's
   British-royal settings; no second channel file), its `"issue"` the channel-12 issue opened with
   `python tools/video_issue.py 12 …` (title `[12. Hoàng gia Anh 2] …`, labels `remix`, `k10`, `remix-plan` like channel
-  2), and its line in the table "Kênh 12" of `DA-LAM.md`. The list `renders/kenh-10.md` shows the videos of both.
+  2), and its line in the table "Kênh 12" of `DA-LAM.md`. The pages `renders/kenh-2.md` and `renders/kenh-12.md`
+  list the videos of each (by the title of the issue; `kenh-10.md` until 4/12/2026).
   Rumours of the Wales family (the tabloid Camilla feuds, Catherine's illness) are told as told and corrected in the
   caption's ※ note, as k10 does; living children are never the target of a rumour.
 - **Channels 10 and 11 left this repo**: they are famous-people channels of `japan-news-video-factory` now (Người nổi
@@ -214,6 +215,23 @@ risks of the channel"; channel 12: its basic rules above). Which chat makes whic
 - **Several chats push to `main` on the same day**: `git pull --rebase origin main` right before every push; a push
   that is refused is pulled and pushed again, never forced. Touch only the files of your own video and your own
   channel's notes (`stories/`, `captions/`, your table of `DA-LAM.md`).
+- **The channel number of a video comes from one place: the title of its issue** (owner, 04/12/2026: "cái này mà nhầm là
+  đăng nhầm kênh đấy"). The video file and its folder carry no channel, so a wrong number is a video posted on the wrong
+  account. Three checks, all from the issue's title:
+  - **before the push that sets `stage: "render"`** (with the story's line already in its table of `DA-LAM.md`):
+    `python tools/video_issue.py --story stories/<name>.json`. It prints `ok: kênh <N> · <name>`, or stops on
+    `WRONG CHANNEL?` when the story's engine channel (a k10 story is 2's or 12's) or its table of `DA-LAM.md` (each
+    heading says `kênh <N>`) belongs to another channel. Then the issue was opened under the wrong
+    number (open a new one under the right channel and write its number in the story) or the story is wrong (fix it);
+  - **the delivery**: `python tools/video_issue.py --deliver stories/<name>.json <folder>` takes the finished video and
+    its caption from `renders` after the same check and names them `kenh<N>-<name>.mp4` and `kenh<N>-<name>-caption.txt`;
+    only that file is sent to the owner, and the message starts with `Kênh <N> · <channel name>`;
+  - **the download pages** on `renders` are `kenh-2.md` and `kenh-12.md` (`tools/channel_lists.py`): the workflow reads
+    the number from the issue's title into the video's `status.json`. The page was `kenh-10.md` (the engine's channel
+    k10) until 4/12/2026, and channel 10 is now Người nổi tiếng C: it is removed at the next publish, never used again.
+  Channels 2 and 12 share the chat, the engine and the look: their stories differ only by person (Elizabeth's
+  generation or Diana and the Wales family), so the check leans on the table of `DA-LAM.md` ("Kênh 12" or the table
+  of channel 2 above it): write the line in the right table before running it.
 - **The tools of channels 2 and 12** (owner, 04/12/2026: "gán các công cụ edit, tìm ảnh, làm nét v..v..v cho tất cả
   các kênh"), in the order of a video:
   - the source video: `tools/video_frames.py` (a numbered sheet of its shots, stills cut clean), `tools/listen.py` (its
@@ -230,7 +248,8 @@ risks of the channel"; channel 12: its basic rules above). Which chat makes whic
     child of a private person, a stranger in the front);
   - the review: `tools/review_picks.py`, then `"review": "<n>/<n>"`;
   - the caption: `python -m news.captions captions/<name>.txt`; the story: `python -m news.custom stories/<name>.json`;
-  - the issue: `tools/video_issue.py <2|12> …`.
+  - the issue: `tools/video_issue.py <2|12> …`; the channel before the render and at the delivery:
+    `tools/video_issue.py --story` and `--deliver` (above).
 - **Make every video in its chat**: `remix-busy` on the issue while working, `remix-done` at the end. Whether GitHub
   can call a Claude task for this repo (the two secrets) was not checked on 30/11/2026; in `japan-news-video-factory` it
   cannot (the workflow says so on the issues).
@@ -527,7 +546,8 @@ The owner sends someone else's short or video (a file or a link) for channel 10 
    after one of your pushes (once the workflow has moved the step label, see "Claim" in `AGENT_REMIX.md` §0) and
    remove `remix-busy`: the Claude task continues from the labels when GitHub calls it after that step.
 4. **Delivery:** send the owner the finished video file and its caption file in the chat (they want them there, not
-   only as links), and the links (video, subtitles, caption, credits, the channel's list). Send only the finished
+   only as links), as `python tools/video_issue.py --deliver stories/<name>.json <folder>` names them
+   (`kenh2-…` or `kenh12-…`, from the issue's title), the message starting with `Kênh <N> · <channel name>`, and the links (video, subtitles, caption, credits, the channel's list). Send only the finished
    video: no previews, stills or progress pictures (owner, 18/11/2026).
 
 The workflow only runs for files on `main`: story files and their picks are pushed to `main` (the owner's way of

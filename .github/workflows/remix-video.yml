@@ -261,8 +261,15 @@ jobs:
             ISSUE=$(python tools/story_issue.py "stories/$STORY.json")
             echo "ISSUE=$ISSUE" >> "$GITHUB_ENV"
           fi
-          # the channel of the story from its name (k8-… → 8), for the messages on the issue (news/channels.py)
-          KENH=$(python -c 'import sys; from news import channels; c = channels.get(channels.of_name(sys.argv[1])); print(c["number"] if c else "")' "$STORY")
+          # the channel of the 14 from the title of the story's issue ("[12. Hoàng gia Anh 2] …" → 12), for the messages
+          # on the issue and for status.json, which puts the video on its channel's page (tools/channel_lists.py).
+          # Never the engine's number (k10 → 10: channel 10 is Người nổi tiếng C since 4/12/2026); unknown stays empty.
+          KENH=
+          if [[ -n "${ISSUE:-}" ]]; then
+            TITLE=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE" --jq .title 2>/dev/null || true)
+            re='^\[([0-9]+)\. '
+            if [[ $TITLE =~ $re ]]; then KENH=${BASH_REMATCH[1]}; fi
+          fi
           echo "KENH=$KENH" >> "$GITHUB_ENV"
           if [[ "$MODE" == "story" ]]; then
             if [[ ! "$STORY" =~ ^[A-Za-z0-9._-]+$ ]]; then

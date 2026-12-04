@@ -1,4 +1,4 @@
-# Video đã làm — kênh 10 (世界の王室)
+# Video đã làm — kênh 2, Hoàng gia Anh (máy dựng k10, 世界の王室)
 
 Trang này để **không dựng trùng một chuyện hai lần**. Video trên GitHub có thể đã bị xoá (chủ kênh đã lưu về máy),
 nhưng danh sách này luôn được giữ. Trước khi viết kịch bản hoặc nhận một chuyện mới, Claude đọc trang này: chuyện đã
