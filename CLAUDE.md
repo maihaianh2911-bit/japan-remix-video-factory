@@ -248,6 +248,10 @@ risks of the channel"; channel 12: its basic rules above). Which chat makes whic
     mismatch of the engine channel or of the table (those are fixed in the story or by a new issue).
   - The word lists are `ALIKE` in `tools/video_issue.py` (the same file in `japan-news-video-factory`, where the list
     channels 9, 11 and 14 share the `showa` frame); `python tools/video_issue_test.py` tries them on made-up stories.
+  - **Tried on GitHub on 04/12/2026**: a trial story about Diana under a channel-2 issue was refused at the step "Check
+    the story" (nothing searched, nothing rendered, the reason on the issue); the render of `k10-2026-12-03-corgi`,
+    run again by hand, passed the check, wrote `"kenh": 2` into its `status.json` and the workflow wrote `kenh-2.md`
+    and `kenh-12.md` itself.
 - **The tools of channels 2 and 12** (owner, 04/12/2026: "gán các công cụ edit, tìm ảnh, làm nét v..v..v cho tất cả
   các kênh"), in the order of a video:
   - the source video: `tools/video_frames.py` (a numbered sheet of its shots, stills cut clean), `tools/listen.py` (its
