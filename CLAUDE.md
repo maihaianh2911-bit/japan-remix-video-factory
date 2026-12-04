@@ -707,7 +707,10 @@ the owner asks for it again. Each folder keeps its README, and the version of th
 sections: `git show cb5c2da:CLAUDE.md`.
 - **Health** (`health-sign5/`, was channel 12) and **sports and society news** (`tin-tuc/`, were channels 10 and 11):
   stopped on 4/12/2026 (health 41–98 views; sports 290–780; society 10–980, two of 3,106 and 2,490). Their READMEs keep
-  their rules; their videos stay in `renders/tin-tuc.md` and the issues.
+  their rules. **Their videos were deleted from `renders` on 4/12/2026 at the owner's word** (18 news, 3 health and the
+  2 drawn videos left; asked whether to delete the videos of the stopped kinds: "Xoá hết"): their names stay on the
+  pages `renders/tin-tuc.md`, `suc-khoe.md` and `ve.md`, which say that the kinds stopped and that their channel
+  numbers (10, 11, 12) are the old ones, and in the issues.
 - **The drawn videos** (`doodle/`, Remotion: `doodle/README.md`, its list of videos), also used for the psychology
   videos of channel 14 of `japan-news-video-factory` (stopped on 4/12/2026).
 - **The style-of-art videos** (the `gallery` frame of `news/render.py`, two trials under k10:
