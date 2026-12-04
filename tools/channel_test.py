@@ -381,9 +381,9 @@ def lists():
         result = subprocess.run([sys.executable, str(REPO / "tools" / "channel_lists.py"), str(tree),
                                  str(channels.FOLDER)], capture_output=True, text=True, check=True)
         k8, k9, k2, k12 = ((tree / f"kenh-{n}.md").read_text(encoding="utf-8") for n in (8, 9, 2, 12))
-        # the k10 videos stand on the pages of the 14 channels, never on "Kênh 10" (Người nổi tiếng C since 4/12/2026)
+        # the k10 videos stand on the pages of the 14 channels, never on "Kênh 10" (Bóng chày và thể thao Nhật since 4/12/2026)
         assert not (tree / "kenh-10.md").exists() and "removed kenh-10.md" in result.stdout, result.stdout
-        assert k2.startswith("# Kênh 2 · Hoàng gia Anh\n") and k12.startswith("# Kênh 12 · Hoàng gia Anh 2\n"), (k2, k12)
+        assert k2.startswith("# Kênh 2 · Nét đẹp Hoàng gia Anh\n") and k12.startswith("# Kênh 12 · Bí mật Hoàng gia Anh\n"), (k2, k12)
         assert "k10-2026-11-19-d/" in k2 and "k10-2026-12-05-f/" in k2 and "k10-2026-12-05-e/" not in k2, k2
         assert "k10-2026-12-05-e/" in k12 and "k10-2026-12-05-f/" not in k12 and "-d/" not in k12, k12
         assert k8.startswith("# Kênh 8 · 芸能人3人 (3 nghệ sĩ…)"), k8

@@ -32,3 +32,15 @@ jobs:
           remix-failed|b60205|Máy gặp lỗi
           remix-busy|5319e7|Claude đang làm phiếu này
           LABELS
+
+          existing=$(gh api --paginate "repos/$GH_REPO/labels?per_page=100" --jq '.[].name')
+          while IFS='|' read -r old name color desc; do
+            if grep -Fxq "$old" <<< "$existing" && ! grep -Fxq "$name" <<< "$existing"; then
+              gh label edit "$old" --name "$name" --color "$color" --description "$desc"
+            else
+              gh label create "$name" --color "$color" --description "$desc" --force
+            fi
+          done <<'CHANNELS'
+          2. Hoàng gia Anh|2. Nét đẹp Hoàng gia Anh|1d76db|Hoàng gia Anh (k10): 神対応, hóm hỉnh kiểu Anh & tình cảm gia đình ấm áp (英国王室の物語)
+          12. Hoàng gia Anh 2|12. Bí mật Hoàng gia Anh|006b75|Hoàng gia Anh (k10): sóng gió cung đình, đối đầu スカッと & bí mật hậu trường (英国王室秘話)
+          CHANNELS

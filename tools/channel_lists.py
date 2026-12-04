@@ -7,9 +7,9 @@ holds: a folder <channel>-<YYYY-MM-DD>-<short>/ with a video.mp4 is a video of t
 list says nothing about the issue). Python standard library only.
 
 Since 04/12/2026 the pages carry the number of the 14 TikTok channels, not the engine's: the k10 videos are those of
-channel 2 (Hoàng gia Anh) and 12 (Hoàng gia Anh 2), kenh-2.md and kenh-12.md (owner: "cái này mà nhầm là đăng nhầm kênh
-đấy"; the page was kenh-10.md, and channel 10 is now Người nổi tiếng C of japan-news-video-factory). A video's number is
-"kenh" in its status.json, which the workflow takes from the title of the story's issue ("[12. Hoàng gia Anh 2] …");
+channel 2 (Nét đẹp Hoàng gia Anh) and 12 (Bí mật Hoàng gia Anh), kenh-2.md and kenh-12.md (owner: "cái này mà nhầm là đăng nhầm kênh
+đấy"; the page was kenh-10.md, and channel 10 is now Bóng chày và thể thao Nhật of japan-news-video-factory). A video's number is
+"kenh" in its status.json, which the workflow takes from the title of the story's issue ("[12. Bí mật Hoàng gia Anh] …");
 a video without it (made before) is the engine's first channel's (k10: 2). A page this run does not write is removed.
 
 python tools/channel_lists.py <renders folder> <channels folder>

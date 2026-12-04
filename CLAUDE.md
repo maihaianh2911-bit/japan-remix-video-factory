@@ -123,15 +123,15 @@ makes what.** This repo makes the British royal family, in **one chat, "Hoàng g
 
 | # | Channel (issue label) | The one format of the channel | Its rules | State on 5/12/2026 | Evidence (TikTok & Japanese YouTube Shorts) |
 | --- | --- | --- | --- | --- | --- |
-| 2 | Hoàng gia Anh | **Light (`光`) — `神対応`, British wit & warm family moments (`英国王室の物語` / `英国王室の神対応`)**: one single incident of wit, poise or human warmth around the **4 faces Japan recognises at once** (Elizabeth II, Diana, Catherine, William + Charlotte/Louis) | "Channel 2 (Hoàng gia Anh): approved rules of 5/12/2026" below | **locked in 5/12** | own: 101K Philip–Elizabeth, 4,871 Margaret; market Shorts: **3.63M** Elizabeth state banquet, **1.75M** Queen/Princess child `神対応`, **1.73M** William & Harry ceremony laugh, **994K** American tourists camera, **908K** Diana family photo, **596K** matching outfit, **325K** cake sword, **316K** veteran soldier |
-| 12 | Hoàng gia Anh 2 | **Shadow & Palace Secrets (`影` / `英国王室秘話`) — palace winds, `スカッと` counter-moves, contrasts & hidden royal rules** (Diana vs Camilla/Charles, Elizabeth/Catherine/William vs Meghan/Harry, secret palace protocols) | "Channel 12 (Hoàng gia Anh 2): approved rules of 5/12/2026" below | **locked in 5/12** | market Shorts: **3.14M** Diana 10 days before death, **2.22M** Catherine cold glare at Meghan, **1.46M** Diana last trip tears, **1.21M** Diana unreturned jewel, **586K** Queen table/handbag secrets, **346K** Kate defending Charlotte, **210K** Camilla vs Diana party |
+| 2 | Nét đẹp Hoàng gia Anh | **Light (`光`) — `神対応`, British wit & warm family moments (`英国王室の物語` / `英国王室の神対応`)**: one single incident of wit, poise or human warmth around the **4 faces Japan recognises at once** (Elizabeth II, Diana, Catherine, William + Charlotte/Louis) | "Channel 2 (Nét đẹp Hoàng gia Anh): approved rules of 5/12/2026" below | **locked in 5/12** | own: 101K Philip–Elizabeth, 4,871 Margaret; market Shorts: **3.63M** Elizabeth state banquet, **1.75M** Queen/Princess child `神対応`, **1.73M** William & Harry ceremony laugh, **994K** American tourists camera, **908K** Diana family photo, **596K** matching outfit, **325K** cake sword, **316K** veteran soldier |
+| 12 | Bí mật Hoàng gia Anh | **Shadow & Palace Secrets (`影` / `英国王室秘話`) — palace winds, `スカッと` counter-moves, contrasts & hidden royal rules** (Diana vs Camilla/Charles, Elizabeth/Catherine/William vs Meghan/Harry, secret palace protocols) | "Channel 12 (Bí mật Hoàng gia Anh): approved rules of 5/12/2026" below | **locked in 5/12** | market Shorts: **3.14M** Diana 10 days before death, **2.22M** Catherine cold glare at Meghan, **1.46M** Diana last trip tears, **1.21M** Diana unreturned jewel, **586K** Queen table/handbag secrets, **346K** Kate defending Charlotte, **210K** Camilla vs Diana party |
 
 - **Zero-overlap split by content angle ("Light vs Shadow", approved 5/12/2026 — replacing the 4/12 generation split)**:
-  - **Channel 2 (`[2. Hoàng gia Anh]`, seal `英国王室の物語` or `英国王室の神対応`)** tells **warmth, `神対応`, British wit and loving family moments** (1 incident = 1 video).
-  - **Channel 12 (`[12. Hoàng gia Anh 2]`, seal `英国王室秘話`)** tells **palace tension, `スカッと` counter-moves, contrasts and hidden royal protocols/tragedies**.
+  - **Channel 2 (`[2. Nét đẹp Hoàng gia Anh]`, seal `英国王室の物語` or `英国王室の神対応`)** tells **warmth, `神対応`, British wit and loving family moments** (1 incident = 1 video).
+  - **Channel 12 (`[12. Bí mật Hoàng gia Anh]`, seal `英国王室秘話`)** tells **palace tension, `スカッと` counter-moves, contrasts and hidden royal protocols/tragedies**.
   - Read both tables of `DA-LAM.md` before proposing any story so no event is ever told twice.
 
-### Channel 2 (Hoàng gia Anh): approved rules of 5/12/2026 (owner: "ổn , đẩy đi")
+### Channel 2 (Nét đẹp Hoàng gia Anh): approved rules of 5/12/2026 (owner: "ổn , đẩy đi")
 Replaces the 5-point lifelong-arc biography rules of 26/11–02/12/2026 (which exhausted Elizabeth's romantic biography and left 17 of 19 videos at 86–993 views). **Every new Channel 2 video follows these 6 rules:**
 1. **Topic & faces (`神対応` · British wit · warm family moments — 4 instantly recognised faces only)**:
    - Lead every story with one of the **4 British royals Japanese viewers recognise in 1 second**: **Queen Elizabeth II, Princess Diana, Princess Catherine (Kate), or Prince William** (Princess Charlotte and Prince Louis appear beside them). Drop minor/older royals unfamiliar in Japan (George VI, Queen Mother, Edward VIII, James Wessex).
@@ -163,7 +163,7 @@ Replaces the 5-point lifelong-arc biography rules of 26/11–02/12/2026 (which e
 - **How a channel-12 video is made**: as a k10 video (`AGENT_REMIX.md`, the find and render workflow, the k10 frame,
   voice, flute and loudness): the story is `stories/k10-<date>-<name>.json` with `"channel": "k10"` (the engine's
   British-royal settings; no second channel file), its `"issue"` the channel-12 issue opened with
-  `python tools/video_issue.py 12 …` (title `[12. Hoàng gia Anh 2] …`, labels `remix`, `k10`, `remix-plan` like channel
+  `python tools/video_issue.py 12 …` (title `[12. Bí mật Hoàng gia Anh] …`, labels `remix`, `k10`, `remix-plan` like channel
   2), and its line in the table "Kênh 12" of `DA-LAM.md`. The pages `renders/kenh-2.md` and `renders/kenh-12.md`
   list the videos of each (by the title of the issue; `kenh-10.md` until 4/12/2026).
   Rumours of the Wales family (the tabloid Camilla feuds, Catherine's illness) are told as told and corrected in the
@@ -175,7 +175,7 @@ Replaces the 5-point lifelong-arc biography rules of 26/11–02/12/2026 (which e
   read). Their publish scripts check channels 10, 11 and 12 by their old titles and refuse the new ones on purpose.
 - The bullets of "How every chat works here" below about issues, pushes, setup, find folders and lengths still hold.
 
-### Channel 12 (Hoàng gia Anh 2): approved rules of 5/12/2026 (owner: "ổn , đấy lên đi")
+### Channel 12 (Bí mật Hoàng gia Anh): approved rules of 5/12/2026 (owner: "ổn , đấy lên đi")
 Replaces the 4/12/2026 draft (which banned tension/conflict hooks, duplicated Channel 2's `story` frame and missed the 210K–3.14M palace-intrigue market). Channel 12 is **the British Royal counterpart to Channel 7 (`皇室秘話`)** — **0% overlap with Channel 2 (`光`)**. **Every new Channel 12 video follows these 6 rules:**
 1. **Three proven topic pillars (`英国王室秘話` — centred on the 4 instantly recognised faces: Elizabeth II, Diana, Catherine, William, with Camilla / Meghan / Harry as dramatic foils)**:
    - **Pillar 1 — Princess Diana vs palace pressure, Charles & Camilla**: documented confrontations, hidden meanings behind her jewels/fashion, and final days (`3.14M` final lunch with her mother, `1.46M` final trip tears, `1.21M` Spencer Tiara unreturned after divorce, `786K` why she kept short hair, `210K` 1989 party confrontation with Camilla, `180K` why she abandoned hats and gloves). Never repeat any story already in `DA-LAM.md` (`bbc-interview`, `revenge-dress`, `diana-last-call`, `diana-jirai`, `william-kate-ring`).
@@ -208,7 +208,7 @@ Replaces the 4/12/2026 draft (which banned tension/conflict hooks, duplicated Ch
 - **Approved model script of 5/12/2026** (February 1989 party — 27-year-old Princess Diana walking downstairs alone to confront Camilla face-to-face; 210K+ views on Japanese YouTube; 13 sentences, 615 kana, **64.0 s** at 1.25; `"style": "magazine"`, `"kicker": "英国王室秘話"`, dramatic piano; owner: "ổn , đấy lên đi"):
   夫の不倫相手カミラと二人きりになった夜、ダイアナ妃が返した一言に空気が凍りつきました。1989年、チャールズ皇太子とカミラの密かな関係に苦しんでいた二十七歳のダイアナ妃は、ある決意を胸に夜会へ向かいます。夫の友人ばかりの会場に、来ないはずのダイアナ妃が現れた瞬間、客たちは息を呑みました。食後、二階から二人の姿が消えたことに気づいたダイアナ妃は、一人で下の部屋へ足を踏み入れます。親しげに話す二人を前に、ダイアナ妃は静かな声で「カミラと少し話したいの」と告げました。青ざめたチャールズが階段を駆け上がり、二人きりになると、ダイアナ妃は震える声を抑えて切り出します。「二人の間に何があるか、私はすべて知っているわ。私を馬鹿だと思わないで」。ところがカミラは悪びれもせず、こんな言葉を返してきたのです。「世界中の男があなたに夢中だし、可愛い王子も二人いるのに、これ以上何が欲しいの」。ダイアナ妃はカミラの目をまっすぐ見つめ、たった一言だけ言い返しました。「私が欲しいのは、自分の夫よ」。カミラは何も言い返せず、ただ目を伏せて黙り込みました。二年後に宮殿の部屋で密かに録音したテープに、ダイアナ妃は「死ぬほど怖かったけれど、初めて自分の足で立てた夜だった」と残しています。
   (※ note: verbatim dialogue recorded by Princess Diana herself on cassette tapes in 1991 at Kensington Palace for Andrew Morton's *Diana: Her True Story*, 1992.)
-- **Its issues & files**: `stories/k10-<date>-<name>.json` (`"channel": "k10"`, `"kicker": "英国王室秘話"`), issue `python tools/video_issue.py 12 …` (title `[12. Hoàng gia Anh 2] …`), table "Kênh 12" in `DA-LAM.md`.
+- **Its issues & files**: `stories/k10-<date>-<name>.json` (`"channel": "k10"`, `"kicker": "英国王室秘話"`), issue `python tools/video_issue.py 12 …` (title `[12. Bí mật Hoàng gia Anh] …`), table "Kênh 12" in `DA-LAM.md`.
 
 ## How every chat works here (30/11/2026; still holds)
 A chat reads the iron rules and the rule changes above, then **its own channel's rules only** (channel 2: "The rules and
@@ -256,7 +256,7 @@ risks of the channel"; channel 12: its basic rules above). Which chat makes whic
     only that file is sent to the owner, and the message starts with `Kênh <N> · <channel name>`;
   - **the download pages** on `renders` are `kenh-2.md` and `kenh-12.md` (`tools/channel_lists.py`): the workflow reads
     the number from the issue's title into the video's `status.json`. The page was `kenh-10.md` (the engine's channel
-    k10) until 4/12/2026, and channel 10 is now Người nổi tiếng C: it is removed at the next publish, never used again.
+    k10) until 4/12/2026, and channel 10 is now Bóng chày và thể thao Nhật: it is removed at the next publish, never used again.
   **From 5/12/2026 (`REMIX_SEAL_SPLIT`), the machine tells channels 2 and 12 apart directly by their mandatory seals**:
   `"kicker": "英国王室の物語"` / `"英国王室の神対応"` for channel 2 (`"full"` / `"album"` / `"story"`), and `"kicker": "英国王室秘話"`
   for channel 12 (`"magazine"` / `"band"`). A story dated from `2026-12-05` without its channel's seal, or carrying the
@@ -302,7 +302,7 @@ risks of the channel"; channel 12: its basic rules above). Which chat makes whic
 
 ## What this repo makes
 Vertical Japanese shorts (1080×1920, a little over 61 s) of the British royal family, **in the engine's channel k10
-(世界の王室)**, for two TikTok channels since 4/12/2026: 2 (Hoàng gia Anh) and 12 (Hoàng gia Anh 2). Until 26/11/2026 it made
+(世界の王室)**, for two TikTok channels since 4/12/2026: 2 (Nét đẹp Hoàng gia Anh) and 12 (Bí mật Hoàng gia Anh). Until 26/11/2026 it made
 four (k8 芸能人3人, k9 ネット炎上, k10, k11 歴史のなぜ); the owner dropped three of them (26/11/2026: "tao đã bỏ cả 8 9 10
 rồi, xoá phần này đi", and asked which, since k10 had two videos that day: "8, 9, 11 — giữ kênh 10"). Their channel
 files, issue forms, labels, samples, stories and captions were taken out; the three channel files live on in
@@ -405,7 +405,7 @@ iron rule 1). A new look is a change of the channel file and of the frame code, 
   **Channel 2 is the British royal family only** (owner, 02/12/2026, when Claude proposed a script on Grace Kelly and
   the Prince of Monaco: "cái gì v, đang làm hoàng gia anh cơ mà"): no Monaco, no other country's royals, no old
   Chinese dynasty, whatever the channel's older name 世界の王室 or older lines here say.
-  **Since 4/12/2026 a second British-royal channel, 12 (Hoàng gia Anh 2), tells Diana, her sons and the Wales family
+  **Since 4/12/2026 a second British-royal channel, 12 (Bí mật Hoàng gia Anh), tells Diana, her sons and the Wales family
   today** (section "The 14 channels after 4/12/2026"); channel 2 keeps Elizabeth II and her generation, as below.
   **Elizabeth II at the centre** (owner, 02/12/2026, after a script on Charles and his mother was judged "k hay" and one on
   Harry and Diana's forget-me-nots was set aside: "làm về nữ hoàng elizabet đi, ng nhật chỉ quen bà này thôi"): every
@@ -582,7 +582,7 @@ The owner sends someone else's short or video (a file or a link) for channel 10 
    - Tell the owner in the chat what you added or left out, and why.
 3. **Open the issue** with `python tools/video_issue.py <2|12> "<Japanese title>" "<main idea in Vietnamese>" --note "<the
    source link or 'đã gửi trong chat', the source words, the owner's wishes, 'kịch bản đã viết lại bằng lời của mình
-   (biến tấu)'>"` (since 30/11/2026: the title `[2. Hoàng gia Anh] …` or, since 4/12/2026, `[12. Hoàng gia Anh 2] …`, "How every chat works here"; before, `[K10]
+   (biến tấu)'>"` (since 30/11/2026: the title `[2. Nét đẹp Hoàng gia Anh] …` or, since 4/12/2026, `[12. Bí mật Hoàng gia Anh] …`, "How every chat works here"; before, `[K10]
    …` from the issue form). The tool puts `remix`, `k10`, `remix-plan`, the channel's label and `remix-busy` on it,
    then do the steps of `AGENT_REMIX.md` for that issue right away. Keep `remix-busy` while you work and
    wait in the chat: for an issue with a fresh `remix-busy` (added less than 2 hours ago) the workflow does not call
