@@ -1,0 +1,94 @@
+{
+ "channel": "k10",
+ "issue": 54,
+ "stage": "find",
+ "title": "32年前の母のサイン ダイアナ妃とウィリアム王子、ジョージ王子",
+ "date": "2026-12-04",
+ "searches": [
+  "wiki:Diana, Princess of Wales",
+  "wiki:William, Prince of Wales",
+  "wiki:Prince George of Wales",
+  "wiki:Prince Harry, Duke of Sussex",
+  "wiki:Centrepoint (charity)",
+  "wiki:Blackfriars Bridge",
+  "web:Prince William Prince George The Passage December 2025 => Prince William and his son Prince George volunteering in a charity kitchen",
+  "web:ウィリアム皇太子 ジョージ王子 ホームレス支援 2025",
+  "web:Prince George signs visitors book The Passage Diana signature => a visitors' book page with Princess Diana's signature",
+  "web:Princess Diana Prince William The Passage 1993 unseen photos => Princess Diana with young Prince William at a homeless shelter in 1993",
+  "web:Diana William homeless shelter 1993 Passage => Princess Diana and her young son visiting a homeless day centre",
+  "web:Princess Diana William Harry 1993 => Princess Diana with her young sons William and Harry in 1993",
+  "web:Princess Diana 1997 smiling portrait => Princess Diana smiling in 1997",
+  "web:Prince William Centrepoint patron 2005 => young Prince William visiting a Centrepoint hostel",
+  "web:Prince William Centrepoint 2009 sleep rough => Prince William in 2009 with the homeless charity Centrepoint",
+  "web:Blackfriars Bridge London winter night => Blackfriars Bridge in London on a cold winter night",
+  "web:Prince William The Passage visit homeless => Prince William talking with people at The Passage homeless charity",
+  "web:Prince George Prince William Christmas tree The Passage => Prince George decorating a Christmas tree with his father",
+  "web:Prince George 2025 portrait => Prince George smiling in 2025",
+  "web:ダイアナ妃 ウィリアム王子 ホームレス施設 1993",
+  "web:Princess Diana homeless charity visit Centrepoint => Princess Diana visiting young homeless people",
+  "file:stories/media/library/k10-2026-11-27-diana-last-call/9-9.jpg",
+  "file:stories/media/library/k10-2026-11-27-diana-last-call/23-17.jpg",
+  "file:stories/media/library/k10-2026-11-27-diana-last-call/14-20.jpg",
+  "file:stories/media/library/k10-2026-11-27-diana-last-call/12-2.jpg",
+  "file:stories/media/library/k10-2026-11-27-diana-last-call/16-10.jpg"
+ ],
+ "scenes": [
+  {
+   "label": "祖母のサイン",
+   "era": "2025年12月",
+   "headline": "32年前の\n母のサイン",
+   "lines": [
+    {
+     "text": "ダイアナ妃が32年前に残したサインの下に、会うことのなかった孫のジョージ王子が、名前を書きました。",
+     "quote": true
+    }
+   ]
+  },
+  {
+   "label": "母に連れられて",
+   "era": "1993年12月",
+   "headline": "11歳の\nウィリアム",
+   "lines": [
+    "1993年12月、ダイアナ妃は、11歳のウィリアムと9歳のハリーを、ロンドンのホームレス施設に連れて行きます。",
+    "そこにいた人たちは、宮殿で育った兄弟に言いました。「ゆうべは、道ばたで寝ていたんだ」。",
+    "その日、母とウィリアムは、施設の記帳簿に名前を書きました。"
+   ]
+  },
+  {
+   "label": "母の死",
+   "era": "1997年",
+   "headline": "4年後",
+   "lines": [
+    "4年後、母は、パリの交通事故で亡くなります。"
+   ]
+  },
+  {
+   "label": "母の仕事を継いで",
+   "era": "2009年12月",
+   "headline": "氷点下4度の\n路上で",
+   "lines": [
+    "母を失ったあと、王子は、母が支えていたホームレスの団体を引き継ぎ、27歳の冬には、氷点下4度の夜、段ボールを敷いて路上で眠りました。",
+    "王子は語っています。「母は、僕が幼いころから、この問題を教えてくれました。本当によかったと思っています」。"
+   ]
+  },
+  {
+   "label": "父と息子",
+   "era": "2025年12月",
+   "headline": "12歳の\nジョージ王子と",
+   "lines": [
+    "2025年12月、王子は、12歳の長男、ジョージ王子を連れて、あの施設を訪れます。",
+    "二人は、クリスマスの昼食作りを手伝い、ツリーを飾りました。"
+   ]
+  },
+  {
+   "label": "記帳簿",
+   "era": "2025年12月",
+   "headline": "これが\n僕のお母さん",
+   "lines": [
+    "開かれた記帳簿には、32年前の、父と祖母の名前がありました。",
+    "父は、息子に言ったといいます。「これが、僕のお母さんだよ」。",
+    "祖母のサインに胸を打たれたジョージ王子は、そのすぐ下に、自分の名前を書きました。"
+   ]
+  }
+ ]
+}

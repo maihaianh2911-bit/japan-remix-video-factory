@@ -1,0 +1,105 @@
+{
+ "channel": "k10",
+ "issue": 53,
+ "stage": "find",
+ "title": "木の上で女王になった日 エリザベス女王と父ジョージ6世",
+ "date": "2026-12-04",
+ "searches": [
+  "wiki:Elizabeth II",
+  "wiki:George VI",
+  "wiki:Treetops Hotel",
+  "wiki:Sandringham House",
+  "wiki:Winston Churchill",
+  "wiki:Prince Philip, Duke of Edinburgh",
+  "web:Princess Elizabeth colorized portrait 1951 => colorized portrait of young Princess Elizabeth smiling around 1951",
+  "web:Princess Elizabeth Kenya 1952 => young Princess Elizabeth in Kenya in February 1952",
+  "web:エリザベス王女 1952 ケニア",
+  "web:King George VI London Airport January 1952 waving goodbye => King George VI waving goodbye at London Airport in January 1952",
+  "web:George VI farewell Princess Elizabeth airport 1952 plane => Princess Elizabeth and Prince Philip leaving London by plane in 1952",
+  "web:ジョージ6世 1952 空港 見送り エリザベス王女",
+  "web:King George VI 1951 portrait thin ill => King George VI looking thin and ill in 1951",
+  "web:King George VI Princess Elizabeth father daughter => King George VI with his daughter Princess Elizabeth",
+  "web:King George VI Princess Elizabeth wedding day 1947 carriage => King George VI with his daughter Princess Elizabeth on her wedding day in 1947",
+  "web:George VI walking Princess Elizabeth down the aisle Westminster Abbey 1947 => a father walking his daughter in a wedding dress down the aisle of Westminster Abbey",
+  "web:Treetops hotel Kenya 1952 tree house => the Treetops hotel built in a tree in Kenya in 1952",
+  "web:Princess Elizabeth Treetops 1952 camera => Princess Elizabeth with a camera at Treetops in Kenya in 1952",
+  "web:Treetops Aberdare waterhole elephants night => elephants at a waterhole in a Kenyan forest at night",
+  "web:Sandringham House winter => Sandringham House in winter",
+  "web:Sagana Lodge Kenya 1952 => Sagana Lodge, the wooden lodge in Kenya where Princess Elizabeth stayed in 1952",
+  "web:Prince Philip 1952 Kenya => Prince Philip in Kenya in 1952",
+  "web:King George VI death newspaper front page February 1952 => a 1952 newspaper front page announcing the death of King George VI",
+  "web:Queen Elizabeth II arrives London Airport 7 February 1952 descending steps black => young Queen Elizabeth II in black mourning clothes descending aircraft steps in 1952",
+  "web:Churchill Attlee Eden London Airport February 1952 new Queen => Winston Churchill waiting at London Airport for the new Queen in 1952",
+  "web:エリザベス女王 1952年2月7日 帰国 喪服 チャーチル",
+  "web:young Queen Elizabeth II 1952 mourning colorized => colorized photo of young Queen Elizabeth II in black in 1952",
+  "file:stories/media/library/k10-2026-11-24-philip-elizabeth/12-4.jpg",
+  "file:stories/media/library/k10-2026-11-24-philip-elizabeth/17-15.jpg",
+  "file:stories/media/library/k10-2026-11-24-philip-elizabeth/8-4.jpg"
+ ],
+ "scenes": [
+  {
+   "label": "女王になった日",
+   "era": "1952年",
+   "headline": "世界で最後に\n知った女王",
+   "lines": [
+    {
+     "text": "エリザベス女王は、父の死と自分の即位を、世界で最後に知った一人でした。",
+     "quote": true
+    }
+   ]
+  },
+  {
+   "label": "最後の見送り",
+   "era": "1952年1月",
+   "headline": "病の父の\n代わりに",
+   "lines": [
+    "1952年1月、王女は、病の父ジョージ6世の代わりに、アフリカから始まる長い旅に出ます。",
+    "空港では、手術から4か月の、やせ細った父が、冷たい風の中で手を振っていました。"
+   ]
+  },
+  {
+   "label": "父の手紙",
+   "era": "1947年",
+   "headline": "大切なものを\n失った気がした",
+   "lines": [
+    "4年前の結婚式のあと、娘にこんな手紙を書いた父です。「おまえの手を大主教に渡したとき、何かとても大切なものを失った気がした」。",
+    "それが、父と娘の最後の別れでした。"
+   ]
+  },
+  {
+   "label": "木の上のホテル",
+   "era": "1952年2月5日",
+   "headline": "ケニアの森の\n木の上で",
+   "lines": [
+    "2月5日の夜、ケニアの森。王女は、木の上に建つホテルで、水場に集まる動物たちを、夜明けまで眺めていました。",
+    "同じ夜、イギリスでは、56歳の父が、眠ったまま息を引き取ります。"
+   ]
+  },
+  {
+   "label": "知らせ",
+   "era": "1952年2月6日",
+   "headline": "夫が告げた\n父の死",
+   "lines": [
+    "ロンドンからの暗号の電報は、すぐには解読できませんでした。",
+    "翌日の午後、先に知らせを聞いたフィリップは、新聞で顔を覆ったといいます。",
+    "そして妻を庭に連れ出し、そっと告げました。"
+   ]
+  },
+  {
+   "label": "最初の言葉",
+   "era": "1952年2月6日",
+   "headline": "女王の\n最初の言葉",
+   "lines": [
+    "戻ってきた彼女は、まず、まわりの人たちに謝りました。「ごめんなさい。みんな、国に帰らなくてはならなくなったわ」。"
+   ]
+  },
+  {
+   "label": "帰国",
+   "era": "1952年2月7日",
+   "headline": "待っていたのは\n父ではなく",
+   "lines": [
+    "2月7日、同じ空港。喪服でタラップを降りる25歳の女王を待っていたのは、もう父ではなく、首相のチャーチルでした。"
+   ]
+  }
+ ]
+}
