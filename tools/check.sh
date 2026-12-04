@@ -38,6 +38,8 @@ step "the picture rules of the edit the machine watches (faces, the first pictur
 python tools/faces_test.py
 step "channel layer"
 python tools/channel_test.py
+# the channel check of a story against its issue (channels 2 and 12 share one look), on made-up stories
+python tools/video_issue_test.py
 step "stills of the sample stories"
 [[ -f "$PICTURES/index.json" ]] || { echo "::error::$PICTURES/index.json is missing: the sample stills need its pictures"; exit 1; }
 samples=(stories/mau-*.json)

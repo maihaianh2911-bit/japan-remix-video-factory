@@ -220,8 +220,8 @@ risks of the channel"; channel 12: its basic rules above). Which chat makes whic
   account. Three checks, all from the issue's title:
   - **before the push that sets `stage: "render"`** (with the story's line already in its table of `DA-LAM.md`):
     `python tools/video_issue.py --story stories/<name>.json`. It prints `ok: kênh <N> · <name>`, or stops on
-    `WRONG CHANNEL?` when the story's engine channel (a k10 story is 2's or 12's) or its table of `DA-LAM.md` (each
-    heading says `kênh <N>`) belongs to another channel. Then the issue was opened under the wrong
+    `WRONG CHANNEL?` when the story's engine channel (a k10 story is 2's or 12's), its table of `DA-LAM.md` (each
+    heading says `kênh <N>`) or the people its first line names (below) belong to another channel. Then the issue was opened under the wrong
     number (open a new one under the right channel and write its number in the story) or the story is wrong (fix it);
   - **the delivery**: `python tools/video_issue.py --deliver stories/<name>.json <folder>` takes the finished video and
     its caption from `renders` after the same check and names them `kenh<N>-<name>.mp4` and `kenh<N>-<name>-caption.txt`;
@@ -229,9 +229,25 @@ risks of the channel"; channel 12: its basic rules above). Which chat makes whic
   - **the download pages** on `renders` are `kenh-2.md` and `kenh-12.md` (`tools/channel_lists.py`): the workflow reads
     the number from the issue's title into the video's `status.json`. The page was `kenh-10.md` (the engine's channel
     k10) until 4/12/2026, and channel 10 is now Người nổi tiếng C: it is removed at the next publish, never used again.
-  Channels 2 and 12 share the chat, the engine and the look: their stories differ only by person (Elizabeth's
-  generation or Diana and the Wales family), so the check leans on the table of `DA-LAM.md` ("Kênh 12" or the table
-  of channel 2 above it): write the line in the right table before running it.
+  **Channels 2 and 12 share the chat, the engine and the look, so the machine tells them apart by the people the
+  first line names** (owner, 04/12/2026, told that only the table of `DA-LAM.md` told them apart: "ko thể sửa đc à").
+  For a story dated from 4/12/2026, `--story` and `--deliver` read its first line (the hook names the main person; the
+  title when the first line names nobody): Elizabeth II's generation (エリザベス, 女王, フィリップ, マーガレット, ジョージ6世,
+  皇太后) is channel 2's, Diana and the Wales family (ダイアナ, ウィリアム, キャサリン, ケイト, ハリー, ジョージ王子, シャーロット,
+  ルイ王子, メーガン) channel 12's. A first line that names only the other channel's people, or nobody of its own,
+  stops on `WRONG CHANNEL?`; one that names both is counted over the whole script: it stops when the other side is
+  named at least twice as often, else it prints `LOOK:` and the delivery message says in one line why the video is
+  this channel's (who its main person is).
+  - **The workflow runs the same check itself** before it searches or renders a story whose issue carries a channel
+    number: a mismatch is not made, the issue gets `remix-failed` and the reason in Vietnamese. So a wrong channel
+    cannot reach a finished video even when a chat forgets `--story`.
+  - **When the check stops a story that is right all the same** (its main person is this channel's, though the first
+    line names the other side): ask the owner in the chat which channel the video is, then `python
+    tools/video_issue.py --confirm stories/<name>.json "<the owner's words>"`: the issue gets the label `Chủ kênh đã xác
+    nhận kênh` and a comment with those words, and the check passes. Never without the owner's word, and never for a
+    mismatch of the engine channel or of the table (those are fixed in the story or by a new issue).
+  - The word lists are `ALIKE` in `tools/video_issue.py` (the same file in `japan-news-video-factory`, where the list
+    channels 9, 11 and 14 share the `showa` frame); `python tools/video_issue_test.py` tries them on made-up stories.
 - **The tools of channels 2 and 12** (owner, 04/12/2026: "gán các công cụ edit, tìm ảnh, làm nét v..v..v cho tất cả
   các kênh"), in the order of a video:
   - the source video: `tools/video_frames.py` (a numbered sheet of its shots, stills cut clean), `tools/listen.py` (its
