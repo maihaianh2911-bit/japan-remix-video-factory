@@ -214,6 +214,23 @@ risks of the channel"; channel 12: its basic rules above). Which chat makes whic
 - **Several chats push to `main` on the same day**: `git pull --rebase origin main` right before every push; a push
   that is refused is pulled and pushed again, never forced. Touch only the files of your own video and your own
   channel's notes (`stories/`, `captions/`, your table of `DA-LAM.md`).
+- **The tools of channels 2 and 12** (owner, 04/12/2026: "gán các công cụ edit, tìm ảnh, làm nét v..v..v cho tất cả
+  các kênh"), in the order of a video:
+  - the source video: `tools/video_frames.py` (a numbered sheet of its shots, stills cut clean), `tools/listen.py` (its
+    words, when it has no captions);
+  - the length: `tools/readings.py stories/<name>.json` (the reading of every line and the length, before a number is
+    given);
+  - the pictures: `python tools/library.py list` and `… sheet <story>` (the pictures kept from the videos made), then the
+    searches of the story (`wiki:`, `web:`, `page:`, `jps:`, `url:`, `file:`; the find runs on GitHub), and
+    `tools/get_find.sh` to take the found files one by one;
+  - sharpening: `python -I tools/upscale.py <in.jpg> stories/media/<story>/s-<k>-<n>.jpg` for every picture under about
+    1500 px on its long side or soft (the model is kept in the repository since 04/12/2026, `news/upscale_x4.onnx`);
+    look at the face before and after;
+  - faces: the preview's warnings (`news/faces.py`), `tools/mask_faces.py` to cover a face that must not be seen (a
+    child of a private person, a stranger in the front);
+  - the review: `tools/review_picks.py`, then `"review": "<n>/<n>"`;
+  - the caption: `python -m news.captions captions/<name>.txt`; the story: `python -m news.custom stories/<name>.json`;
+  - the issue: `tools/video_issue.py <2|12> …`.
 - **Make every video in its chat**: `remix-busy` on the issue while working, `remix-done` at the end. Whether GitHub
   can call a Claude task for this repo (the two secrets) was not checked on 30/11/2026; in `japan-news-video-factory` it
   cannot (the workflow says so on the issues).
@@ -461,9 +478,10 @@ The owner sends someone else's short or video (a file or a link) for channel 10 
    - A long source (a 20–30-minute horizontal video) or one without captions: its voice. Take its subtitle
      file when the platform has one (`pip install -q yt-dlp`, then
      `yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs ja -o src <link>`), else transcribe its
-     sound (`ffmpeg -i <video> -vn -ac 1 -ar 16000 src.wav`, then a speech-to-text model such as
-     `pip install faster-whisper`, model `small`, language `ja`). Neither was tried in this repo yet: if both fail,
-     say so in one line and ask the owner for the words. From a long source keep one story, its main thread.
+     sound with `python tools/listen.py <video> ja` (brought from `japan-news-video-factory` on 04/12/2026: Whisper
+     large-v3-turbo through sherpa-onnx, its model from a GitHub release; `bash tools/setup_session.sh listen` first;
+     over loud music run it twice, windows 20/15 and 13/9, and join). If both fail, say so in one line and ask the
+     owner for the words. From a long source keep one story, its main thread.
    - A source too thin for a story (a few captions, no events): tell the owner before making it.
 2. **Rewrite it in Japanese** (the script rules; owner, 16–18/11/2026, and the lessons of `docs/KENH-NHAT.md`):
    - Decide the meaning first, in one sentence (what the viewer keeps); the whole story leads to it. A story that

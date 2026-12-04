@@ -38,7 +38,8 @@ for extra in "$@"; do
     tin-tuc) voice; packages tin-tuc ;;
     health)  voice; packages health-sign5 ;;
     doodle)  voice; packages doodle/remotion ;;
-    *)       say "$extra" "unknown (tin-tuc, health, doodle)" ;;
+    listen)  if python3 -m pip install -q sherpa-onnx numpy >/dev/null 2>&1; then say "speech to text" "ok (the model, 560 MB, comes with the first tools/listen.py)"; else say "speech to text" MISSING; fi ;;
+    *)       say "$extra" "unknown (tin-tuc, health, doodle, listen)" ;;
   esac
 done
 if [[ -x /usr/bin/google-chrome ]]; then say "chrome for remotion" ok; else say "chrome for remotion" "MISSING (/usr/bin/google-chrome)"; fi
