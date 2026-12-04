@@ -52,7 +52,7 @@ def main():
          "a sealed channel-2 story about Catherine passes on channel 2"),
         (not stops(story("エリザベス女王が晩餐会で見せた視線。", channel="k10", kicker="英国王室秘話"), new, 12),
          "a sealed channel-12 story about Elizabeth passes on channel 12"),
-        (tool.SEALS["英国王室の物語"] == {2} and tool.SEALS["英国王室秘話"] == {12},
+        (tool.SEALS["英国王室の物語"] == {2} and tool.SEALS["英国王室の神対応"] == {2} and tool.SEALS["英国王室秘話"] == {12},
          "British-royal seals belong solely to channels 2 and 12"),
         # the three list channels in the showa frame
         (not stops(story("日本に実在した、幻の民族3選。", style="showa"), "2026-12-05-x", 9), "a hidden-Japan list is 9's"),

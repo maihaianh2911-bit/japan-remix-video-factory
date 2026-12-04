@@ -124,7 +124,7 @@ makes what.** This repo makes the British royal family, in **one chat, "Hoàng g
 | # | Channel (issue label) | The one format of the channel | Its rules | State on 5/12/2026 | Evidence (TikTok & Japanese YouTube Shorts) |
 | --- | --- | --- | --- | --- | --- |
 | 2 | Hoàng gia Anh | **Light (`光`) — `神対応`, British wit & warm family moments (`英国王室の物語` / `英国王室の神対応`)**: one single incident of wit, poise or human warmth around the **4 faces Japan recognises at once** (Elizabeth II, Diana, Catherine, William + Charlotte/Louis) | "Channel 2 (Hoàng gia Anh): approved rules of 5/12/2026" below | **locked in 5/12** | own: 101K Philip–Elizabeth, 4,871 Margaret; market Shorts: **3.63M** Elizabeth state banquet, **1.75M** Queen/Princess child `神対応`, **1.73M** William & Harry ceremony laugh, **994K** American tourists camera, **908K** Diana family photo, **596K** matching outfit, **325K** cake sword, **316K** veteran soldier |
-| 12 | Hoàng gia Anh 2 | **Shadow & Palace Secrets (`影` / `英国王室秘話`) — palace winds, `スカッと` counter-moves, contrasts & hidden royal rules** (Diana vs Camilla/Charles, Elizabeth/Catherine/William vs Meghan/Harry, secret palace protocols) | "Channel 12 (Hoàng gia Anh 2)" below (awaiting trial script approval) | **awaiting trial script approval** | market Shorts: **3.14M** Diana 10 days before death, **2.22M** Catherine cold glare at Meghan, **1.46M** Diana last trip tears, **1.21M** Diana unreturned jewel, **586K** Queen table/handbag secrets, **340K** Kate defending Charlotte |
+| 12 | Hoàng gia Anh 2 | **Shadow & Palace Secrets (`影` / `英国王室秘話`) — palace winds, `スカッと` counter-moves, contrasts & hidden royal rules** (Diana vs Camilla/Charles, Elizabeth/Catherine/William vs Meghan/Harry, secret palace protocols) | "Channel 12 (Hoàng gia Anh 2): approved rules of 5/12/2026" below | **locked in 5/12** | market Shorts: **3.14M** Diana 10 days before death, **2.22M** Catherine cold glare at Meghan, **1.46M** Diana last trip tears, **1.21M** Diana unreturned jewel, **586K** Queen table/handbag secrets, **346K** Kate defending Charlotte, **210K** Camilla vs Diana party |
 
 - **Zero-overlap split by content angle ("Light vs Shadow", approved 5/12/2026 — replacing the 4/12 generation split)**:
   - **Channel 2 (`[2. Hoàng gia Anh]`, seal `英国王室の物語` or `英国王室の神対応`)** tells **warmth, `神対応`, British wit and loving family moments** (1 incident = 1 video).
@@ -175,43 +175,40 @@ Replaces the 5-point lifelong-arc biography rules of 26/11–02/12/2026 (which e
   read). Their publish scripts check channels 10, 11 and 12 by their old titles and refuse the new ones on purpose.
 - The bullets of "How every chat works here" below about issues, pushes, setup, find folders and lengths still hold.
 
-### Channel 12 (Hoàng gia Anh 2): Claude's basic rules of 4/12/2026
-The owner, 4/12/2026: "m tự học cách viết, thêm luật cơ bản vào các kênh mới (các kênh cũ đã hiệu quả thì để nguyên
-luật), các kênh cũ k hiệu quả thì xoá đi". Channel 2's rules ("The rules and risks of the channel" below) are not
-changed. Channel 12 starts from **the five points of "What got views"** there (the hit `k10-2026-11-24-philip-elizabeth`,
-101K, was written on them), and from what all the videos with views share (the block "What the videos with views share"
-of `japan-news-video-factory`'s `CLAUDE.md`). The first script is still shown to the owner before anything is built;
-what the owner corrects on it is written here.
-- **The subject**: a love or family story of Diana and her two sons, then of William and Catherine and their three
-  children, and of Harry as Diana's son: a mother and her boys, a couple, a father and his children; never prices,
-  scandals for their own sake or a person the Japanese audience does not know. Elizabeth II's own life and her
-  generation are channel 2's; a story with both goes where its main person is.
-- **Already made on channel 2, not made again** (`DA-LAM.md`): the BBC interview, the revenge dress, the proposal with
-  Diana's ring, the last phone call, the year of Catherine's cancer, the walk through the minefield, the wedding dress.
-  Stories still free, to be checked before writing: the funeral walk of 1997 (William 15, Harry 12) and what the brothers
-  said of it twenty years later; Diana taking the boys to the homeless and William's work for them since; Diana's hand
-  on an AIDS patient in 1987 and Harry's public HIV test in 2016; Diana's wedding of 1981 and her sons' weddings.
-- **The writing**: the five points (one arc of a life; the hook of about 45–50 characters with the name everyone knows,
-  two numbers or two moments that make a contrast, and one poignant image the viewer has already seen; a real quote of
-  one of them; the ending back to the opening), and what the hits share: the story in the order it happened, few
-  moments, each a scene; two to four real lines of the people themselves (Diana's interviews and letters, William's and
-  Harry's speeches, interviews and documentaries, Harry's book, Catherine's message of 2024), quoted short; one small
-  thing to see in each scene. A narrator's line that carries the feeling is allowed (as on channel 2). No hook on an
-  anger or a criticism.
-- **Rumours** (the tabloid feuds, Camilla, the quarrel of the brothers, the rumours of early 2024 about Catherine) may
-  be told, framed as told once at the key line (「…と報じられています」), and corrected in the caption's ※ note. **The
-  living children** (George, Charlotte, Louis, Archie, Lilibet) are never the target of a rumour and are shown only in
-  the photographs their parents or the palace released or at public events. Diana's death: never a conspiracy told as
-  true; the crash in one plain sentence; never a picture of the car or the tunnel after it.
-- **The pictures**: real photographs only (a real person by a real photograph): the best-known ones (Diana with the
-  boys, the funeral walk, the engagement and wedding photographs, the family photographs of Kensington Palace), large,
-  sharp and in colour; a small or soft one enlarged with `tools/upscale.py` as on channel 2; the first picture the
-  mother and child or the couple together, faces large in the upper half. The library first
-  (`stories/media/library/`: `k10-2026-11-24-william-kate-ring`, `k10-2026-11-27-diana-last-call`,
-  `k10-2026-11-21-bbc-interview`, `k10-2026-11-21-revenge-dress`, `k10-2026-11-19-wedding-dress`).
-- **The settings**: those of k10 (the `story` frame, the voice, the flute, the loudness; a little over 61 s, measured
-  with `tools/readings.py`), the story `stories/k10-<date>-<name>.json`, the issue `python tools/video_issue.py 12 …`, its
-  line in the table "Kênh 12" of `DA-LAM.md`.
+### Channel 12 (Hoàng gia Anh 2): approved rules of 5/12/2026 (owner: "ổn , đấy lên đi")
+Replaces the 4/12/2026 draft (which banned tension/conflict hooks, duplicated Channel 2's `story` frame and missed the 210K–3.14M palace-intrigue market). Channel 12 is **the British Royal counterpart to Channel 7 (`皇室秘話`)** — **0% overlap with Channel 2 (`光`)**. **Every new Channel 12 video follows these 6 rules:**
+1. **Three proven topic pillars (`英国王室秘話` — centred on the 4 instantly recognised faces: Elizabeth II, Diana, Catherine, William, with Camilla / Meghan / Harry as dramatic foils)**:
+   - **Pillar 1 — Princess Diana vs palace pressure, Charles & Camilla**: documented confrontations, hidden meanings behind her jewels/fashion, and final days (`3.14M` final lunch with her mother, `1.46M` final trip tears, `1.21M` Spencer Tiara unreturned after divorce, `786K` why she kept short hair, `210K` 1989 party confrontation with Camilla, `180K` why she abandoned hats and gloves). Never repeat any story already in `DA-LAM.md` (`bbc-interview`, `revenge-dress`, `diana-last-call`, `diana-jirai`, `william-kate-ring`).
+   - **Pillar 2 — Dignified `スカッと` counter-moves & contrasts without raising a voice**: Queen Elizabeth II, Princess Catherine and Prince William answering provocations through icy poise, protocol or a single razor-sharp line (`2.22M` Catherine's Windsor walkabout step that froze Meghan, Elizabeth II's iconic `「記憶は異なることもある」` *"Recollections may vary"* statement, `346K` Catherine protecting Charlotte, `188K` Meghan stepping ahead of the Queen).
+   - **Pillar 3 — Secret codes & strict protocols behind palace doors**: Elizabeth II's handbag signals to aides (placing her bag on the table = wrap up in 5 min; on the floor = rescue me immediately), breaking the white wand of office over the Queen's coffin (`178K`), and unusual royal dining/travel rules (`340K–586K`).
+2. **Script structure — 4-beat dramatic flow (`1事件 = 1動画`, `63–64 s` at `1.25`)**:
+   - **Beat 1 — Hook (≤ 56 characters, `"quote": true`, 4 rows max)**: name the famous royal immediately + plant the tense confrontation, brazen provocation or hidden palace rule by second 3, **holding back the counter-move or secret**.
+   - **Beat 2 — Escalate the pressure in sentences 2–3**: isolation in a hostile room, a provocative remark, media/court pressure, or a rigid royal custom.
+   - **Beat 3 — The `スカッと` turnaround or revelation**: answered calmly through **2–3 authentic spoken lines in `「」`** or decisive royal poise that leaves the other side speechless.
+   - **Beat 4 — Safe boundary & concrete visual ending**:
+     - Never use vulgar tabloid abuse (`大発狂`, `意地悪`) that risks strikes/defamation; place documented words and actions side by side so viewers feel the contrast themselves.
+     - **Living royal children** (George, Charlotte, Louis, Archie, Lilibet) are never the target of a rumour and appear only in official palace/public event photographs.
+     - **Diana's death**: never tell crash conspiracies as fact; never show post-crash car/tunnel imagery.
+     - Unconfirmed palace accounts are framed objectively (`「…と伝えられています」`) and explained in the caption's `※` note.
+     - End on a concrete visual scene or recorded testimony — never `"あなたはどう思いますか？"` or a preachy summary.
+   - **Length & pace**: `11–15` sentences, `"pace": {"speed": 1.25, "line_pause": 0.05, "scene_pause": 0.15}`, measured with `tools/readings.py` at **`63–64 s`** (rendered `61–65 s`).
+3. **Visuals, contrast cuts & `<= 5s` clips**:
+   - **3–4.5 s per visual** (`16–22` high-res press photos or `<= 5s` non-adjacent cropped clips per 64 s; hook ≤ **5 s**, ≥ 2 visuals if scene > 6 s).
+   - **Immediate face switch on contrasts**: in two-person tension scenes (Diana vs Camilla, Catherine vs Meghan, Elizabeth vs Harry/Meghan), **cut immediately to a clear close-up of the person currently named or speaking**.
+4. **Distinct visual identity, mandatory seal & sharpening**:
+   - Alternate **`"magazine"`** (crisp white weekly-magazine page with red rule — distinct from Channel 2's `"full"` / `"album"` / `"story"`) and **`"band"`** (`masthead` ≤ 12 chars when landscape press stills dominate).
+   - Carry `"kicker": "英国王室秘話"` — **enforced by `tools/video_issue.py` from 5/12/2026** so a Channel 12 video can never be confused with Channel 2 (`英国王室の物語` / `英国王室の神対応`).
+   - Carry `"fx": {"motion": true, "depth": true, "text": true, "face": true, "enhance": true}` (`news/enhance.py` auto-lighting & Real-ESRGAN upscale).
+   - Posting caption hashtags: `#イギリス王室 #英国王室 #王室の秘密 #世界の王室 #王室 #shorts` (plus character tags `#ダイアナ妃` / `#エリザベス女王` / `#キャサリン妃` / `#メーガン妃`).
+5. **Loudness & tense/dramatic piano**:
+   - Carry `"audio": {"loudness": 2.4, "voice": 1.4}`, voice `青山龍星`.
+   - **Music**: somber/dramatic classical piano (`music:Chopin Nocturne C sharp minor piano`, `music:Satie Gnossienne piano` at `"volume": 0.7`) to set apart Channel 12's palace-intrigue atmosphere from Channel 2's bright mood.
+6. **Autonomous daily topic radar**:
+   - Scan breakout Shorts on `王室の光と影` (`@Light-and-Shadow-of-Royalty`, `UCUx7BQWRiO1JWpY1yhfpHOQ`), `ロイヤル・アーカイブ` (`UCiQ8wwKNSpMZ4COFJkQlPxg`), `ArthurCharles` (`UChxbysUUM9V2YVz7BHOXoXQ`) and `レジェンドの裏話`, cross-check against authoritative memoirs and biographies (Andrew Morton's *Diana: Her True Story*, Robert Hardman, Valentine Low's *Courtiers*, BBC / Telegraph), and rewrite 100% in our own words.
+- **Approved model script of 5/12/2026** (February 1989 party — 27-year-old Princess Diana walking downstairs alone to confront Camilla face-to-face; 210K+ views on Japanese YouTube; 13 sentences, 615 kana, **64.0 s** at 1.25; `"style": "magazine"`, `"kicker": "英国王室秘話"`, dramatic piano; owner: "ổn , đấy lên đi"):
+  夫の不倫相手カミラと二人きりになった夜、ダイアナ妃が返した一言に空気が凍りつきました。1989年、チャールズ皇太子とカミラの密かな関係に苦しんでいた二十七歳のダイアナ妃は、ある決意を胸に夜会へ向かいます。夫の友人ばかりの会場に、来ないはずのダイアナ妃が現れた瞬間、客たちは息を呑みました。食後、二階から二人の姿が消えたことに気づいたダイアナ妃は、一人で下の部屋へ足を踏み入れます。親しげに話す二人を前に、ダイアナ妃は静かな声で「カミラと少し話したいの」と告げました。青ざめたチャールズが階段を駆け上がり、二人きりになると、ダイアナ妃は震える声を抑えて切り出します。「二人の間に何があるか、私はすべて知っているわ。私を馬鹿だと思わないで」。ところがカミラは悪びれもせず、こんな言葉を返してきたのです。「世界中の男があなたに夢中だし、可愛い王子も二人いるのに、これ以上何が欲しいの」。ダイアナ妃はカミラの目をまっすぐ見つめ、たった一言だけ言い返しました。「私が欲しいのは、自分の夫よ」。カミラは何も言い返せず、ただ目を伏せて黙り込みました。二年後に宮殿の部屋で密かに録音したテープに、ダイアナ妃は「死ぬほど怖かったけれど、初めて自分の足で立てた夜だった」と残しています。
+  (※ note: verbatim dialogue recorded by Princess Diana herself on cassette tapes in 1991 at Kensington Palace for Andrew Morton's *Diana: Her True Story*, 1992.)
+- **Its issues & files**: `stories/k10-<date>-<name>.json` (`"channel": "k10"`, `"kicker": "英国王室秘話"`), issue `python tools/video_issue.py 12 …` (title `[12. Hoàng gia Anh 2] …`), table "Kênh 12" in `DA-LAM.md`.
 
 ## How every chat works here (30/11/2026; still holds)
 A chat reads the iron rules and the rule changes above, then **its own channel's rules only** (channel 2: "The rules and
@@ -260,15 +257,12 @@ risks of the channel"; channel 12: its basic rules above). Which chat makes whic
   - **the download pages** on `renders` are `kenh-2.md` and `kenh-12.md` (`tools/channel_lists.py`): the workflow reads
     the number from the issue's title into the video's `status.json`. The page was `kenh-10.md` (the engine's channel
     k10) until 4/12/2026, and channel 10 is now Người nổi tiếng C: it is removed at the next publish, never used again.
-  **Channels 2 and 12 share the chat, the engine and the look, so the machine tells them apart by the people the
-  first line names** (owner, 04/12/2026, told that only the table of `DA-LAM.md` told them apart: "ko thể sửa đc à").
-  For a story dated from 4/12/2026, `--story` and `--deliver` read its first line (the hook names the main person; the
-  title when the first line names nobody): Elizabeth II's generation (エリザベス, 女王, フィリップ, マーガレット, ジョージ6世,
-  皇太后) is channel 2's, Diana and the Wales family (ダイアナ, ウィリアム, キャサリン, ケイト, ハリー, ジョージ王子, シャーロット,
-  ルイ王子, メーガン) channel 12's. A first line that names only the other channel's people, or nobody of its own,
-  stops on `WRONG CHANNEL?`; one that names both is counted over the whole script: it stops when the other side is
-  named at least twice as often, else it prints `LOOK:` and the delivery message says in one line why the video is
-  this channel's (who its main person is).
+  **From 5/12/2026 (`REMIX_SEAL_SPLIT`), the machine tells channels 2 and 12 apart directly by their mandatory seals**:
+  `"kicker": "英国王室の物語"` / `"英国王室の神対応"` for channel 2 (`"full"` / `"album"` / `"story"`), and `"kicker": "英国王室秘話"`
+  for channel 12 (`"magazine"` / `"band"`). A story dated from `2026-12-05` without its channel's seal, or carrying the
+  other channel's seal, stops immediately on `WRONG CHANNEL?` — while either channel may freely feature any of the 4 core
+  royals (Elizabeth II, Diana, Catherine, William). For the unsealed stories of `2026-12-04` (`kenya-queen`, `passage-sign`),
+  `--story` and `--deliver` still fall back to the `4/12/2026` first-line people check (`ALIKE` in `tools/video_issue.py`).
   - **The workflow runs the same check itself** before it searches or renders a story whose issue carries a channel
     number: a mismatch is not made, the issue gets `remix-failed` and the reason in Vietnamese. So a wrong channel
     cannot reach a finished video even when a chat forgets `--story`.

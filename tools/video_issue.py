@@ -242,11 +242,11 @@ def look(path):
             channels = ", ".join(f"{n}. {CHANNELS[n][0]}" for n in sorted(table[value]))
             hard.append((f"its {what} {value} is that of {channels}", f"{viet} {value} là của kênh {channels}"))
     dated = re.search(r"\d{4}-\d{2}-\d{2}", path.stem)
-    if number == 2 and (not dated or dated[0] >= REMIX_SEAL_SPLIT) and not story.get("trial"):
-        allowed = sorted(k for k, group in SEALS.items() if 2 in group)
-        if not (isinstance(seal, str) and seal in SEALS and 2 in SEALS[seal]):
-            hard.append((f'channel 2 requires "kicker" in {" / ".join(allowed)} (got {seal!r})',
-                         f'kênh 2 bắt buộc gắn con dấu {" / ".join(allowed)} (hiện là {seal!r})'))
+    if number in (2, 12) and (not dated or dated[0] >= REMIX_SEAL_SPLIT) and not story.get("trial"):
+        allowed = sorted(k for k, group in SEALS.items() if number in group)
+        if not (isinstance(seal, str) and seal in SEALS and number in SEALS[seal]):
+            hard.append((f'channel {number} requires "kicker" in {" / ".join(allowed)} (got {seal!r})',
+                         f'kênh {number} bắt buộc gắn con dấu {" / ".join(allowed)} (hiện là {seal!r})'))
     listed = table_channel(path.stem)
     if listed is not None and listed != number:
         hard.append((f"DA-LAM.md lists it in the table of channel {listed}",
