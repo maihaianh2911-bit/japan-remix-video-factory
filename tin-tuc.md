@@ -1,5 +1,7 @@
 # Video tin tức: kênh 10 (Tin thể thao) và kênh 11 (Tin xã hội), dựng bằng Remotion
 
+**Dạng video này đã dừng từ 4/12/2026.** Số kênh ghi ở trang này là số cũ: từ 4/12/2026 kênh 10 là Người nổi tiếng C và kênh 11 là Người nổi tiếng D. Video tin tức ở đây không phải video của hai kênh đó.
+
 Mới nhất ở trên; mỗi dòng ghi rõ kênh của video. Bấm **video**, rồi nút tải về (Download raw file) để lưu
 video; **caption** là lời giới thiệu để đăng kèm video.
 

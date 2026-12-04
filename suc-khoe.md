@@ -1,5 +1,7 @@
 # Video kênh 12 (Sức khỏe), dựng bằng Remotion
 
+**Dạng video này đã dừng từ 4/12/2026.** Số kênh ghi ở trang này là số cũ: từ 4/12/2026 kênh 12 là Hoàng gia Anh 2 (trang `kenh-12.md`). Video sức khỏe ở đây không phải video của kênh đó.
+
 Mới nhất ở trên. Bấm **video**, rồi nút tải về (Download raw file) để lưu video; **caption** là lời giới thiệu để đăng kèm
 video (khi đăng, bật nhãn nội dung AI của TikTok và YouTube).
 
