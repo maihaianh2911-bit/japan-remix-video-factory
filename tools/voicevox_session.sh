@@ -15,8 +15,12 @@ NAME=voicevox_engine-linux-cpu-x64-$VERSION
 answers() { curl -fs --max-time 3 http://127.0.0.1:50021/version >/dev/null 2>&1; }
 
 if [[ ${1:-} == stop ]]; then
-  pkill -f "$HOME_DIR/.*run --host 127.0.0.1 --port 50021" && echo "voicevox: stopped" || echo "voicevox: was not running"
-  exit 0
+  if ! answers; then echo "voicevox: was not running"; exit 0; fi
+  # the engine runs as "./run --host …" (started from its own folder, below); the pattern is anchored so that it
+  # never matches the shell that runs this command
+  pkill -f "^\./run --host 127.0.0.1 --port 50021"; pkill -f "^$HOME_DIR/.*run --host 127.0.0.1 --port 50021"; sleep 1
+  if answers; then echo "voicevox: still answering (stop it by hand)"; exit 1; fi
+  echo "voicevox: stopped"; exit 0
 fi
 if answers; then echo "voicevox: already answering ($(curl -fs http://127.0.0.1:50021/version))"; exit 0; fi
 
@@ -36,7 +40,9 @@ if [[ -z $RUN ]]; then
   [[ -n $RUN ]] || { echo "voicevox: no 'run' in the unpacked engine"; exit 1; }
   chmod +x "$RUN"
 fi
-cd "$(dirname "$RUN")" && nohup ./run --host 127.0.0.1 --port 50021 > "$HOME_DIR/engine.log" 2>&1 &
+# exec: the engine takes the place of the subshell, so nothing else holds this script's output open (a caller that
+# reads it through a pipe would wait for the engine to end)
+(cd "$(dirname "$RUN")" && exec nohup ./run --host 127.0.0.1 --port 50021 > "$HOME_DIR/engine.log" 2>&1 < /dev/null) &
 for _ in $(seq 60); do
   if answers; then echo "voicevox: answering ($(curl -fs http://127.0.0.1:50021/version))"; exit 0; fi
   sleep 2
