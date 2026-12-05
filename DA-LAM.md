@@ -35,8 +35,8 @@ Bảng trên là kênh 2 (từ 5/12/2026: góc Sáng — `神対応`, hóm hỉn
 
 | Ngày | Chuyện (tiếng Nhật) | Ý chính | Tên kịch bản |
 | --- | --- | --- | --- |
+| 05/12/2026 | 夫の不倫相手カミラと二人きりになった夜、ダイアナ妃が返した一言 | Diana kể lại cuộc đối thoại với Camilla ở buổi tiệc năm 1989 | `k10-2026-12-05-diana-camilla-party` |
 
-_Chưa có video nào._
 
 Bản thử, không tính là video: `k10-2026-11-25-thu-giong-nu-himari`, `k10-2026-11-25-thu-giong-nu-no7` (thử giọng nữ, 25/11/2026).
 
@@ -45,3 +45,4 @@ ghi ở đây để không làm trùng đề tài: `k10-2026-11-26-thu-art-nouve
 `k10-2026-11-27-thu-taisho-roman` (大正ロマン, 71 giây, 27/11/2026).
 
 Bản thử khác, đã xoá video ngày 28/11/2026 (chỉ giữ tên): `k10-2026-11-27-thu-yuki-ng3` (mẹo xe 「雪の日にやりがちな、危ない行動3選」, mã ở `car-tips/`, ảnh đã chép vào `car-tips/public/images/`), `k10-2026-11-27-thu-suimin-sign5` (sức khỏe 「睡眠不足のサイン5選」, chỉ tìm ảnh, mã ở `health-sign5/`, ảnh đã chép vào `health-sign5/public/images/`).
+
