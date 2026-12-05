@@ -1,0 +1,132 @@
+{
+ "channel": "k10",
+ "issue": 55,
+ "stage": "find",
+ "style": "full",
+ "kicker": "英国王室の物語",
+ "title": "それとは気づかずカメラを渡されたエリザベス女王の神対応",
+ "source": "元王室警護官リチャード・グリフィンの証言（Sky News 2022年6月）ほか",
+ "date": "2026-12-05",
+ "pace": {
+  "speed": 1.25,
+  "line_pause": 0.05,
+  "scene_pause": 0.15
+ },
+ "audio": {
+  "loudness": 2.4,
+  "voice": 1.4
+ },
+ "fx": {
+  "motion": true,
+  "depth": true,
+  "text": true,
+  "face": true,
+  "enhance": true
+ },
+ "searches": [
+  "wiki:Elizabeth II",
+  "wiki:Balmoral Castle",
+  "web:Queen Elizabeth headscarf coat Balmoral walking => Queen Elizabeth II wearing a headscarf and coat walking outdoors in Scotland",
+  "web:Queen Elizabeth II headscarf smiling portrait => Queen Elizabeth II wearing a headscarf smiling outdoors, clear face",
+  "web:Queen Elizabeth Balmoral walking Highlands => Queen Elizabeth II walking on a country path at Balmoral",
+  "web:Richard Griffin Queen protection officer Sky News => former royal protection officer Richard Griffin",
+  "web:Richard Griffin Queen Elizabeth Balmoral walking => Queen Elizabeth II walking with her protection officer Richard Griffin at Balmoral",
+  "web:Balmoral Castle Scotland estate hills => Balmoral Castle in the Scottish Highlands",
+  "web:Scottish Highlands Cairngorms country trail => a scenic walking path in the Scottish Highlands near Balmoral",
+  "web:Queen Elizabeth holding Leica camera taking photo => Queen Elizabeth II holding a camera and taking a photograph",
+  "web:エリザベス女王 カメラ 撮影 => Queen Elizabeth II holding up a camera taking a picture",
+  "web:Queen Elizabeth laughing smiling warmly portrait => Queen Elizabeth II laughing warmly with a mischievous smile, clear face",
+  "web:Queen Elizabeth waving smiling portrait => Queen Elizabeth II smiling and waving warmly",
+  "web:Queen Elizabeth Platinum Jubilee portrait 2022 => portrait of Queen Elizabeth II smiling warmly",
+  "web:young Princess Elizabeth Balmoral Castle Scotland => young Princess Elizabeth at Balmoral Castle in Scotland",
+  "web:エリザベス女王 スカーフ コート 散歩 => Queen Elizabeth II in a headscarf and coat in the countryside",
+  "music:Gymnopédie Satie piano"
+ ],
+ "scenes": [
+  {
+   "label": "カメラを渡した観光客",
+   "era": "スコットランド",
+   "headline": "女王にカメラを\n渡した観光客",
+   "lines": [
+    {
+     "text": "散歩中のエリザベス女王に、それとは気づかずカメラを渡して撮影を頼んだ観光客がいました。",
+     "quote": true
+    }
+   ]
+  },
+  {
+   "label": "バルモラルの散歩",
+   "era": "バルモラル城",
+   "headline": "飾らないスカーフ姿の\n散歩道",
+   "lines": [
+    "スコットランドのバルモラル城の近くを、女王が飾らないコートとスカーフ姿で歩いていたときのことです。",
+    "そばにいたのは、長年女王を守り続けた警護官のグリフィンただ一人でした。"
+   ]
+  },
+  {
+   "label": "旅行者との遭遇",
+   "era": "バルモラル周辺",
+   "headline": "女王とは気づかず\n声をかけた旅行者",
+   "lines": [
+    "そこへアメリカ人の旅行者が通りかかり、目の前の老婦人が女王とは気づかず話しかけます。",
+    "「このあたりにはよく来られるのですか」と聞かれると、女王は穏やかに微笑んで答えました。"
+   ]
+  },
+  {
+   "label": "八十年以上",
+   "era": "女王の微笑み",
+   "headline": "子どものころから\n八十年以上",
+   "lines": [
+    {
+     "text": "「ええ、子どものころから八十年以上ずっと来ていますよ」。",
+     "say": "「ええ、こどものころからはちじゅうねんいじょうずっときていますよ」。"
+    },
+    {
+     "text": "驚いた旅行者が、「八十年も来ているなら、エリザベス女王に会ったことがあるでしょう」と尋ねます。",
+     "say": "おどろいたりょこうしゃが、「はちじゅうねんもきているなら、エリザベスじょおうにあったことがあるでしょう」とたずねます。"
+    }
+   ]
+  },
+  {
+   "label": "女王の切り返し",
+   "era": "とっさの機転",
+   "headline": "私はないけれど\nこちらの彼は",
+   "lines": [
+    "すると女王は顔色ひとつ変えず、隣の警護官を指さしてこう返しました。",
+    {
+     "text": "「私はないけれど、こちらのディッキーはいつも女王に会っていますよ」。",
+     "quote": true
+    }
+   ]
+  },
+  {
+   "label": "シャッターを切る女王",
+   "era": "まさかの頼み事",
+   "headline": "女王本人に\n手渡されたカメラ",
+   "lines": [
+    "すっかり信じた旅行者は警護官と肩を組み、なんと女王本人にカメラを手渡したのです。",
+    "「すみません、僕たち二人の写真を撮ってもらえますか」。"
+   ]
+  },
+  {
+   "label": "記念写真",
+   "era": "神対応",
+   "headline": "正体を隠したまま\n記念写真へ",
+   "lines": [
+    "女王は正体を隠したまま快くシャッターを切り、さらに自分も並んで記念写真に収まりました。"
+   ]
+  },
+  {
+   "label": "いたずらな笑顔",
+   "era": "去り際の一言",
+   "headline": "正体を知ったら\nどんな顔をするかしら",
+   "lines": [
+    "手を振って去る背中を見送りながら、女王はいたずらっぽく笑って言いました。",
+    {
+     "text": "「あの子たちが帰国して友人に写真を見せたとき、誰かが私の正体を教えてくれたら、どんな顔をするかしらね」。",
+     "quote": false
+    }
+   ]
+  }
+ ]
+}
