@@ -1,0 +1,137 @@
+{
+ "channel": "k10",
+ "issue": 56,
+ "stage": "find",
+ "style": "magazine",
+ "kicker": "英国王室秘話",
+ "title": "夫の不倫相手カミラと二人きりになった夜、ダイアナ妃が返した一言",
+ "source": "アンドリュー・モートン著『ダイアナ妃の真実』（1992年、ケンジントン宮殿での本人録音テープ記録）ほか",
+ "date": "2026-12-05",
+ "pace": {
+  "speed": 1.25,
+  "line_pause": 0.05,
+  "scene_pause": 0.15
+ },
+ "audio": {
+  "loudness": 2.4,
+  "voice": 1.4
+ },
+ "fx": {
+  "motion": true,
+  "depth": true,
+  "text": true,
+  "face": true,
+  "enhance": true
+ },
+ "searches": [
+  "file:stories/media/library/k10-2026-11-21-bbc-interview/20-2.jpg",
+  "file:stories/media/library/k10-2026-11-27-diana-last-call/9-4.jpg",
+  "wiki:Diana, Princess of Wales",
+  "wiki:Queen Camilla",
+  "wiki:Charles III",
+  "wiki:Kensington Palace",
+  "web:Princess Diana 1989 evening gown portrait serious => Princess Diana in 1989 wearing an evening gown with a determined dignified expression, clean press photo",
+  "web:Princess Diana late 1980s close up portrait => close-up photograph of Princess Diana in the late 1980s, clear face, high resolution",
+  "web:Prince Charles and Princess Diana 1989 sombre => Prince Charles and Princess Diana looking tense together in the late 1980s, press photo",
+  "web:Camilla Parker Bowles 1980s 1990s party photo => Camilla Parker Bowles in the late 1980s or early 1990s at a social event, clean photo",
+  "web:Prince Charles Camilla Parker Bowles young 1980s => Prince Charles and Camilla Parker Bowles speaking together in earlier years",
+  "web:Princess Diana looking straight ahead intense gaze portrait => Princess Diana looking directly at camera with calm piercing blue eyes, clean portrait",
+  "web:Princess Diana evening dress walking arriving 1989 => Princess Diana arriving alone at an evening event in 1989, press photograph",
+  "web:Kensington Palace London exterior => Kensington Palace in London",
+  "web:Princess Diana 1991 portrait dignified => Princess Diana in 1991 looking strong and poised, clean press portrait",
+  "music:Satie Gnossienne piano",
+  "music:Chopin Nocturne C sharp minor piano"
+ ],
+ "scenes": [
+  {
+   "label": "凍りついた夜会",
+   "era": "1989年 ロンドン",
+   "headline": "不倫相手と二人きりの夜\n空気が凍った一言",
+   "lines": [
+    {
+     "text": "夫の不倫相手カミラと二人きりになった夜、ダイアナ妃が返した一言に空気が凍りつきました。",
+     "say": "夫の不倫相手カミラと二人きりになった夜、ダイアナヒが返したヒトコトに空気が凍りつきました。",
+     "quote": true
+    }
+   ]
+  },
+  {
+   "label": "二十七歳の決意",
+   "era": "1989年2月",
+   "headline": "来ないはずの夜会へ\n向かった決意",
+   "lines": [
+    {
+     "text": "1989年、チャールズ皇太子とカミラの密かな関係に苦しんでいた二十七歳のダイアナ妃は、ある決意を胸に夜会へ向かいます。",
+     "say": "1989年、チャールズ皇太子とカミラの密かな関係に苦しんでいた二十七歳のダイアナヒは、ある決意を胸にヤカイへ向かいます。"
+    },
+    {
+     "text": "夫の友人ばかりの会場に、来ないはずのダイアナ妃が現れた瞬間、客たちは息を呑みました。",
+     "say": "夫の友人ばかりの会場に、来ないはずのダイアナヒが現れた瞬間、客たちは息を呑みました。"
+    }
+   ]
+  },
+  {
+   "label": "下の部屋へ",
+   "era": "消えた二人",
+   "headline": "カミラと少し\n話したいの",
+   "lines": [
+    {
+     "text": "食後、二階から二人の姿が消えたことに気づいたダイアナ妃は、一人で下の部屋へ足を踏み入れます。",
+     "say": "食後、二階から二人の姿が消えたことに気づいたダイアナヒは、一人でシタの部屋へ足を踏み入れます。"
+    },
+    {
+     "text": "親しげに話す二人を前に、ダイアナ妃は静かな声で「カミラと少し話したいの」と告げました。",
+     "say": "親しげに話す二人を前に、ダイアナヒは静かな声で「カミラと少し話したいの」と告げました。"
+    }
+   ]
+  },
+  {
+   "label": "二人きりの対峙",
+   "era": "震える声",
+   "headline": "私を馬鹿だと\n思わないで",
+   "lines": [
+    {
+     "text": "青ざめたチャールズが階段を駆け上がり、二人きりになると、ダイアナ妃は震える声を抑えて切り出します。",
+     "say": "青ざめたチャールズが階段を駆け上がり、二人きりになると、ダイアナヒは震える声を抑えて切り出します。"
+    },
+    "「二人の間に何があるか、私はすべて知っているわ。私を馬鹿だと思わないで」。"
+   ]
+  },
+  {
+   "label": "カミラの挑発",
+   "era": "悪びれぬ言葉",
+   "headline": "これ以上\n何が欲しいの",
+   "lines": [
+    "ところがカミラは悪びれもせず、こんな言葉を返してきたのです。",
+    "「世界中の男があなたに夢中だし、可愛い王子も二人いるのに、これ以上何が欲しいの」。"
+   ]
+  },
+  {
+   "label": "ダイアナ妃の一言",
+   "era": "真っすぐな瞳",
+   "headline": "私が欲しいのは\n自分の夫よ",
+   "lines": [
+    {
+     "text": "ダイアナ妃はカミラの目をまっすぐ見つめ、たった一言だけ言い返しました。",
+     "say": "ダイアナヒはカミラの目をまっすぐ見つめ、たったヒトコトだけ言い返しました。"
+    },
+    {
+     "text": "「私が欲しいのは、自分の夫よ」。",
+     "quote": true
+    },
+    "カミラは何も言い返せず、ただ目を伏せて黙り込みました。"
+   ]
+  },
+  {
+   "label": "初めて立てた夜",
+   "era": "1991年 録音テープ",
+   "headline": "初めて自分の足で\n立てた夜",
+   "lines": [
+    {
+     "text": "二年後に宮殿の部屋で密かに録音したテープに、ダイアナ妃は「死ぬほど怖かったけれど、初めて自分の足で立てた夜だった」と残しています。",
+     "say": "二年後に宮殿の部屋で密かに録音したテープに、ダイアナヒは「死ぬほど怖かったけれど、初めて自分の足で立てた夜だった」と残しています。"
+    }
+   ]
+  }
+ ]
+}
