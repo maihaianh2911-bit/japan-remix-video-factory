@@ -1,4 +1,4 @@
-# Kênh 2 · Hoàng gia Anh
+# Kênh 2 · Nét đẹp Hoàng gia Anh
 
 Video của kênh, mới nhất ở trên. Bấm **video**, rồi nút tải về (Download raw file) để lưu video; **caption** là lời giới thiệu để đăng kèm video, **nguồn ảnh** để dán vào phần mô tả.
 
