@@ -1,7 +1,7 @@
 {
  "channel": "k10",
  "issue": 56,
- "stage": "find",
+ "stage": "render",
  "style": "magazine",
  "kicker": "英国王室秘話",
  "title": "夫の不倫相手カミラと二人きりになった夜、ダイアナ妃が返した一言",
@@ -53,6 +53,27 @@
      "say": "夫の不倫相手カミラと二人きりになった夜、ダイアナヒが返したヒトコトに空気が凍りつきました。",
      "quote": true
     }
+   ],
+   "why": "Lần lượt giới thiệu Diana và Camilla bằng ảnh tư liệu.",
+   "photo": [
+    {
+     "pick": "8-12",
+     "move": "push-in",
+     "focus": [
+      0.5,
+      0.18
+     ],
+     "fit": "contain"
+    },
+    {
+     "pick": "10-1",
+     "move": "pull-back",
+     "focus": [
+      0.5,
+      0.36
+     ],
+     "fit": "contain"
+    }
    ]
   },
   {
@@ -67,6 +88,28 @@
     {
      "text": "夫の友人ばかりの会場に、来ないはずのダイアナ妃が現れた瞬間、客たちは息を呑みました。",
      "say": "夫の友人ばかりの会場に、来ないはずのダイアナヒが現れた瞬間、客たちは息を呑みました。"
+    }
+   ],
+   "why": "Charles và Diana cùng xuất hiện, rồi chuyển sang Diana trong váy dạ hội.",
+   "cut": "fade",
+   "photo": [
+    {
+     "pick": "1-1",
+     "move": "pull-back",
+     "focus": [
+      0.5,
+      0.49
+     ],
+     "fit": "contain"
+    },
+    {
+     "pick": "7-1",
+     "move": "push-in",
+     "focus": [
+      0.5,
+      0.36
+     ],
+     "fit": "contain"
     }
    ]
   },
@@ -83,6 +126,28 @@
      "text": "親しげに話す二人を前に、ダイアナ妃は静かな声で「カミラと少し話したいの」と告げました。",
      "say": "親しげに話す二人を前に、ダイアナヒは静かな声で「カミラと少し話したいの」と告げました。"
     }
+   ],
+   "why": "Từ Charles sang Camilla, người mà Diana muốn gặp.",
+   "cut": "fade",
+   "photo": [
+    {
+     "pick": "5-9",
+     "move": "push-in",
+     "focus": [
+      0.5,
+      0.49
+     ],
+     "fit": "contain"
+    },
+    {
+     "pick": "10-3",
+     "move": "pull-back",
+     "focus": [
+      0.5,
+      0.49
+     ],
+     "fit": "contain"
+    }
    ]
   },
   {
@@ -95,6 +160,28 @@
      "say": "青ざめたチャールズが階段を駆け上がり、二人きりになると、ダイアナヒは震える声を抑えて切り出します。"
     },
     "「二人の間に何があるか、私はすべて知っているわ。私を馬鹿だと思わないで」。"
+   ],
+   "why": "Diana nói, rồi chuyển góc nhìn sang Camilla.",
+   "cut": "fade",
+   "photo": [
+    {
+     "pick": "7-7",
+     "move": "pull-back",
+     "focus": [
+      0.5,
+      0.49
+     ],
+     "fit": "contain"
+    },
+    {
+     "pick": "10-1",
+     "move": "push-in",
+     "focus": [
+      0.5,
+      0.36
+     ],
+     "fit": "contain"
+    }
    ]
   },
   {
@@ -104,6 +191,28 @@
    "lines": [
     "ところがカミラは悪びれもせず、こんな言葉を返してきたのです。",
     "「世界中の男があなたに夢中だし、可愛い王子も二人いるのに、これ以上何が欲しいの」。"
+   ],
+   "why": "Camilla rồi đến nét mặt Diana khi nghe câu hỏi.",
+   "cut": "fade",
+   "photo": [
+    {
+     "pick": "10-4",
+     "move": "push-in",
+     "focus": [
+      0.5,
+      0.36
+     ],
+     "fit": "contain"
+    },
+    {
+     "pick": "8-7",
+     "move": "pull-back",
+     "focus": [
+      0.5,
+      0.36
+     ],
+     "fit": "contain"
+    }
    ]
   },
   {
@@ -120,6 +229,28 @@
      "quote": true
     },
     "カミラは何も言い返せず、ただ目を伏せて黙り込みました。"
+   ],
+   "why": "Giữ chân dung Diana ở lời đáp và lùi về Camilla.",
+   "cut": "fade",
+   "photo": [
+    {
+     "pick": "8-13",
+     "move": "pull-back",
+     "focus": [
+      0.5,
+      0.49
+     ],
+     "fit": "contain"
+    },
+    {
+     "pick": "10-1",
+     "move": "push-in",
+     "focus": [
+      0.5,
+      0.36
+     ],
+     "fit": "contain"
+    }
    ]
   },
   {
@@ -131,7 +262,34 @@
      "text": "二年後に宮殿の部屋で密かに録音したテープに、ダイアナ妃は「死ぬほど怖かったけれど、初めて自分の足で立てた夜だった」と残しています。",
      "say": "二年後に宮殿の部屋で密かに録音したテープに、ダイアナヒは「死ぬほど怖かったけれど、初めて自分の足で立てた夜だった」と残しています。"
     }
+   ],
+   "why": "Cung Kensington và chân dung Diana trong phần hồi tưởng.",
+   "cut": "dip",
+   "photo": [
+    {
+     "pick": "6-1",
+     "move": "push-in",
+     "focus": [
+      0.5,
+      0.49
+     ],
+     "fit": "contain"
+    },
+    {
+     "pick": "12-3",
+     "move": "pull-back",
+     "focus": [
+      0.5,
+      0.36
+     ],
+     "fit": "contain"
+    }
    ]
   }
- ]
+ ],
+ "music": {
+  "pick": "16-1",
+  "volume": 0.7
+ },
+ "review": "14/14"
 }
