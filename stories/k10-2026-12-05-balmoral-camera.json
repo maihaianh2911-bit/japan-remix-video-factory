@@ -1,8 +1,9 @@
 {
  "channel": "k10",
  "issue": 55,
- "stage": "find",
- "style": "full",
+ "stage": "render",
+ "review": "18/18",
+ "style": "album",
  "kicker": "英国王室の物語",
  "title": "それとは気づかずカメラを渡されたエリザベス女王の神対応",
  "source": "元王室警護官リチャード・グリフィンの証言（Sky News 2022年6月）ほか",
@@ -52,7 +53,20 @@
      "text": "散歩中のエリザベス女王に、それとは気づかずカメラを渡して撮影を頼んだ観光客がいました。",
      "quote": true
     }
-   ]
+   ],
+   "photo": [
+    {
+     "pick": "16-1",
+     "focus": [0.45, 0.22],
+     "move": "push-in"
+    },
+    {
+     "pick": "10-3",
+     "focus": [0.55, 0.25],
+     "move": "pull-back"
+    }
+   ],
+   "why": "Mở đầu: Nữ hoàng Elizabeth II trùm khăn quàng giản dị cười tươi ngoài trời, tiếp theo là cảnh bà tự cầm máy ảnh chụp."
   },
   {
    "label": "バルモラルの散歩",
@@ -61,7 +75,26 @@
    "lines": [
     "スコットランドのバルモラル城の近くを、女王が飾らないコートとスカーフ姿で歩いていたときのことです。",
     "そばにいたのは、長年女王を守り続けた警護官のグリフィンただ一人でした。"
-   ]
+   ],
+   "photo": [
+    {
+     "pick": "2-13",
+     "focus": [0.5, 0.4],
+     "move": "rise"
+    },
+    {
+     "pick": "16-2",
+     "focus": [0.48, 0.2],
+     "move": "push-in"
+    },
+    {
+     "pick": "6-2",
+     "focus": [0.55, 0.22],
+     "move": "push-in"
+    }
+   ],
+   "cut": "fade",
+   "why": "Lâu đài Balmoral ở Scotland, Nữ hoàng mặc áo khoác trùm khăn đi dạo và cựu sĩ quan cận vệ Richard Griffin."
   },
   {
    "label": "旅行者との遭遇",
@@ -70,7 +103,21 @@
    "lines": [
     "そこへアメリカ人の旅行者が通りかかり、目の前の老婦人が女王とは気づかず話しかけます。",
     "「このあたりにはよく来られるのですか」と聞かれると、女王は穏やかに微笑んで答えました。"
-   ]
+   ],
+   "photo": [
+    {
+     "pick": "9-4",
+     "focus": [0.5, 0.5],
+     "move": "pan-right"
+    },
+    {
+     "pick": "4-11",
+     "focus": [0.5, 0.24],
+     "move": "push-in"
+    }
+   ],
+   "cut": "slide",
+   "why": "Con đường mòn vùng cao nguyên Scotland và gương mặt hiền hậu của Nữ hoàng khi mỉm cười đáp lời du khách."
   },
   {
    "label": "八十年以上",
@@ -85,7 +132,21 @@
      "text": "驚いた旅行者が、「八十年も来ているなら、エリザベス女王に会ったことがあるでしょう」と尋ねます。",
      "say": "おどろいたりょこうしゃが、「はちじゅうねんもきているなら、エリザベスじょおうにあったことがあるでしょう」とたずねます。"
     }
-   ]
+   ],
+   "photo": [
+    {
+     "pick": "15-2",
+     "focus": [0.48, 0.52],
+     "move": "push-in"
+    },
+    {
+     "pick": "4-2",
+     "focus": [0.19, 0.43],
+     "move": "push-in"
+    }
+   ],
+   "cut": "fade",
+   "why": "Nữ hoàng gắn bó với lâu đài Balmoral suốt nhiều thập kỷ và cận gương mặt tươi tắn của bà trong chiếc khăn trùm đầu."
   },
   {
    "label": "女王の切り返し",
@@ -97,7 +158,21 @@
      "text": "「私はないけれど、こちらのディッキーはいつも女王に会っていますよ」。",
      "quote": true
     }
-   ]
+   ],
+   "photo": [
+    {
+     "pick": "3-3",
+     "focus": [0.55, 0.22],
+     "move": "push-in"
+    },
+    {
+     "pick": "6-3",
+     "focus": [0.52, 0.22],
+     "move": "pull-back"
+    }
+   ],
+   "cut": "flash",
+   "why": "Nữ hoàng giữ nét mặt tỉnh bơ dí dỏm và chỉ sang người cận vệ Richard Griffin đứng cạnh."
   },
   {
    "label": "シャッターを切る女王",
@@ -106,7 +181,21 @@
    "lines": [
     "すっかり信じた旅行者は警護官と肩を組み、なんと女王本人にカメラを手渡したのです。",
     "「すみません、僕たち二人の写真を撮ってもらえますか」。"
-   ]
+   ],
+   "photo": [
+    {
+     "pick": "16-9",
+     "focus": [1.0, 0.0],
+     "move": "push-in"
+    },
+    {
+     "pick": "10-6",
+     "focus": [0.5, 0.24],
+     "move": "push-in"
+    }
+   ],
+   "cut": "slide",
+   "why": "Nữ hoàng mặc áo khoác trùm khăn cầm chiếc máy ảnh trên tay chuẩn bị bấm máy cho du khách."
   },
   {
    "label": "記念写真",
@@ -114,7 +203,21 @@
    "headline": "正体を隠したまま\n記念写真へ",
    "lines": [
     "女王は正体を隠したまま快くシャッターを切り、さらに自分も並んで記念写真に収まりました。"
-   ]
+   ],
+   "photo": [
+    {
+     "pick": "10-8",
+     "focus": [0.65, 0.35],
+     "move": "push-in"
+    },
+    {
+     "pick": "16-5",
+     "focus": [0.48, 0.22],
+     "move": "pull-back"
+    }
+   ],
+   "cut": "fade",
+   "why": "Khoảnh khắc Nữ hoàng đưa máy ảnh lên ngắm bấm máy và dáng đứng thân thiện khi cùng chụp ảnh kỷ niệm."
   },
   {
    "label": "いたずらな笑顔",
@@ -122,11 +225,31 @@
    "headline": "正体を知ったら\nどんな顔をするかしら",
    "lines": [
     "手を振って去る背中を見送りながら、女王はいたずらっぽく笑って言いました。",
+    "「あの子たちが帰国して友人に写真を見せたとき、誰かが私の正体を教えてくれたら、どんな顔をするかしらね」。"
+   ],
+   "photo": [
     {
-     "text": "「あの子たちが帰国して友人に写真を見せたとき、誰かが私の正体を教えてくれたら、どんな顔をするかしらね」。",
-     "quote": false
+     "pick": "13-5",
+     "focus": [0.45, 0.25],
+     "move": "pan-left"
+    },
+    {
+     "pick": "16-14",
+     "focus": [0.45, 0.24],
+     "move": "push-in"
+    },
+    {
+     "pick": "14-2",
+     "focus": [0.52, 0.25],
+     "move": "pull-back"
     }
-   ]
+   ],
+   "cut": "dip",
+   "why": "Nữ hoàng vẫy tay tạm biệt, bật cười tinh nghịch và khép lại bằng bức chân dung ấm áp bên khung cửa lâu đài."
   }
- ]
+ ],
+ "music": {
+  "pick": "17-1",
+  "volume": 0.7
+ }
 }

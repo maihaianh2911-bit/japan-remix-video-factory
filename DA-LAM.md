@@ -27,6 +27,7 @@ Cùng một người thì được làm tiếp, cùng một chuyện thì không
 | 02/12/2026 | 爆撃されてよかった エリザベス女王の母とロンドン大空襲 | Mẹ Nữ hoàng Elizabeth bị dân London la ó khi bị ném bom; bà ở lại, nói "bị ném bom cũng tốt"; 5 năm sau hai con gái đứng giữa đám đông reo hò | `k10-2026-12-02-blitz` |
 | 02/12/2026 | 妹の恋と女王 エリザベス女王とマーガレット王女 | Nữ hoàng bị nói 50 năm là chia cắt mối tình của em gái Margaret; hồ sơ mật cho thấy bà không muốn cản (kể lại chuyện 24/11 theo góc Nữ hoàng, chủ kênh bảo thử lại, có ảnh cắt từ video nguồn) | `k10-2026-12-02-margaret-sisters` |
 | 03/12/2026 | 18歳の誕生日の子犬 エリザベス女王とコーギー | Nữ hoàng sống cùng corgi 78 năm từ chú chó cha tặng năm 18 tuổi; ngày quan tài bà về Windsor, hai chú corgi đứng đợi | `k10-2026-12-03-corgi` |
+| 05/12/2026 | それとは気づかずカメラを渡されたエリザベス女王の神対応 | Du khách Mỹ đi dạo gần lâu đài Balmoral không nhận ra Nữ hoàng Elizabeth II, hỏi bà đã từng gặp Nữ hoàng chưa và đưa máy ảnh nhờ bà chụp hộ | `k10-2026-12-05-balmoral-camera` |
 
 ## Kênh 12 — Bí mật Hoàng gia Anh (từ 5/12/2026: góc Tối — sóng gió hậu trường, đối đầu スカッと & bí mật cung điện · `英国王室秘話`)
 
