@@ -35,8 +35,7 @@ Bảng trên là kênh 2 (từ 5/12/2026: góc Sáng — `神対応`, hóm hỉn
 
 | Ngày | Chuyện (tiếng Nhật) | Ý chính | Tên kịch bản |
 | --- | --- | --- | --- |
-
-_Chưa có video nào._
+| 05/12/2026 | 夫の不倫相手カミラと二人きりになった夜、ダイアナ妃が返した一言 | Tiệc tối 1989: Diana 27 tuổi một mình xuống phòng dưới đối mặt Camilla, bị hỏi "còn muốn gì nữa" thì đáp "Thứ tôi muốn là chồng của tôi"; 2 năm sau kể lại trong băng ghi âm cho Andrew Morton (#56) | `k10-2026-12-05-diana-camilla-party` |
 
 Bản thử, không tính là video: `k10-2026-11-25-thu-giong-nu-himari`, `k10-2026-11-25-thu-giong-nu-no7` (thử giọng nữ, 25/11/2026).
 

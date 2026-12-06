@@ -1,7 +1,7 @@
 {
  "channel": "k10",
  "issue": 56,
- "stage": "find",
+ "stage": "render",
  "style": "magazine",
  "kicker": "英国王室秘話",
  "title": "夫の不倫相手カミラと二人きりになった夜、ダイアナ妃が返した一言",
@@ -53,7 +53,26 @@
      "say": "夫の不倫相手カミラと二人きりになった夜、ダイアナヒが返したヒトコトに空気が凍りつきました。",
      "quote": true
     }
-   ]
+   ],
+   "photo": [
+    {
+     "pick": "8-5",
+     "focus": [
+      0.45,
+      0.3
+     ],
+     "move": "push-in"
+    },
+    {
+     "pick": "10-6",
+     "focus": [
+      0.45,
+      0.22
+     ],
+     "move": "push-in"
+    }
+   ],
+   "why": "Mở đầu: gương mặt Diana trong váy dạ hội đen thập niên 1980, rồi chuyển ngay sang Camilla — người được nhắc tới đầu tiên trong câu."
   },
   {
    "label": "二十七歳の決意",
@@ -68,7 +87,43 @@
      "text": "夫の友人ばかりの会場に、来ないはずのダイアナ妃が現れた瞬間、客たちは息を呑みました。",
      "say": "夫の友人ばかりの会場に、来ないはずのダイアナヒが現れた瞬間、客たちは息を呑みました。"
     }
-   ]
+   ],
+   "photo": [
+    {
+     "pick": "1-1",
+     "focus": [
+      0.5,
+      0.4
+     ],
+     "move": "pull-back"
+    },
+    {
+     "pick": "11-2",
+     "focus": [
+      0.3,
+      0.3
+     ],
+     "move": "push-in"
+    },
+    {
+     "pick": "13-5",
+     "focus": [
+      0.47,
+      0.18
+     ],
+     "move": "rise"
+    },
+    {
+     "pick": "7-9",
+     "focus": [
+      0.8,
+      0.0
+     ],
+     "move": "push-in"
+    }
+   ],
+   "cut": "slide",
+   "why": "Diana và Charles ngồi xa cách, Charles với Camilla thời trẻ, rồi Diana bước tới buổi dạ tiệc năm 1989 giữa các vị khách."
   },
   {
    "label": "下の部屋へ",
@@ -83,7 +138,35 @@
      "text": "親しげに話す二人を前に、ダイアナ妃は静かな声で「カミラと少し話したいの」と告げました。",
      "say": "親しげに話す二人を前に、ダイアナヒは静かな声で「カミラと少し話したいの」と告げました。"
     }
-   ]
+   ],
+   "photo": [
+    {
+     "pick": "12-5",
+     "focus": [
+      0.47,
+      0.28
+     ],
+     "move": "push-in"
+    },
+    {
+     "pick": "10-20",
+     "focus": [
+      0.3,
+      0.3
+     ],
+     "move": "pull-back"
+    },
+    {
+     "pick": "12-3",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "move": "push-in"
+    }
+   ],
+   "cut": "fade",
+   "why": "Diana liếc nhận ra hai người biến mất, Charles và Camilla thân mật, rồi gương mặt Diana khi bình tĩnh nói muốn nói chuyện với Camilla."
   },
   {
    "label": "二人きりの対峙",
@@ -95,7 +178,35 @@
      "say": "青ざめたチャールズが階段を駆け上がり、二人きりになると、ダイアナヒは震える声を抑えて切り出します。"
     },
     "「二人の間に何があるか、私はすべて知っているわ。私を馬鹿だと思わないで」。"
-   ]
+   ],
+   "photo": [
+    {
+     "pick": "5-9",
+     "focus": [
+      0.5,
+      0.4
+     ],
+     "move": "push-in"
+    },
+    {
+     "pick": "8-12",
+     "focus": [
+      0.45,
+      0.22
+     ],
+     "move": "push-in"
+    },
+    {
+     "pick": "12-4",
+     "focus": [
+      0.5,
+      0.4
+     ],
+     "move": "rise"
+    }
+   ],
+   "cut": "flash",
+   "why": "Charles tái mặt bỏ lên lầu, Diana kìm giọng run, rồi ánh mắt nhìn thẳng khi nói 'tôi biết hết'."
   },
   {
    "label": "カミラの挑発",
@@ -104,7 +215,36 @@
    "lines": [
     "ところがカミラは悪びれもせず、こんな言葉を返してきたのです。",
     "「世界中の男があなたに夢中だし、可愛い王子も二人いるのに、これ以上何が欲しいの」。"
-   ]
+   ],
+   "photo": [
+    {
+     "pick": "10-17",
+     "focus": [
+      0.4,
+      0.12
+     ],
+     "move": "push-in"
+    },
+    {
+     "pick": "7-1",
+     "focus": [
+      0.4,
+      0.5
+     ],
+     "move": "pull-back"
+    },
+    {
+     "pick": "2-1",
+     "focus": [
+      0.45,
+      0.35
+     ],
+     "move": "push-in",
+     "fit": "contain"
+    }
+   ],
+   "cut": "hard",
+   "why": "Camilla thản nhiên trong váy dạ hội, Diana giữa rừng đèn flash ('cả thế giới mê cô'), Diana bên hai hoàng tử nhỏ."
   },
   {
    "label": "ダイアナ妃の一言",
@@ -120,7 +260,35 @@
      "quote": true
     },
     "カミラは何も言い返せず、ただ目を伏せて黙り込みました。"
-   ]
+   ],
+   "photo": [
+    {
+     "pick": "8-5",
+     "focus": [
+      0.45,
+      0.3
+     ],
+     "move": "close-up"
+    },
+    {
+     "pick": "9-1",
+     "focus": [
+      0.2,
+      0.3
+     ],
+     "move": "push-in"
+    },
+    {
+     "pick": "10-4",
+     "focus": [
+      0.5,
+      0.0
+     ],
+     "move": "push-in"
+    }
+   ],
+   "cut": "zoom",
+   "why": "Diana nhìn thẳng, câu 'thứ tôi muốn là chồng tôi' trên ảnh vợ chồng Diana – Charles, rồi Camilla cúi mặt im lặng."
   },
   {
    "label": "初めて立てた夜",
@@ -131,7 +299,32 @@
      "text": "二年後に宮殿の部屋で密かに録音したテープに、ダイアナ妃は「死ぬほど怖かったけれど、初めて自分の足で立てた夜だった」と残しています。",
      "say": "二年後に宮殿の部屋で密かに録音したテープに、ダイアナヒは「死ぬほど怖かったけれど、初めて自分の足で立てた夜だった」と残しています。"
     }
-   ]
+   ],
+   "photo": [
+    {
+     "pick": "14-1",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "move": "push-in"
+    },
+    {
+     "pick": "8-11",
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "move": "pull-back"
+    }
+   ],
+   "cut": "dip",
+   "why": "Cung điện Kensington nơi Diana bí mật ghi âm, rồi chân dung Diana đứng thẳng, điềm tĩnh — kết thúc."
   }
- ]
+ ],
+ "music": {
+  "pick": "17-1",
+  "volume": 0.7
+ },
+ "review": "20/20"
 }
