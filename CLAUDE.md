@@ -54,9 +54,11 @@ channels, the story file of every frame and the rules of the video channels are 
    - Each line is `{"text": …}` with an optional `"say"` (the reading in kana) and `"end": true` on the last line of a
      part (the scene pause follows it). Nothing else is needed: the voice is 青山龍星 without a `"voice"` key
      (`doodle/voice.py` since 8/12/2026), and Claude adds the music and the small sounds.
-   - **The length**: `python tools/readings.py doodle/stories/<name>` (it reads a drawn story since 8/12/2026). On the
-     three drawn videos measured it ran 1–3 % over the real voice (67.7 for 67.0 s, 94.3 for 92.0, 125.3 for 121.9),
-     and `doodle/voice.py` refuses a voice under 61 s: aim at an estimate of 64–65 s here.
+   - **The length**: `python tools/readings.py doodle/stories/<name>` (it reads a drawn story since 8/12/2026): aim
+     at 63–64 s, as on every channel; `doodle/voice.py` refuses a voice under 61 s. The tool was measured again on
+     8/12/2026 against the voice engine itself (0.3 s off on average for a whole story, 1.2 s at most: its notes),
+     and with the engine of the session running (`bash tools/voicevox_session.sh`) it measures instead of
+     estimating: 67.2, 92.0 and 121.9 s for the three drawn videos, whose real voices were 67.0, 92.0 and 121.9 s.
    - **The caption** as `doodle/stories/tenji-block/caption.txt`: a title line, 2–4 short sentences, a ※ note when
      something is unconfirmed, a line of hashtags with `#shorts`, and the last line `声：VOICEVOX:青山龍星　絵：すべて
      描きおろしのイラスト（写真は使っていません）`. (`python -m news.captions` checks the captions of the engine's own
