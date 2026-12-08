@@ -65,8 +65,11 @@ def main():
     assert "lies under" not in said(photo(tall, move="hold"), middle, height=render.PHOTO_HEIGHT)
     assert "lies under" not in said(photo(tall, move="hold"), low, height=render.PHOTO_HEIGHT)
     render.use_style("story")
-    # the first picture: large, and a photograph
-    assert render.hook_warnings(photo((1600, 1200))) == []
+    # the first picture: large, crisp, and a photograph
+    from dataclasses import replace
+    crisp = Image.effect_noise((1600, 1200), 60).convert("RGB")
+    assert render.hook_warnings(replace(photo(), image=crisp)) == []
+    assert "the first picture looks soft" in render.hook_warnings(photo((1600, 1200)))[-1]   # one flat tone
     assert "the first picture is small (800x600" in render.hook_warnings(photo((800, 600)))[0]
     assert "shown whole or marked flat" in render.hook_warnings(photo(fit="contain"))[0]
     assert "shown whole or marked flat" in render.hook_warnings(photo(depth=False))[0]

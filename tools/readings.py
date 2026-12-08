@@ -59,7 +59,24 @@ def main(path):
         import pyopenjtalk
     except ImportError:
         sys.exit("pip install pyopenjtalk   (the dictionary of the voice engine; then run this again)")
-    story = channels.inherit(json.loads(Path(path).read_text(encoding="utf-8")))
+    if Path(path).is_dir():   # a drawn story is a folder: doodle/stories/<name>/
+        path = Path(path) / "story.json"
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    if "scenes" not in raw and isinstance(raw.get("lines"), list):
+        # a drawn story (channel 8, doodle/stories/<name>/story.json): its lines in a row, a line with "end": true
+        # closes a scene (doodle/voice.py adds the scene pause there); without "pace", the pace doodle/voice.py takes
+        scenes, group = [], []
+        for line in raw["lines"]:
+            group.append(line)
+            if isinstance(line, dict) and line.get("end"):
+                scenes, group = scenes + [{"label": "", "lines": group}], []
+        scenes += [{"label": "", "lines": group}] if group else []
+        story = {**raw, "scenes": scenes,
+                 "pace": raw.get("pace") or {"speed": 1.2, "line_pause": 0.1, "scene_pause": 0.2}}
+        if not any(isinstance(line, dict) and line.get("end") for line in raw["lines"]):
+            story["pace"] = {**story["pace"], "scene_pause": 0.0}   # no scene is closed: no scene pause is added
+    else:
+        story = channels.inherit(raw)
     pace = story.get("pace") or {}
     speed = float(pace.get("speed", DEFAULT_SPEED))
     line_pause, scene_pause = float(pace.get("line_pause", 0.0)), float(pace.get("scene_pause", 0.0))

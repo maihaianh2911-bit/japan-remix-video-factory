@@ -1,10 +1,27 @@
-# Video đã làm — kênh 2, Nét đẹp Hoàng gia Anh (máy dựng k10, 世界の王室)
+# Video đã làm — repo japan-remix-video-factory
 
-Trang này để **không dựng trùng một chuyện hai lần**. Video trên GitHub có thể đã bị xoá (chủ kênh đã lưu về máy),
-nhưng danh sách này luôn được giữ. Trước khi viết kịch bản hoặc nhận một chuyện mới, Claude đọc trang này: chuyện đã
-có ở đây thì báo chủ kênh trước, không tự làm lại. Mỗi video mới thêm một dòng ở cuối bảng, cùng lúc đẩy kịch bản đi dựng.
+Trang này để **không làm trùng một chuyện hai lần**. Video trên GitHub có thể đã bị xoá (chủ kênh đã lưu về máy),
+nhưng danh sách này luôn được giữ. Bên viết kịch bản đọc trang này trước khi viết; Claude thêm một dòng vào cuối bảng
+của kênh khi video dựng xong. Cùng một người hay một đề tài thì được làm tiếp, cùng một chuyện thì không.
 
-Cùng một người thì được làm tiếp, cùng một chuyện thì không.
+**Từ 8/12/2026** repo này chỉ dựng **kênh 8 — Tâm lý hoạt hình 2D** (Claude vẽ bằng bộ vẽ `doodle/`). Hai kênh Hoàng
+gia Anh (2 và 12) đã dừng: tài khoản 2 nay là "Review phim A", tài khoản 12 nay là "Truyện 2ch gia đình A", cả hai dựng
+ở repo `japan-news-video-factory`. Hai bảng cũ giữ nguyên bên dưới để tra chống trùng.
+
+## Kênh 8 — Tâm lý hoạt hình 2D (từ 8/12/2026) (0 video)
+
+Kịch bản ở `doodle/stories/<tên>/story.json`, video ở `ve-<tên>/` trên nhánh `renders`.
+
+| Ngày | Chuyện (tiếng Nhật) | Ý chính | Phiếu | Tên kịch bản |
+| --- | --- | --- | --- | --- |
+
+## Video tâm lý vẽ trước 8/12/2026 (ĐÃ DỪNG — làm cho kênh 14 cũ của repo news; không ghi video mới vào đây)
+
+Không tính là video kênh 8, nhưng **đừng viết lại đúng hai bài này**: `hitonome-sakkaku` (人の目が気になる人に起きている3つの錯覚 — 3 ảo giác khiến mình sợ ánh mắt người khác, 2/12/2026)
+và `uso-boro` (嘘をつく人に、自分でボロを出させる6つの方法 — 6 cách khiến người nói dối tự lộ sơ hở, 3/12/2026). Danh sách mọi
+video vẽ: `doodle/README.md`.
+
+## Hoàng gia Anh, góc Sáng (ĐÃ DỪNG 8/12/2026 — trước là kênh 2, Nét đẹp Hoàng gia Anh; máy dựng k10, 世界の王室; không ghi video mới vào đây)
 
 | Ngày | Chuyện (tiếng Nhật) | Ý chính | Tên kịch bản |
 | --- | --- | --- | --- |
@@ -29,7 +46,7 @@ Cùng một người thì được làm tiếp, cùng một chuyện thì không
 | 03/12/2026 | 18歳の誕生日の子犬 エリザベス女王とコーギー | Nữ hoàng sống cùng corgi 78 năm từ chú chó cha tặng năm 18 tuổi; ngày quan tài bà về Windsor, hai chú corgi đứng đợi | `k10-2026-12-03-corgi` |
 | 05/12/2026 | それとは気づかずカメラを渡されたエリザベス女王の神対応 | Du khách Mỹ đi dạo gần lâu đài Balmoral không nhận ra Nữ hoàng Elizabeth II, hỏi bà đã từng gặp Nữ hoàng chưa và đưa máy ảnh nhờ bà chụp hộ | `k10-2026-12-05-balmoral-camera` |
 
-## Kênh 12 — Bí mật Hoàng gia Anh (từ 5/12/2026: góc Tối — sóng gió hậu trường, đối đầu スカッと & bí mật cung điện · `英国王室秘話`)
+## Hoàng gia Anh, góc Tối (ĐÃ DỪNG 8/12/2026 — trước là kênh 12, Bí mật Hoàng gia Anh; không ghi video mới vào đây) (từ 5/12/2026: góc Tối — sóng gió hậu trường, đối đầu スカッと & bí mật cung điện · `英国王室秘話`)
 
 Bảng trên là kênh 2 (từ 5/12/2026: góc Sáng — `神対応`, hóm hỉnh kiểu Anh & tình cảm gia đình · `英国王室の物語`). Chuyện đã có ở bảng nào thì không làm ở kênh kia.
 

@@ -383,7 +383,9 @@ def lists():
         k8, k9, k2, k12 = ((tree / f"kenh-{n}.md").read_text(encoding="utf-8") for n in (8, 9, 2, 12))
         # the k10 videos stand on the pages of the 14 channels, never on "Kênh 10" (Bóng chày và thể thao Nhật since 4/12/2026)
         assert not (tree / "kenh-10.md").exists() and "removed kenh-10.md" in result.stdout, result.stdout
-        assert k2.startswith("# Kênh 2 · Nét đẹp Hoàng gia Anh\n") and k12.startswith("# Kênh 12 · Bí mật Hoàng gia Anh\n"), (k2, k12)
+        # both pages say that their kind stopped on 8/12/2026 (the accounts 2 and 12 make another kind in the news repo)
+        assert k2.startswith("# Kênh 2 · Nét đẹp Hoàng gia Anh (dạng đã dừng 8/12/2026") \
+            and k12.startswith("# Kênh 12 · Bí mật Hoàng gia Anh (dạng đã dừng 8/12/2026"), (k2, k12)
         assert "k10-2026-11-19-d/" in k2 and "k10-2026-12-05-f/" in k2 and "k10-2026-12-05-e/" not in k2, k2
         assert "k10-2026-12-05-e/" in k12 and "k10-2026-12-05-f/" not in k12 and "-d/" not in k12, k12
         assert k8.startswith("# Kênh 8 · 芸能人3人 (3 nghệ sĩ…)"), k8

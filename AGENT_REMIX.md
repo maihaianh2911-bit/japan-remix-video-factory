@@ -1,5 +1,9 @@
 # Retold videos of channel 10 from an issue — runbook for Claude
 
+> **Stopped on 8/12/2026.** The British-royal videos of the engine channel k10 (accounts 2 and 12) are no longer made:
+> this runbook is the record of how they were. Since 8/12/2026 this repo makes channel 8 only (psychology, drawn in
+> 2D): the first section of `CLAUDE.md` says how, and who does what.
+
 > **Iron rules (owner, 16/11/2026; full text at the top of `CLAUDE.md`).** (1) Voice, script lines, subtitles and
 > on-screen text are in **Japanese**, never another language; check before the voice step and on the finished video.
 > (2) **No video under 61 seconds**: estimate before the voice step and read the real speech length after it; if it

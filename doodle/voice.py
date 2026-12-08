@@ -33,6 +33,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     pace = story.get("pace") or {}
     speed, line_pause, scene_pause = pace.get("speed", 1.2), pace.get("line_pause", 0.1), pace.get("scene_pause", 0.2)
+    # one voice for every video (iron rule 1): a story the script side pushes need not name it
+    story.setdefault("voice", {"speaker": "青山龍星", "style": "ノーマル"})
     speaker = speaker_id(story["voice"]["speaker"], story["voice"]["style"])
     lines, position = [], 0.0
     with wave.open(str(out / "voice.wav"), "wb") as output:

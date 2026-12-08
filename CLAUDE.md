@@ -1,5 +1,83 @@
 # japan-remix-video-factory — notes for Claude
 
+## 8/12/2026, the fixed division of labour and the 14 channels of today — read this first, it wins over everything below
+On 8/12/2026 the owner fixed who does what and what each of the 14 accounts makes ("Bây giờ phân công cố định như sau:
+phần kịch bản, đo độ dài 63–64 giây, sửa phát âm tiếng Nhật, viết caption và mở phiếu trên GitHub sẽ do bên viết kịch
+bản làm sẵn và đẩy lên main. Mày phụ trách toàn bộ phần kỹ thuật kho mã nguồn, xây khung hiển thị, cắt đoạn video nguồn,
+chọn ảnh và xuất video."). **This section wins over every older line of this file.** The whole table of the 14
+channels, the story file of every frame and the rules of the video channels are the first section of `CLAUDE.md` of
+`maihaianh2911-bit/japan-news-video-factory`, where 13 of the 14 channels are made; `python tools/video_issue.py
+--list` prints the table here too.
+
+### What this repo makes now: channel 8 only
+- **Channel 8, `[8. Tâm lý hoạt hình 2D]`: psychology, drawn in 2D** (owner: "tự dựng bằng bộ vẽ 2D doodle"), with the
+  kit of `doodle/` (its `README.md`: the Remotion way of `doodle/remotion/`, how a picture must say the idea, the
+  finish). No photographs, no source video.
+- **The British royal family is stopped** (8/12/2026): accounts 2 and 12 are now "Review phim A" and "Truyện 2ch gia
+  đình A", both made in `japan-news-video-factory`. No new k10 video is made. The engine (`news/`, `channels/k10.json`,
+  `remix-video.yml`), the stories, the picture library `stories/media/library/` and the two tables of `DA-LAM.md` stay
+  as the record; the rules of channels 2 and 12 (the tables of 4/12/2026, the approved rules and model scripts of
+  5/12/2026) were taken out of this file: `git show 12b662d:CLAUDE.md`. Everything below about k10, the British royals
+  and their issues is that record, not work to do.
+
+### Who does what
+- **The script side** (another assistant working with the owner) writes the script, measures it at 63–64 s, sets the
+  readings (`"say"`), writes the posting caption and opens the issue, and **pushes it all to `main`**.
+- **Claude** draws, voices, renders and delivers. **Claude writes no script and proposes none** (owner, 8/12/2026: "m
+  sẽ chỉ phụ trách dựng, m đéo biết viết kịch bản"): the script rules further down are the record of what the owner
+  asked of a script.
+
+### The coordination rules (owner, 8/12/2026: "để mọi chat sau đều tuân thủ")
+1. **An issue whose script and caption are on `main` is built as written.** Claude does not rewrite, shorten, lengthen
+   or reword the approved script or its caption; the one thing Claude may add is a `"say"` (the reading in kana) where
+   the voice reads a word wrongly. A fault of the script itself (a wrong name, a wrong character, a length outside
+   61–65 s) is said on the issue for the script side to fix; it is not fixed silently.
+2. **The picture rules, all four mandatory** (written for photographs and cuts; for a drawn video read "picture" as
+   "drawing"): **(a)** the first picture, at second 0.0, shows the main person clearly or the most striking scene, and
+   fits the opening line; **(b)** no picture and no cut is used twice in one video (this replaces "a picture may be
+   used again where it fits" of 19/11/2026); **(c)** no empty building, gate or street while the voice speaks of a
+   person; **(d)** after the render the frames of every second are looked at: no half face of a stranger cut by the
+   edge of the frame.
+
+### A channel-8 video, from the script side's push to the delivery
+1. **The script side pushes** `doodle/stories/<name>/story.json` and `doodle/stories/<name>/caption.txt` to `main`
+   (`<name>`: ASCII letters, digits and `-`), and opens the issue here: `python tools/video_issue.py 8 "<Japanese
+   title>" "<the idea in Vietnamese>"` (title `[8. Tâm lý hoạt hình 2D] …`, labels `remix` and `remix-busy`).
+   ```json
+   {"title": "人の目が気になる人に起きている3つの錯覚", "issue": 61,
+    "pace": {"speed": 1.25, "line_pause": 0.05, "scene_pause": 0.15},
+    "lines": [
+      {"text": "会議で、一言だけ、言葉に詰まった。"},
+      {"text": "その夜、布団に入っても、そのときの沈黙が、頭の中で何度もよみがえる。", "end": true},
+      {"text": "1つ目は、スポットライト効果です。", "say": "ひとつめは、スポットライトこうかです。"}]}
+   ```
+   - Each line is `{"text": …}` with an optional `"say"` (the reading in kana) and `"end": true` on the last line of a
+     part (the scene pause follows it). Nothing else is needed: the voice is 青山龍星 without a `"voice"` key
+     (`doodle/voice.py` since 8/12/2026), and Claude adds the music and the small sounds.
+   - **The length**: `python tools/readings.py doodle/stories/<name>` (it reads a drawn story since 8/12/2026). On the
+     three drawn videos measured it ran 1–3 % over the real voice (67.7 for 67.0 s, 94.3 for 92.0, 125.3 for 121.9),
+     and `doodle/voice.py` refuses a voice under 61 s: aim at an estimate of 64–65 s here.
+   - **The caption** as `doodle/stories/tenji-block/caption.txt`: a title line, 2–4 short sentences, a ※ note when
+     something is unconfirmed, a line of hashtags with `#shorts`, and the last line `声：VOICEVOX:青山龍星　絵：すべて
+     描きおろしのイラスト（写真は使っていません）`. (`python -m news.captions` checks the captions of the engine's own
+     stories only: it refuses this file by its name.)
+   - A push of files under `doodle/` starts no workflow: nothing is made until a chat takes the issue.
+2. **Claude builds it in the session** (`bash tools/setup_session.sh doodle` starts the voice engine here):
+   `python -m doodle.voice doodle/stories/<name>` (the voice and the moment of every character), the drawings in
+   `doodle/remotion/src/<Story>.tsx` on the shared kit, every still looked at, the render, `python -m doodle.sound`,
+   then a frame every second of the finished video. A drawing shows what its sentence says with the labels off
+   (`doodle/README.md`).
+3. **Published as the other drawn videos**: `ve-<name>/` on the `renders` branch (`video.mp4`, `subtitles.srt`,
+   `cover.jpg`, `caption.txt`, `credits.txt`, `status.json`), its line in `renders/ve.md` and in the table "Kênh 8" of
+   `DA-LAM.md`; the issue gets the links and ends on `remix-done`. Before that, `python tools/video_issue.py --story
+   doodle/stories/<name>/story.json` checks the channel of the issue against the table, and `--deliver
+   doodle/stories/<name>/story.json <folder>` takes the video and its caption out of `ve-<name>/` as
+   `kenh8-<name>.mp4` and `kenh8-<name>-caption.txt` for the owner.
+- The psychology videos drawn before (`hitonome-sakkaku`, `uso-boro`, made for channel 14 of the news repo, stopped on
+  4/12/2026) ran 92 and 122 s; a channel-8 video is 61–65 s like every other.
+- No trial of channel 8 was made on 8/12/2026: its way of drawing was approved on 27–29/11/2026 and its first script
+  comes from the script side.
+
 ## Iron rules (owner, 16/11/2026) — they come before everything else in this file
 1. **The video is in the channel's language: Japanese (tiếng Nhật).** The voice is **青山龍星 (ノーマル) for every video, held by the machine** (owner,
    27/11/2026: "Ép tất cả các kênh quay về giọng nhật cũ, k đổi lung tung nữa, giọng nam cũ của kênh hoàng gia nhật
@@ -112,115 +190,26 @@ colourised copy too (`web:… colorized`, `カラー化`) and prefer it when it 
 (Before 29/11/2026 the one exception was the videos that explain a style of art, owner 26/11/2026: "Cho phép m dùng
 ảnh AI", then "Ảnh AI tìm kiếm thôi, k tạo".)
 
-## The 14 channels after 4/12/2026: 4 topics, 4 chats — the two this repo makes (start here)
-On 4/12/2026 the owner had the TikTok numbers of all 14 accounts reviewed, then put the 14 channels on four topics, one
-format a channel ("ko, 4 nội dung cho đủ 14 kênh, dĩ nhiên là làm mỗi kênh 1 dạng nội dung, nghiên cứu xem"), with one
-chat a topic instead of one a channel, and said "bây giờ m chỉnh sửa lại 2 repo trên github đi, như những gì m vừa
-nói". The whole table, the evidence and the four chats are the section "The 14 channels after 4/12/2026" of
-`japan-news-video-factory`'s `CLAUDE.md`, and the numbers of every account are in `docs/KENH-NHAT.md` of
-`maihaianh2911-bit/japan-video-factory`. **This section wins over every older line of this file about which channel
-makes what.** This repo makes the British royal family, in **one chat, "Hoàng gia Anh"**, opened anew every day:
-
-| # | Channel (issue label) | The one format of the channel | Its rules | State on 5/12/2026 | Evidence (TikTok & Japanese YouTube Shorts) |
-| --- | --- | --- | --- | --- | --- |
-| 2 | Nét đẹp Hoàng gia Anh | **Light (`光`) — `神対応`, British wit & warm family moments (`英国王室の物語` / `英国王室の神対応`)**: one single incident of wit, poise or human warmth around the **4 faces Japan recognises at once** (Elizabeth II, Diana, Catherine, William + Charlotte/Louis) | "Channel 2 (Nét đẹp Hoàng gia Anh): approved rules of 5/12/2026" below | **locked in 5/12** | own: 101K Philip–Elizabeth, 4,871 Margaret; market Shorts: **3.63M** Elizabeth state banquet, **1.75M** Queen/Princess child `神対応`, **1.73M** William & Harry ceremony laugh, **994K** American tourists camera, **908K** Diana family photo, **596K** matching outfit, **325K** cake sword, **316K** veteran soldier |
-| 12 | Bí mật Hoàng gia Anh | **Shadow & Palace Secrets (`影` / `英国王室秘話`) — palace winds, `スカッと` counter-moves, contrasts & hidden royal rules** (Diana vs Camilla/Charles, Elizabeth/Catherine/William vs Meghan/Harry, secret palace protocols) | "Channel 12 (Bí mật Hoàng gia Anh): approved rules of 5/12/2026" below | **locked in 5/12** | market Shorts: **3.14M** Diana 10 days before death, **2.22M** Catherine cold glare at Meghan, **1.46M** Diana last trip tears, **1.21M** Diana unreturned jewel, **586K** Queen table/handbag secrets, **346K** Kate defending Charlotte, **210K** Camilla vs Diana party |
-
-- **Zero-overlap split by content angle ("Light vs Shadow", approved 5/12/2026 — replacing the 4/12 generation split)**:
-  - **Channel 2 (`[2. Nét đẹp Hoàng gia Anh]`, seal `英国王室の物語` or `英国王室の神対応`)** tells **warmth, `神対応`, British wit and loving family moments** (1 incident = 1 video).
-  - **Channel 12 (`[12. Bí mật Hoàng gia Anh]`, seal `英国王室秘話`)** tells **palace tension, `スカッと` counter-moves, contrasts and hidden royal protocols/tragedies**.
-  - Read both tables of `DA-LAM.md` before proposing any story so no event is ever told twice.
-
-### Channel 2 (Nét đẹp Hoàng gia Anh): approved rules of 5/12/2026 (owner: "ổn , đẩy đi")
-Replaces the 5-point lifelong-arc biography rules of 26/11–02/12/2026 (which exhausted Elizabeth's romantic biography and left 17 of 19 videos at 86–993 views). **Every new Channel 2 video follows these 6 rules:**
-1. **Topic & faces (`神対応` · British wit · warm family moments — 4 instantly recognised faces only)**:
-   - Lead every story with one of the **4 British royals Japanese viewers recognise in 1 second**: **Queen Elizabeth II, Princess Diana, Princess Catherine (Kate), or Prince William** (Princess Charlotte and Prince Louis appear beside them). Drop minor/older royals unfamiliar in Japan (George VI, Queen Mother, Edward VIII, James Wessex).
-   - Three proven pillars on Japanese YouTube (`60K–3.63M` views):
-     1. **Queen Elizabeth's legendary British wit & `神対応`** (handing her the camera at Balmoral 994K, protecting the Emperor at the state banquet 3.63M, cutting a cake with a ceremonial sword 325K, teasing a veteran guard 316K, matching outfits 596K, driving the Saudi Crown Prince…).
-     2. **Diana's & Catherine's warm `神対応` breaking cold protocol for children, patients & ordinary people** (908K, 1.75M, 180K, 150K, 60K in 5d).
-     3. **Heartwarming or funny family moments** of Elizabeth with her grandchildren, Diana with her boys, or William & Kate with George, Charlotte and Louis (1.73M, 280K, 213K, 140K).
-2. **Script structure — ONE single incident (`1事件 = 1動画`), never a 50–78-year biography timeline**:
-   - **Hook (≤ 56 characters, `"quote": true`, 4 rows max)**: jump straight into **the exact moment the unexpected or charming incident happens**, naming the famous royal in the first half and **holding back what they did or said next** (never give away a funeral/lifetime summary in line 1, and never jump back 50 years in sentence 2).
-   - **Body**: stay locked onto that **one single occasion** in chronological order, carried by **2–3 short, natural spoken quotes in `「」`** and concrete visual details.
-   - **Ending**: land on the witty punchline, the warm reaction on the spot, or a lingering visual image — never a moralising summary.
-   - **Length & pace**: `11–15` sentences, `"pace": {"speed": 1.25, "line_pause": 0.05, "scene_pause": 0.15}`, measured with `tools/readings.py` at **`63–64 s`** (rendered `61–65 s`).
-3. **Visuals, `<= 5s` clips & fast pacing (no `hold` on hook, no tiny `contain` boxes)**:
-   - **3–4.5 s per visual** (`16–22` photos/clips in a 64 s video; hook picture ≤ **5 s**, 2 visuals if scene 1 > 5 s; ≥ 2 visuals for any scene > 6 s, 3–4 if > 10 s). Every visual moves (`push-in`, `pull-back`, `pan-left`, `pan-right`); avoid `"fit": "contain"` unless showing a real letter/gravestone.
-   - **Short moving clips (`<= 5s`)**: when the owner sends a source video with clean real expressions/gestures, cut `<= 5s` clips (`stories/media/<story>/<clip>.mp4`, `file:…`), cropped clean of any burnt-in text/logos, **never placing two adjacent cuts from consecutive timestamps back-to-back** (interleave crisp high-res press photos `wiki:` / `web:` / `page:`).
-4. **Frame, seal, automatic sharpening (`enhance`) & hashtags**:
-   - Rotate among the three bright, warm frames **`"full"` · `"album"` · `"story"`** (never more than 2 videos in a row in the same frame; `"full"` first when tall crisp photos are available).
-   - Carry `"kicker": "英国王室の物語"` (or `"英国王室の神対応"`) — enforced by `tools/video_issue.py` from 5/12/2026 so Channel 2 and Channel 12 (`英国王室秘話`, `"magazine"`) never mix up!
-   - Carry `"fx": {"motion": true, "depth": true, "text": true, "face": true, "enhance": true}` so dull/small photos are automatically lit and upscaled with Real-ESRGAN (`news/enhance.py`).
-   - Posting caption hashtags: include `#イギリス王室 #英国王室` alongside `#世界の王室 #王室 #shorts` (plus character tags `#エリザベス女王` / `#キャサリン妃` / `#ダイアナ妃`).
-5. **Loudness & mood-matched music**:
-   - Carry `"audio": {"loudness": 2.4, "voice": 1.4}` (~`-9 LUFS`, matching `japan-news-video-factory`'s `"voice": 2.4`).
-   - **Music by mood**: **gentle piano** (`music:Gymnopédie Satie piano`, `music:Chopin Nocturne piano`, `music:Debussy Clair de lune piano` at `"volume": 0.7`) for witty / lighthearted `神対応` episodes; **the channel's bamboo flute** (`music/k10-sao-truc.mp3`, inherited default) for tender family / mother-and-child stories.
-6. **Autonomous daily topic radar**:
-   - Scan proven `60K–3.63M` Shorts on `王室の光と影` (`@Light-and-Shadow-of-Royalty`, `UCUx7BQWRiO1JWpY1yhfpHOQ`), `Royal Secrets 王室の秘密` (`@secretsofroyal`, `UCP03JOOZhsqQWyo5mLZj7Yg`), `ロイヤル・アーカイブ` (`UCiQ8wwKNSpMZ4COFJkQlPxg`) and `記憶映像` (`UCm57Yb5LbEVfXng1mS1DeiQ`), cross-check in royal memoirs / BBC / Telegraph (e.g. protection officer Richard Griffin, royal chef Darren McGrady), rewrite 100% in our own words, and note memoir/recollection context in `※` in the caption.
-- **Approved model script of 5/12/2026** (American tourists at Balmoral handing their camera to Queen Elizabeth without recognising her — 994K views on Japanese YouTube; 14 sentences, ~63.6 s at 1.25; `"style": "full"`, `"kicker": "英国王室の物語"`, gentle piano; owner: "ổn , đẩy đi"):
-  散歩中のエリザベス女王に、それとは気づかずカメラを渡して撮影を頼んだ観光客がいました。スコットランドのバルモラル城の近くを、女王が飾らないコートとスカーフ姿で歩いていたときのことです。そばにいたのは、長年女王を守り続けた警護官のグリフィンただ一人でした。そこへアメリカ人の旅行者が通りかかり、目の前の老婦人が女王とは気づかず話しかけます。「このあたりにはよく来られるのですか」と聞かれると、女王は穏やかに微笑んで答えました。「ええ、子どものころから八十年以上ずっと来ていますよ」。驚いた旅行者が、「八十年も来ているなら、エリザベス女王に会ったことがあるでしょう」と尋ねます。すると女王は顔色ひとつ変えず、隣の警護官を指さしてこう返しました。「私はないけれど、こちらのディッキーはいつも女王に会っていますよ」。すっかり信じた旅行者は警護官と肩を組み、なんと女王本人にカメラを手渡したのです。「すみません、僕たち二人の写真を撮ってもらえますか」。女王は正体を隠したまま快くシャッターを切り、さらに自分も並んで記念写真に収まりました。手を振って去る背中を見送りながら、女王はいたずらっぽく笑って言いました。「あの子たちが帰国して友人に写真を見せたとき、誰かが私の正体を教えてくれたら、どんな顔をするかしらね」。
-  (※ note: recounted by former royal protection officer Richard Griffin on Sky News during the June 2022 Platinum Jubilee.)
-- **How a channel-12 video is made**: as a k10 video (`AGENT_REMIX.md`, the find and render workflow, the k10 frame,
-  voice, flute and loudness): the story is `stories/k10-<date>-<name>.json` with `"channel": "k10"` (the engine's
-  British-royal settings; no second channel file), its `"issue"` the channel-12 issue opened with
-  `python tools/video_issue.py 12 …` (title `[12. Bí mật Hoàng gia Anh] …`, labels `remix`, `k10`, `remix-plan` like channel
-  2), and its line in the table "Kênh 12" of `DA-LAM.md`. The pages `renders/kenh-2.md` and `renders/kenh-12.md`
-  list the videos of each (by the title of the issue; `kenh-10.md` until 4/12/2026).
-  Rumours of the Wales family (the tabloid Camilla feuds, Catherine's illness) are told as told and corrected in the
-  caption's ※ note, as k10 does; living children are never the target of a rumour.
-- **Channels 10 and 11 left this repo**: they are famous-people channels of `japan-news-video-factory` now (Người nổi
-  tiếng C and D). **Stopped on 4/12/2026**: sports news and society news (`tin-tuc/`), health (`health-sign5/`), and the
-  psychology videos of channel 14 drawn in `doodle/remotion`. Their rules were taken out of this file the same day
-  (owner: "các kênh cũ k hiệu quả thì xoá đi"; the section "Trials and stopped projects" says where they can still be
-  read). Their publish scripts check channels 10, 11 and 12 by their old titles and refuse the new ones on purpose.
-- The bullets of "How every chat works here" below about issues, pushes, setup, find folders and lengths still hold.
-
-### Channel 12 (Bí mật Hoàng gia Anh): approved rules of 5/12/2026 (owner: "ổn , đấy lên đi")
-Replaces the 4/12/2026 draft (which banned tension/conflict hooks, duplicated Channel 2's `story` frame and missed the 210K–3.14M palace-intrigue market). Channel 12 is **the British Royal counterpart to Channel 7 (`皇室秘話`)** — **0% overlap with Channel 2 (`光`)**. **Every new Channel 12 video follows these 6 rules:**
-1. **Three proven topic pillars (`英国王室秘話` — centred on the 4 instantly recognised faces: Elizabeth II, Diana, Catherine, William, with Camilla / Meghan / Harry as dramatic foils)**:
-   - **Pillar 1 — Princess Diana vs palace pressure, Charles & Camilla**: documented confrontations, hidden meanings behind her jewels/fashion, and final days (`3.14M` final lunch with her mother, `1.46M` final trip tears, `1.21M` Spencer Tiara unreturned after divorce, `786K` why she kept short hair, `210K` 1989 party confrontation with Camilla, `180K` why she abandoned hats and gloves). Never repeat any story already in `DA-LAM.md` (`bbc-interview`, `revenge-dress`, `diana-last-call`, `diana-jirai`, `william-kate-ring`).
-   - **Pillar 2 — Dignified `スカッと` counter-moves & contrasts without raising a voice**: Queen Elizabeth II, Princess Catherine and Prince William answering provocations through icy poise, protocol or a single razor-sharp line (`2.22M` Catherine's Windsor walkabout step that froze Meghan, Elizabeth II's iconic `「記憶は異なることもある」` *"Recollections may vary"* statement, `346K` Catherine protecting Charlotte, `188K` Meghan stepping ahead of the Queen).
-   - **Pillar 3 — Secret codes & strict protocols behind palace doors**: Elizabeth II's handbag signals to aides (placing her bag on the table = wrap up in 5 min; on the floor = rescue me immediately), breaking the white wand of office over the Queen's coffin (`178K`), and unusual royal dining/travel rules (`340K–586K`).
-2. **Script structure — 4-beat dramatic flow (`1事件 = 1動画`, `63–64 s` at `1.25`)**:
-   - **Beat 1 — Hook (≤ 56 characters, `"quote": true`, 4 rows max)**: name the famous royal immediately + plant the tense confrontation, brazen provocation or hidden palace rule by second 3, **holding back the counter-move or secret**.
-   - **Beat 2 — Escalate the pressure in sentences 2–3**: isolation in a hostile room, a provocative remark, media/court pressure, or a rigid royal custom.
-   - **Beat 3 — The `スカッと` turnaround or revelation**: answered calmly through **2–3 authentic spoken lines in `「」`** or decisive royal poise that leaves the other side speechless.
-   - **Beat 4 — Safe boundary & concrete visual ending**:
-     - Never use vulgar tabloid abuse (`大発狂`, `意地悪`) that risks strikes/defamation; place documented words and actions side by side so viewers feel the contrast themselves.
-     - **Living royal children** (George, Charlotte, Louis, Archie, Lilibet) are never the target of a rumour and appear only in official palace/public event photographs.
-     - **Diana's death**: never tell crash conspiracies as fact; never show post-crash car/tunnel imagery.
-     - Unconfirmed palace accounts are framed objectively (`「…と伝えられています」`) and explained in the caption's `※` note.
-     - End on a concrete visual scene or recorded testimony — never `"あなたはどう思いますか？"` or a preachy summary.
-   - **Length & pace**: `11–15` sentences, `"pace": {"speed": 1.25, "line_pause": 0.05, "scene_pause": 0.15}`, measured with `tools/readings.py` at **`63–64 s`** (rendered `61–65 s`).
-3. **Visuals, contrast cuts & `<= 5s` clips**:
-   - **3–4.5 s per visual** (`16–22` high-res press photos or `<= 5s` non-adjacent cropped clips per 64 s; hook ≤ **5 s**, ≥ 2 visuals if scene > 6 s).
-   - **Immediate face switch on contrasts**: in two-person tension scenes (Diana vs Camilla, Catherine vs Meghan, Elizabeth vs Harry/Meghan), **cut immediately to a clear close-up of the person currently named or speaking**.
-4. **Distinct visual identity, mandatory seal & sharpening**:
-   - Alternate **`"magazine"`** (crisp white weekly-magazine page with red rule — distinct from Channel 2's `"full"` / `"album"` / `"story"`) and **`"band"`** (`masthead` ≤ 12 chars when landscape press stills dominate).
-   - Carry `"kicker": "英国王室秘話"` — **enforced by `tools/video_issue.py` from 5/12/2026** so a Channel 12 video can never be confused with Channel 2 (`英国王室の物語` / `英国王室の神対応`).
-   - Carry `"fx": {"motion": true, "depth": true, "text": true, "face": true, "enhance": true}` (`news/enhance.py` auto-lighting & Real-ESRGAN upscale).
-   - Posting caption hashtags: `#イギリス王室 #英国王室 #王室の秘密 #世界の王室 #王室 #shorts` (plus character tags `#ダイアナ妃` / `#エリザベス女王` / `#キャサリン妃` / `#メーガン妃`).
-5. **Loudness & tense/dramatic piano**:
-   - Carry `"audio": {"loudness": 2.4, "voice": 1.4}`, voice `青山龍星`.
-   - **Music**: somber/dramatic classical piano (`music:Chopin Nocturne C sharp minor piano`, `music:Satie Gnossienne piano` at `"volume": 0.7`) to set apart Channel 12's palace-intrigue atmosphere from Channel 2's bright mood.
-6. **Autonomous daily topic radar**:
-   - Scan breakout Shorts on `王室の光と影` (`@Light-and-Shadow-of-Royalty`, `UCUx7BQWRiO1JWpY1yhfpHOQ`), `ロイヤル・アーカイブ` (`UCiQ8wwKNSpMZ4COFJkQlPxg`), `ArthurCharles` (`UChxbysUUM9V2YVz7BHOXoXQ`) and `レジェンドの裏話`, cross-check against authoritative memoirs and biographies (Andrew Morton's *Diana: Her True Story*, Robert Hardman, Valentine Low's *Courtiers*, BBC / Telegraph), and rewrite 100% in our own words.
-- **Approved model script of 5/12/2026** (February 1989 party — 27-year-old Princess Diana walking downstairs alone to confront Camilla face-to-face; 210K+ views on Japanese YouTube; 13 sentences, 615 kana, **64.0 s** at 1.25; `"style": "magazine"`, `"kicker": "英国王室秘話"`, dramatic piano; owner: "ổn , đấy lên đi"):
-  夫の不倫相手カミラと二人きりになった夜、ダイアナ妃が返した一言に空気が凍りつきました。1989年、チャールズ皇太子とカミラの密かな関係に苦しんでいた二十七歳のダイアナ妃は、ある決意を胸に夜会へ向かいます。夫の友人ばかりの会場に、来ないはずのダイアナ妃が現れた瞬間、客たちは息を呑みました。食後、二階から二人の姿が消えたことに気づいたダイアナ妃は、一人で下の部屋へ足を踏み入れます。親しげに話す二人を前に、ダイアナ妃は静かな声で「カミラと少し話したいの」と告げました。青ざめたチャールズが階段を駆け上がり、二人きりになると、ダイアナ妃は震える声を抑えて切り出します。「二人の間に何があるか、私はすべて知っているわ。私を馬鹿だと思わないで」。ところがカミラは悪びれもせず、こんな言葉を返してきたのです。「世界中の男があなたに夢中だし、可愛い王子も二人いるのに、これ以上何が欲しいの」。ダイアナ妃はカミラの目をまっすぐ見つめ、たった一言だけ言い返しました。「私が欲しいのは、自分の夫よ」。カミラは何も言い返せず、ただ目を伏せて黙り込みました。二年後に宮殿の部屋で密かに録音したテープに、ダイアナ妃は「死ぬほど怖かったけれど、初めて自分の足で立てた夜だった」と残しています。
-  (※ note: verbatim dialogue recorded by Princess Diana herself on cassette tapes in 1991 at Kensington Palace for Andrew Morton's *Diana: Her True Story*, 1992.)
-- **Its issues & files**: `stories/k10-<date>-<name>.json` (`"channel": "k10"`, `"kicker": "英国王室秘話"`), issue `python tools/video_issue.py 12 …` (title `[12. Bí mật Hoàng gia Anh] …`), table "Kênh 12" in `DA-LAM.md`.
+## The British royal channels of 4–5/12/2026 — stopped on 8/12/2026 (history)
+From 4/12/2026 this repo made the British royal family for two accounts: 2 (Nét đẹp Hoàng gia Anh, the light side:
+`神対応`, wit, warm family moments; seal `英国王室の物語` or `英国王室の神対応`) and 12 (Bí mật Hoàng gia Anh, the shadow side:
+palace tension and hidden rules; seal `英国王室秘話`), both in the engine's channel k10. On 8/12/2026 the owner gave both
+accounts a new kind, made in `japan-news-video-factory` (the first section of this file). Their tables of 4/12, the
+approved rules of 5/12/2026 and the two model scripts: `git show 12b662d:CLAUDE.md`. Their videos stay in `DA-LAM.md`
+(two tables marked `ĐÃ DỪNG`) and their pictures in `stories/media/library/`.
 
 ## How every chat works here (30/11/2026; still holds)
-A chat reads the iron rules and the rule changes above, then **its own channel's rules only** (channel 2: "The rules and
-risks of the channel"; channel 12: its basic rules above). Which chat makes which channel: the section above.
+A chat reads the first section of this file (8/12/2026), then the iron rules and the rule changes above. Since
+8/12/2026 the only channel made here is 8: where a bullet below speaks of `stories/<name>.json`, of a find folder or of
+a k10 story, it is the way of the engine's videos (the record); the way of a drawn video is the first section.
 
 - **Every video has one issue, opened with `tools/video_issue.py`, its title starting with the exact name of its
   channel** (owner, 30/11/2026, looking at GitHub's "Created by me" list: "Làm cách nào để tất cả video mai làm đều đc đẩy
   lên phần created by me, và phần tên kênh chính xác (cẩn thận nhầm)"). As soon as the owner approves the script, before
-  any story file is pushed or a video is published: `python tools/video_issue.py <2|12> "<Japanese title>" "<the
-  idea in Vietnamese>"`. It writes the title `[<number>. <channel name>] <Japanese title> — <the idea in Vietnamese>`
-  (the names of `docs/KENH-NHAT.md`), puts the channel's label (the same words) and `remix-busy` on it (and `remix`, `k10`,
-  `remix-plan`, which `AGENT_REMIX.md` reads), prints its number, and refuses a channel of the other repo
+  any story file is pushed or a video is published (since 8/12/2026 by the script side): `python tools/video_issue.py
+  8 "<Japanese title>" "<the idea in Vietnamese>"`. It writes the title `[<number>. <channel name>] <Japanese title> — <the idea in Vietnamese>`
+  (the names of `docs/KENH-NHAT.md`), puts the channel's label (the same words), `remix` and `remix-busy` on it, prints
+  its number, and refuses a channel of the other repo
   or a GitHub account that is not the owner's (the issue would not stand in "Created by me"). Never type a
   title by hand, never use an old one: this wins over every older title in this file and the READMEs (`[K10]`,
   `[Tin tức]`). The workflow's opening step runs only for titles starting with `[K` (the k10 form): in a chat nothing is
@@ -245,40 +234,25 @@ risks of the channel"; channel 12: its basic rules above). Which chat makes whic
   channel's notes (`stories/`, `captions/`, your table of `DA-LAM.md`).
 - **The channel number of a video comes from one place: the title of its issue** (owner, 04/12/2026: "cái này mà nhầm là
   đăng nhầm kênh đấy"). The video file and its folder carry no channel, so a wrong number is a video posted on the wrong
-  account. Three checks, all from the issue's title:
-  - **before the push that sets `stage: "render"`** (with the story's line already in its table of `DA-LAM.md`):
-    `python tools/video_issue.py --story stories/<name>.json`. It prints `ok: kênh <N> · <name>`, or stops on
-    `WRONG CHANNEL?` when the story's engine channel (a k10 story is 2's or 12's), its table of `DA-LAM.md` (each
-    heading says `kênh <N>`) or the people its first line names (below) belong to another channel. Then the issue was opened under the wrong
-    number (open a new one under the right channel and write its number in the story) or the story is wrong (fix it);
-  - **the delivery**: `python tools/video_issue.py --deliver stories/<name>.json <folder>` takes the finished video and
-    its caption from `renders` after the same check and names them `kenh<N>-<name>.mp4` and `kenh<N>-<name>-caption.txt`;
-    only that file is sent to the owner, and the message starts with `Kênh <N> · <channel name>`;
-  - **the download pages** on `renders` are `kenh-2.md` and `kenh-12.md` (`tools/channel_lists.py`): the workflow reads
-    the number from the issue's title into the video's `status.json`. The page was `kenh-10.md` (the engine's channel
-    k10) until 4/12/2026, and channel 10 is now Bóng chày và thể thao Nhật: it is removed at the next publish, never used again.
-  **From 5/12/2026 (`REMIX_SEAL_SPLIT`), the machine tells channels 2 and 12 apart directly by their mandatory seals**:
-  `"kicker": "英国王室の物語"` / `"英国王室の神対応"` for channel 2 (`"full"` / `"album"` / `"story"`), and `"kicker": "英国王室秘話"`
-  for channel 12 (`"magazine"` / `"band"`). A story dated from `2026-12-05` without its channel's seal, or carrying the
-  other channel's seal, stops immediately on `WRONG CHANNEL?` — while either channel may freely feature any of the 4 core
-  royals (Elizabeth II, Diana, Catherine, William). For the unsealed stories of `2026-12-04` (`kenya-queen`, `passage-sign`),
-  `--story` and `--deliver` still fall back to the `4/12/2026` first-line people check (`ALIKE` in `tools/video_issue.py`).
-  - **The workflow runs the same check itself** before it searches or renders a story whose issue carries a channel
-    number: a mismatch is not made, the issue gets `remix-failed` and the reason in Vietnamese. So a wrong channel
-    cannot reach a finished video even when a chat forgets `--story`.
-  - **When the check stops a story that is right all the same** (its main person is this channel's, though the first
-    line names the other side): ask the owner in the chat which channel the video is, then `python
-    tools/video_issue.py --confirm stories/<name>.json "<the owner's words>"`: the issue gets the label `Chủ kênh đã xác
-    nhận kênh` and a comment with those words, and the check passes. Never without the owner's word, and never for a
-    mismatch of the engine channel or of the table (those are fixed in the story or by a new issue).
-  - The word lists are `ALIKE` in `tools/video_issue.py` (the same file in `japan-news-video-factory`, where the list
-    channels 9, 11 and 14 share the `showa` frame); `python tools/video_issue_test.py` tries them on made-up stories.
-  - **Tried on GitHub on 04/12/2026**: a trial story about Diana under a channel-2 issue was refused at the step "Check
-    the story" (nothing searched, nothing rendered, the reason on the issue); the render of `k10-2026-12-03-corgi`,
-    run again by hand, passed the check, wrote `"kenh": 2` into its `status.json` and the workflow wrote `kenh-2.md`
-    and `kenh-12.md` itself.
-- **The tools of channels 2 and 12** (owner, 04/12/2026: "gán các công cụ edit, tìm ảnh, làm nét v..v..v cho tất cả
-  các kênh"), in the order of a video:
+  account. Two checks, both from the issue's title (the tool is the same file as in `japan-news-video-factory`):
+  - **before the video is published**: `python tools/video_issue.py --story doodle/stories/<name>/story.json` (or
+    `stories/<name>.json`). It prints `ok: kênh <N> · <name>`, or stops on `WRONG CHANNEL?` when the channel of the
+    issue is made in the other repo, when `DA-LAM.md` lists the story in another channel's table or in a `ĐÃ DỪNG`
+    table, or when the story is a k10 story under an issue of today's names (the British-royal kind is stopped);
+  - **the delivery**: `python tools/video_issue.py --deliver <story file> <folder>` takes the finished video and its
+    caption from `renders` after the same check and names them `kenh<N>-<name>.mp4` and `kenh<N>-<name>-caption.txt`;
+    only that file is sent to the owner, and the message starts with `Kênh <N> · <channel name>`.
+  - What was taken out on 8/12/2026 (the owner: "khi bên kịch bản mở phiếu mới không bị máy chặn lỗi WRONG CHANNEL"):
+    the seals that told channels 2 and 12 apart (`REMIX_SEAL_SPLIT`), the first-line word lists (`ALIKE`), `--confirm`
+    and the label `Chủ kênh đã xác nhận kênh`. An issue opened under an older name of its channel (`[2. Nét đẹp Hoàng
+    gia Anh]`, `[12. Bí mật Hoàng gia Anh]`) keeps it: only its table is compared. `python tools/video_issue_test.py`
+    tries the check on made-up stories.
+  - The workflow `remix-video.yml` still runs the check before it searches or renders an engine story
+    (`stories/<name>.json`); the pages `kenh-2.md` and `kenh-12.md` on `renders` list the British-royal videos made
+    until 5/12/2026 and get no new line.
+- **The tools of the engine's videos** (channels 2 and 12 until 8/12/2026; owner, 04/12/2026: "gán các công cụ edit,
+  tìm ảnh, làm nét v..v..v cho tất cả các kênh"), in the order of a video; a drawn video uses `tools/readings.py`,
+  `tools/video_issue.py` and the kit of `doodle/`:
   - the source video: `tools/video_frames.py` (a numbered sheet of its shots, stills cut clean), `tools/listen.py` (its
     words, when it has no captions);
   - the length: `tools/readings.py stories/<name>.json` (the reading of every line and the length, before a number is
@@ -293,14 +267,18 @@ risks of the channel"; channel 12: its basic rules above). Which chat makes whic
     child of a private person, a stranger in the front);
   - the review: `tools/review_picks.py`, then `"review": "<n>/<n>"`;
   - the caption: `python -m news.captions captions/<name>.txt`; the story: `python -m news.custom stories/<name>.json`;
-  - the issue: `tools/video_issue.py <2|12> …`; the channel before the render and at the delivery:
+  - the issue: `tools/video_issue.py <channel> …`; the channel before the render and at the delivery:
     `tools/video_issue.py --story` and `--deliver` (above).
 - **Make every video in its chat**: `remix-busy` on the issue while working, `remix-done` at the end. Whether GitHub
   can call a Claude task for this repo (the two secrets) was not checked on 30/11/2026; in `japan-news-video-factory` it
   cannot (the workflow says so on the issues).
 
 
-## What this repo makes
+## What this repo made until 8/12/2026 (the British royal family, engine channel k10) — the record
+**Stopped on 8/12/2026** (the first section of this file): from here to "Posting caption" the sections describe how a k10 video was
+made. They are kept so that the engine, the old stories and the picture library can be read; none of it is work to do,
+and the script lines in them are the script side's business now.
+
 Vertical Japanese shorts (1080×1920, a little over 61 s) of the British royal family, **in the engine's channel k10
 (世界の王室)**, for two TikTok channels since 4/12/2026: 2 (Nét đẹp Hoàng gia Anh) and 12 (Bí mật Hoàng gia Anh). Until 26/11/2026 it made
 four (k8 芸能人3人, k9 ネット炎上, k10, k11 歴史のなぜ); the owner dropped three of them (26/11/2026: "tao đã bỏ cả 8 9 10
@@ -756,8 +734,10 @@ sections: `git show cb5c2da:CLAUDE.md`.
   2 drawn videos left; asked whether to delete the videos of the stopped kinds: "Xoá hết"): their names stay on the
   pages `renders/tin-tuc.md`, `suc-khoe.md` and `ve.md`, which say that the kinds stopped and that their channel
   numbers (10, 11, 12) are the old ones, and in the issues.
-- **The drawn videos** (`doodle/`, Remotion: `doodle/README.md`, its list of videos), also used for the psychology
-  videos of channel 14 of `japan-news-video-factory` (stopped on 4/12/2026).
+- **The British royal family** (engine channel k10, accounts 2 and 12): stopped on 8/12/2026 (the first section).
+- **The drawn videos** (`doodle/`, Remotion: `doodle/README.md`, its list of videos) are not stopped: since 8/12/2026
+  they are channel 8 (the first section). The drawn history stories of 26–29/11/2026 and the psychology videos made
+  for channel 14 of `japan-news-video-factory` (stopped on 4/12/2026) are their record.
 - **The style-of-art videos** (the `gallery` frame of `news/render.py`, two trials under k10:
   `k10-2026-11-26-thu-art-nouveau`, `k10-2026-11-27-thu-taisho-roman`) and **the car tips** (`car-tips/README.md`).
 
