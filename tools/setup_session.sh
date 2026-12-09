@@ -37,7 +37,9 @@ for extra in "$@"; do
   case $extra in
     tin-tuc) voice; packages tin-tuc ;;
     health)  voice; packages health-sign5 ;;
-    doodle)  voice; packages doodle/remotion ;;
+    doodle)  voice; packages doodle/remotion
+             # the Mincho of src/PersonFrame.tsx is read from public/fonts/ (fonts/ is not kept in git)
+             if [[ -s $FONT ]]; then mkdir -p doodle/remotion/public/fonts && cp "$FONT" doodle/remotion/public/fonts/; fi ;;
     listen)  if python3 -m pip install -q sherpa-onnx numpy >/dev/null 2>&1; then say "speech to text" "ok (the model, 560 MB, comes with the first tools/listen.py)"; else say "speech to text" MISSING; fi ;;
     *)       say "$extra" "unknown (tin-tuc, health, doodle, listen)" ;;
   esac

@@ -1,0 +1,10 @@
+チャック・フィーニー（10秒の試作, 9/12/2026） — 出典
+声：VOICEVOX:青山龍星
+音楽：サティ「グノシエンヌ第1番」（Wikimedia Commons, public domain）— doodle/stories/hitonome-sakkaku/gnossienne1.ogg
+画像（動画の順）:
+01 The Atlantic Philanthropies — https://www.atlanticphilanthropies.org/wp-content/uploads/2016/03/MIChuckFeeneyfrombelowbluesky.jpg
+02 The Atlantic Philanthropies「Chuck Feeney's Story」 — https://www.atlanticphilanthropies.org/wp-content/uploads/2015/06/chuck-story-intro-banner_1400.jpg
+03 tin-tuc/public/images/bakurocho/train.jpg（このリポジトリ）
+04 japan-news-video-factory stories/media/library/yen-dollar/10000yen-bundles.jpg — fuku-chan.info
+05 The Atlantic Philanthropies — https://www.atlanticphilanthropies.org/wp-content/uploads/2018/10/cf-nav-1.jpg
+01, 02, 05 は著作権のある写真（自由なライセンスではない）。tools/upscale.py で拡大・鮮明化。
