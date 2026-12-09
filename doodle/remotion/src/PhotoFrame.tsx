@@ -1,4 +1,4 @@
-// The photo frame of channel 8 (9/12/2026, the first trial with searched pictures in place of drawings): the picture
+// The photo frame of channel 8's job kind (stopped on 9/12/2026; 9/12/2026, the first trial with searched pictures in place of drawings): the picture
 // fills the screen and drifts slowly (a push towards its `focus`, or a slow pan), a dark veil keeps the words legible,
 // and the voice's words stand big in the middle, one phrase at a time, keywords in yellow. No other text on screen
 // (the voice and the picture credits are in the caption and in credits.txt, as the owner wants for full-screen frames).

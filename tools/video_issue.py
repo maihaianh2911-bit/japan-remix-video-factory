@@ -36,14 +36,15 @@ What the check reads since 8/12/2026 (owner: "gỡ bỏ các khóa SEALS, REQUIR
 trên các kênh đã đổi nội dung … để khi bên kịch bản mở phiếu mới không bị máy chặn lỗi WRONG CHANNEL"):
   - the seal of channel 1 (unchanged): a channel-1 story carries 皇室の物語, 皇室の話題 or 皇室秘話, and those seals are
     channel 1's alone;
-  - the frames that belong to one kind: showa is channel 9's, bbs channel 7's, 2ch channels 12 and 13's, countdown
-    channel 14's (a story in one of them under another channel's issue was opened under the wrong number);
+  - the frames that belong to one kind: showa is channel 9's, bbs channel 7's, 2ch channel 12's, xpost channel 13's
+    (since 9/12/2026; 2ch was 12's and 13's until then), countdown channel 14's (a story in one of them under another
+    channel's issue was opened under the wrong number);
   - the table of DA-LAM.md that lists the story (each heading says "kênh <N>"), and a new story is not listed in a
     table of a stopped kind (its heading says ĐÃ DỪNG);
   - the repo: a channel's issue and story stand in the repo that makes it.
-The pairs that make the same kind on two accounts (2 and 11, 3 and 4, 5 and 10, 12 and 13) cannot be told apart by
+The pairs that make the same kind on two accounts (2 and 11, 3 and 4, 5 and 10) cannot be told apart by
 their content, and are not: the number in the issue's title decides. An issue whose title carries an older name of its
-channel ("[7. Hậu trường Hoàng gia Nhật]", "[14. Người hùng giữa lằn sinh tử]") is a video of the kind that channel
+channel ("[7. Hậu trường Hoàng gia Nhật]", "[14. Người hùng giữa lằn sinh tử]", "[8. Tâm lý hoạt hình 2D]") is a video of the kind that channel
 made then: only its table of DA-LAM.md is compared, so the old videos still pass.
 """
 import json
@@ -62,16 +63,16 @@ CHANNELS = {
     1: ("Hoàng gia Nhật trước Reiwa", NEWS, "b60205", "Hoàng gia Nhật: không ép một loại — tranh cãi, hậu trường (皇室秘話) và loại cũ đã có view (皇室の物語)"),
     2: ("Review phim A", NEWS, "1d76db", "Review phim tình cảm, phim truyền hình — cắt từ video chủ kênh gửi"),
     3: ("Sao Nhật A", NEWS, "e99695", "Sao Nhật: cắt video YouTube (kênh đã ra khỏi beta) — từ video chủ kênh gửi"),
-    4: ("Sao Nhật B", NEWS, "f9d0c4", "Sao Nhật: cắt video YouTube (so với kênh 3) — từ video chủ kênh gửi"),
+    4: ("Sao Nhật B", NEWS, "f9d0c4", "Khoa học vũ trụ: hành tinh, bão, con số so với Trái Đất — khung uchu (chốt 9/12/2026), ảnh NASA/ESA và ảnh thật máy tìm, hoạt hình Claude vẽ bằng code"),
     5: ("Review hoạt hình A", NEWS, "8b4513", "Review hoạt hình — cắt từ video chủ kênh gửi"),
-    6: ("Thế chiến 2", NEWS, "c5a572", "Thế chiến 2: cảnh quay YouTube xen ảnh tư liệu — từ video chủ kênh gửi"),
+    6: ("Thế chiến 2", NEWS, "c5a572", "Tài liệu lịch sử trầm tĩnh, nhiều số liệu, 90–100 giây — khung kiroku, ảnh tư liệu thật (từ 9/12/2026)"),
     7: ("Truyện bảng tin", NEWS, "0e8a16", "Truyện bảng tin: từng bài viết hiện lần lượt — tự dựng, khung bbs"),
-    8: ("Tâm lý hoạt hình 2D", REMIX, "3a3a3a", "Một nghề ở Nhật, người làm nghề tự kể (私): lời sâu sắc, bài học cuộc sống, tiền bạc — ảnh tìm được tràn màn hình (từ 9/12/2026)"),
+    8: ("Chuyện người nổi tiếng thế giới", REMIX, "3a3a3a", "Chuyện thật của một người nổi tiếng thế giới, kể ở ngôi thứ ba, trên ảnh thật của người đó — khung PersonFrame (từ 9/12/2026)"),
     9: ("Chuyện thật ít người biết 3選", NEWS, "fbca04", "Chuyện thật ít người biết ở Nhật …3選 — tự dựng, khung showa, ảnh thật"),
     10: ("Review hoạt hình B", NEWS, "0052cc", "Review hoạt hình (so với kênh 5) — cắt từ video chủ kênh gửi"),
     11: ("Review phim B", NEWS, "5319e7", "Review phim hình sự, chuyện thật — cắt từ video chủ kênh gửi"),
     12: ("Truyện 2ch gia đình A", NEWS, "006b75", "Truyện 2ch gia đình (kênh ở lại beta) — tự dựng, khung 2ch"),
-    13: ("Truyện 2ch gia đình B", NEWS, "d11f1f", "Truyện 2ch gia đình (so với kênh 12) — tự dựng, khung 2ch"),
+    13: ("Truyện 2ch gia đình B", NEWS, "d11f1f", "Từ 9/12/2026: truyện tự kể (私) như một bài đăng dài trên mạng xã hội — chữ trên nền trắng, khung xpost"),
     14: ("Tình huống 60 giây", NEWS, "4b0082", "Tình huống 60 giây có đồng hồ đếm ngược — tự dựng, khung countdown"),
 }
 # The six accounts production focuses on (owner, 9/12/2026, sending their TikTok pages: "bọn mình sx tập trung làm 6
@@ -83,16 +84,16 @@ MAKES = {
     1: ("story · album · magazine · band", "ảnh thật máy tìm; video chủ kênh gửi nếu có"),
     2: ("band (hoặc full)", "đoạn cắt ≤ 5 giây từ video chủ kênh gửi"),
     3: ("band · magazine (hoặc full)", "đoạn cắt ≤ 5 giây từ video chủ kênh gửi"),
-    4: ("band · magazine (hoặc full)", "đoạn cắt ≤ 5 giây từ video chủ kênh gửi"),
+    4: ("uchu", "ảnh NASA/ESA và ảnh thật máy tìm, hành tinh đặt trên nền sao, ảnh so sánh Claude ghép; mỗi ảnh tối đa 5 giây"),
     5: ("band (hoặc full)", "đoạn cắt ≤ 5 giây từ video chủ kênh gửi"),
-    6: ("band · story", "đoạn cắt ≤ 5 giây từ video chủ kênh gửi, xen ảnh tư liệu thật"),
+    6: ("kiroku", "ảnh tư liệu thật máy tìm (ảnh, tranh khắc gỗ, bản đồ), mỗi ảnh tối đa 5 giây, khớp với ý câu đọc; 90–100 giây"),
     7: ("bbs", "không cần ảnh: các bài viết vẽ bằng máy"),
-    8: ("doodle (doodle/stories/<tên>/story.json)", "Claude vẽ 2D bằng máy"),
+    8: ("PersonFrame của doodle/ (doodle/stories/<tên>/story.json)", "ảnh thật của người đó máy tìm: nửa người hoặc cả người, mặt ở nửa trên màn hình; mỗi câu một ảnh đúng điều câu nói"),
     9: ("showa", "ảnh thật máy tìm"),
     10: ("band (hoặc full)", "đoạn cắt ≤ 5 giây từ video chủ kênh gửi"),
     11: ("band (hoặc full)", "đoạn cắt ≤ 5 giây từ video chủ kênh gửi"),
     12: ("2ch", "thẻ thoại vẽ bằng máy; tranh minh hoạ nếu có (stories/media/<tên>/)"),
-    13: ("2ch", "thẻ thoại vẽ bằng máy; tranh minh hoạ nếu có (stories/media/<tên>/)"),
+    13: ("xpost", "bài đăng chữ đen trên nền trắng máy tự vẽ, tranh minh hoạ nhảy ra theo câu (Claude tìm)"),
     14: ("countdown", "tranh/ảnh tràn màn hình (stories/media/<tên>/ hoặc máy tìm)"),
 }
 
@@ -105,7 +106,9 @@ SEALS = {"皇室の物語": {1}, "皇室の話題": {1}, "皇室秘話": {1},
 SEALED_CHANNELS = {1}   # the channels whose story must carry one of their seals
 # The frames made for one kind (news/render.py). The frames of the kinds that stopped on 8/12/2026 (sengoku, shinen,
 # dagashi, omotenashi, mochi) stay in the engine and belong to no channel: any channel may use them.
-FRAMES = {"showa": {9}, "bbs": {7}, "2ch": {12, 13}, "countdown": {14}}
+# Channel 13 (owner, 9/12/2026, sending the sample 「亡くなった同級生を41人目の卒業生にした話」: "chọn 1 trong 2 kênh 4 và
+# 13"; Claude chose 13): xpost from that day, the account keeps its name; 2ch is channel 12's alone.
+FRAMES = {"showa": {9}, "bbs": {7}, "2ch": {12}, "xpost": {13}, "countdown": {14}, "kiroku": {6}, "uchu": {4}}
 SPLIT = "2026-12-04"    # the seal of channel 1 is asked for since that day
 BUSY = {NEWS: "jnews-busy", REMIX: "remix-busy"}
 EXTRA = {NEWS: ["jnews"], REMIX: ["remix"]}   # the kind label of each repo's issues
@@ -261,7 +264,7 @@ def look(path):
     if listed is None and story.get("stage") == "render" and not story.get("trial"):
         notes.append(f"note: {name} is in no table of DA-LAM.md yet: add its line to the table of channel {number}")
     return {"story": name, "issue": issue, "number": number, "title": title, "hard": hard, "notes": notes,
-            "name": CHANNELS[number][0] + (f" (phiếu mở trước 8/12/2026 ghi tên cũ: {old_name})" if old_name else "")}
+            "name": CHANNELS[number][0] + (f" (phiếu mở khi kênh còn tên cũ: {old_name})" if old_name else "")}
 
 
 def story_channel(path):

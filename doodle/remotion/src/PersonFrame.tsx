@@ -3,7 +3,8 @@
 // the title stands in a white card with black Mincho letters for the first line; then the voice's words come phrase by
 // phrase a little under the middle, white Mincho with a soft dark glow, the words that matter in red with a white edge.
 // A picture can be shown in black and white (`bw`, for the old days) or come in through a white flash (`flash`).
-// The same pictures, phrases and timing as src/PhotoFrame.tsx (channel 8); only the look differs.
+// The frame of channel 8, Chuyện người nổi tiếng thế giới, since 9/12/2026 (CLAUDE.md, first section). Built on
+// src/PhotoFrame.tsx (the frame of the job kind, stopped on 9/12/2026): the same pictures, phrases and timing.
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, continueRender, delayRender} from 'remotion';
 
@@ -16,8 +17,9 @@ export type Shot = {
   veil?: number;             // how dark the picture is made, 0–1 (default 0.06)
   bw?: boolean;              // black and white
   flash?: boolean;           // comes in through a white flash
-  textY?: number;            // where the words stand while this picture is on (default the frame's `mid`): lower
-                             // for a close face, so that no word lies on it
+  textY?: number;            // where the words stand while this picture is on (default the frame's `mid`). Not to
+                             // be used (owner, 9/12/2026, on the trial): the words keep one height on every picture,
+                             // and a picture whose face would be under them is reframed or left out
 };
 export type Phrase = {a: number; b: number; s: string; rows: string[]};
 // the title card: its rows, with {…} around the characters set smaller (「一国{の}大統領{が}」)

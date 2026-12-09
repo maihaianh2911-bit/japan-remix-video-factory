@@ -1,10 +1,10 @@
 # doodle — drawn videos (a trial, 26/11/2026)
 
-> **Since 8/12/2026 this kit makes channel 8, `[8. Tâm lý hoạt hình 2D]`** (psychology, drawn in 2D). The script side
-> pushes `doodle/stories/<name>/story.json` (`title`, `issue`, `pace`, `lines`) and `caption.txt`; Claude adds the
-> music and the sounds, draws, renders and publishes. The hand-over, the length and the checks: the first section of
-> `CLAUDE.md`. What follows is how the kit came to be and how it is used; the script lessons in it are the record of
-> what the owner asked of a script (Claude writes none since 8/12/2026).
+> **The drawn videos stopped on 9/12/2026.** Since that day this kit makes channel 8, `[8. Chuyện người nổi tiếng thế
+> giới]`: real people's stories over real photographs, in the frame `remotion/src/PersonFrame.tsx`, with the kit's voice,
+> rows and sound steps (`doodle/voice.py`, `rows.py`, `sound.py`). The hand-over, the length, the pictures and the
+> checks: the first section of `CLAUDE.md`. What follows is how the kit came to be and the record of the drawn videos;
+> the script lessons in it are the record of what the owner asked of a script (Claude writes none since 8/12/2026).
 
 A second way to make a video, beside the photo engine `news/`: every picture is **drawn by code** in a hand-sketch
 style (paper, little people, things, labels typed with the voice), after a Vietnamese TikTok the owner sent on

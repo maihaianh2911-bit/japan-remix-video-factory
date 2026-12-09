@@ -1,6 +1,6 @@
 """How the voice will read every line of a story, and how long the voice will be — before any render.
 
-python tools/readings.py doodle/stories/<name>          a drawn story (channel 8): the folder or its story.json
+python tools/readings.py doodle/stories/<name>          a story of doodle/ (channel 8): the folder or its story.json
 python tools/readings.py stories/<name>.json            a story of the engine (k10, stopped on 8/12/2026)
 
 The tool of `japan-news-video-factory` (`tools/readings.py`), brought here on 30/11/2026; it reads a drawn story since

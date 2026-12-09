@@ -4,13 +4,21 @@ Trang này để **không làm trùng một chuyện hai lần**. Video trên Gi
 nhưng danh sách này luôn được giữ. Bên viết kịch bản đọc trang này trước khi viết; Claude thêm một dòng vào cuối bảng
 của kênh khi video dựng xong. Cùng một người hay một đề tài thì được làm tiếp, cùng một chuyện thì không.
 
-**Từ 8/12/2026** repo này chỉ dựng **kênh 8 — Tâm lý hoạt hình 2D** (Claude vẽ bằng bộ vẽ `doodle/`). Hai kênh Hoàng
+**Từ 9/12/2026** repo này chỉ dựng **kênh 8 — Chuyện người nổi tiếng thế giới** (chuyện thật của một người nổi tiếng
+thế giới, kể ở ngôi thứ ba, trên ảnh thật của người đó; khung `PersonFrame` của bộ `doodle/`). Hai kênh Hoàng
 gia Anh (2 và 12) đã dừng: tài khoản 2 nay là "Review phim A", tài khoản 12 nay là "Truyện 2ch gia đình A", cả hai dựng
 ở repo `japan-news-video-factory`. Hai bảng cũ giữ nguyên bên dưới để tra chống trùng.
 
-## Kênh 8 — Tâm lý hoạt hình 2D (từ 8/12/2026) (1 video)
+## Kênh 8 — Chuyện người nổi tiếng thế giới (từ 9/12/2026) (0 video)
 
-Kịch bản ở `doodle/stories/<tên>/story.json`, video ở `ve-<tên>/` trên nhánh `renders`. Từ 9/12/2026: một nghề ở Nhật, người làm nghề tự kể (xưng 私), trên ảnh tìm được.
+Kịch bản ở `doodle/stories/<tên>/story.json`, video ở `ve-<tên>/` trên nhánh `renders`. Bản thử `feeney-thu` (Chuck
+Feeney, 13,8 giây, chưa duyệt) không ghi vào bảng: **đừng viết lại chuyện Feeney như một chuyện khác**, video thật của
+ông là video đầu tiên của bảng này khi có kịch bản.
+
+| Ngày | Chuyện (tiếng Nhật) | Ý chính | Phiếu | Tên kịch bản |
+| --- | --- | --- | --- | --- |
+
+## Kênh 8 cũ — một nghề ở Nhật, người làm nghề tự kể (ĐÃ DỪNG 9/12/2026 — phiếu ghi tên cũ `[8. Tâm lý hoạt hình 2D]`; không ghi video mới vào đây) (1 video)
 
 | Ngày | Chuyện (tiếng Nhật) | Ý chính | Phiếu | Tên kịch bản |
 | --- | --- | --- | --- | --- |

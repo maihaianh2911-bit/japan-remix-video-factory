@@ -2,6 +2,8 @@
  "title": "1兆円の大富豪が、家も車も持たない「深すぎる」理由（10秒の試作）",
  "trial": true,
  "pace": {"speed": 1.25, "line_pause": 0.05, "scene_pause": 0.15},
+ "card": ["1兆円{の}大富豪{が}", "家も車も持たない", "「深すぎる」理由"],
+ "keys": ["1兆円を超える資産", "チャック・フィーニー"],
  "music": {
   "file": "doodle/stories/hitonome-sakkaku/gnossienne1.ogg",
   "title": "サティ「グノシエンヌ第1番」",

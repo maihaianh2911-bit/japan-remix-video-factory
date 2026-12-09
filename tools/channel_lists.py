@@ -58,7 +58,7 @@ def entry(folder):
 def names():
     """The names the pages of the engine's videos carry. They are the British-royal videos made until 5/12/2026 for
     the accounts 2 and 12; on 8/12/2026 both accounts got another kind, made in japan-news-video-factory, so the
-    page says that its kind stopped (the drawn videos of channel 8 have their own page, ve.md)."""
+    page says that its kind stopped (the videos of channel 8 have their own page, ve.md)."""
     return {2: "Nét đẹp Hoàng gia Anh (dạng đã dừng 8/12/2026; tài khoản 2 nay là Review phim A, dựng ở repo news)",
             12: "Bí mật Hoàng gia Anh (dạng đã dừng 8/12/2026; tài khoản 12 nay là Truyện 2ch gia đình A, dựng ở repo news)"}
 
