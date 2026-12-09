@@ -19,6 +19,15 @@ channels, the story file of every frame and the rules of the video channels are 
   --list` marks them ★). Account 8 is `user5522168588157` on TikTok; its page still shows the Sengoku and 「…てはいけない」
   3選 videos of its kind before 8/12/2026, and no drawn video yet. Its kit is ready: the first script from the script
   side is built at once.
+- **Since 9/12/2026 channel 8 also makes deep words (「深い言葉」), life lessons and money mindset** (owner, sending three
+  such videos: "chọn 1 trong 6 kênh đó làm nội dung này"; Claude chose 8: the same family as psychology, all drawn
+  pictures, and the account has no video of its new kind yet). Their words, copied from the captions on their pictures
+  (`tools/listen.py` made up lines over the loud music), how they are made and what the script side must mind are in
+  `doodle/nguon/` (in Vietnamese). The source videos are not kept in the repository. They are drawn by image
+  generators in a manga or storybook look with full-screen pictures; a channel-8 video stays in the look of this kit
+  (Claude has no image generator): a look like theirs would need pictures someone supplies and a trial the owner
+  approves first. A real person they show (Van Gogh, Jordan, Ichiro…) is drawn in the kit's 2D line, as 十河信二 and 早川徳次
+  were, never as an AI picture of that person.
 - **The British royal family is stopped** (8/12/2026): accounts 2 and 12 are now "Review phim A" and "Truyện 2ch gia
   đình A", both made in `japan-news-video-factory`. No new k10 video is made. The engine (`news/`, `channels/k10.json`,
   `remix-video.yml`), the stories, the picture library `stories/media/library/` and the two tables of `DA-LAM.md` stay
