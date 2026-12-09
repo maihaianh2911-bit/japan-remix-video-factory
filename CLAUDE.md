@@ -20,6 +20,22 @@ channels, the story file of every frame and the rules of the video channels are 
   video…"). **The issue title stays `[8. Tâm lý hoạt hình 2D]`**: it is the account's label, held by
   `tools/video_issue.py`, not a limit on the kind. The first video: `doodle/stories/kodokushi-genba` (issue #58, a
   trial, the model of the kind).
+- **Channel 8 also takes a real person's story, told in the third person** (owner, 9/12/2026). The owner sent a sample
+  video (José Mujica, 「一国の大統領が給料を受け取らない「深すぎる」理由」, 93 s, Japanese, real photographs) and a script of
+  the same kind (Chuck Feeney, in Vietnamese), asked which of 4, 6, 8, 12, 13 it fits, and after the trial: "tạm thời
+  chốt kênh, kịch bản sau sẽ cải thiện phần hình ảnh hơn". The frame is `doodle/remotion/src/PersonFrame.tsx`: a white
+  title card with black Mincho letters for the first line, pictures that fill the screen, the words in white Mincho with
+  a soft dark glow, the words that matter in red with a white edge, `bw` and `flash` per picture. **The trial
+  `feeney-thu` (`FeeneyThu.tsx`, 13.8 s) was not approved**: "Video tao gửi cho m đâu có chuyện chữ che mất mặt nhân vật
+  như vậy, hơn nữa ảnh và cảnh cũng k đúng". What that asks of the pictures of this kind (Claude's reading):
+  1. **The person's face in the upper half of the screen, in a half- or full-length photograph, as in the sample**,
+     never a close-up that fills the screen; the words lie over the body or the background, at the same height on every
+     picture. (The trial lowered the words under faces that were too big, `textY`: not to be done again.)
+  2. **Every phrase shows what it says**: "a 1,500-yen watch" shows a cheap watch on a wrist; "moves by train" shows the
+     old man on a train, not an empty platform; a sum of money is not a pile of notes over the words about a person.
+  3. Where no such picture is found, say which scene lacks one (picture rule 10), before the render.
+  The script follows the rules of a script for a real person: no event or saying of a named person made up or told
+  wrong (Feeney died on 9/10/2023, not in 2020; his giving was secret until 1997, not for 38 years).
 - **Channel 8 is one of the six accounts production focuses on since 9/12/2026** (owner, sending the TikTok pages of
   six accounts: "bọn mình sx tập trung làm 6 kênh này"): 4, 6, 8, 12, 13, 14, matched by Claude from the videos on each
   page (the table is in the first section of `CLAUDE.md` of `japan-news-video-factory`; `python tools/video_issue.py
