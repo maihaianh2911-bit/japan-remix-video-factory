@@ -10,33 +10,28 @@ channels, the story file of every frame and the rules of the video channels are 
 --list` prints the table here too.
 
 ### What this repo makes now: channel 8 only
-- **Channel 8, `[8. Tâm lý hoạt hình 2D]`: psychology, drawn in 2D** (owner: "tự dựng bằng bộ vẽ 2D doodle"), with the
-  kit of `doodle/` (its `README.md`: the Remotion way of `doodle/remotion/`, how a picture must say the idea, the
-  finish). No photographs, no source video.
+- **Channel 8, since 9/12/2026: a job in Japan, told by the one who does it, over searched photographs** (owner: "Làm
+  về chủ đề công việc ở nhật đi, ví dụ cho vay nặng lãi, làm gái, dọn xác v...vv, những công việc mà dễ viết thành kịch
+  bản ấy"; then, when the first of these was being built: "viết luật cho kênh m chọn đi, kênh đó sẽ làm dạng này"). A
+  person who does a job in Japan — the one who cleans the rooms of lonely deaths, the woman who has run a night bar for
+  twenty years, the detective of affairs, the moneylender — says in the first person what the job has shown them about
+  people, money and life: the deep words, life lessons and money mindset of the three samples of `doodle/nguon/`, told
+  from inside a job. Its rules are the three sections below ("The script…", "The pictures and the frame…", "A channel-8
+  video…"). **The issue title stays `[8. Tâm lý hoạt hình 2D]`**: it is the account's label, held by
+  `tools/video_issue.py`, not a limit on the kind. The first video: `doodle/stories/kodokushi-genba` (issue #58, a
+  trial, the model of the kind).
 - **Channel 8 is one of the six accounts production focuses on since 9/12/2026** (owner, sending the TikTok pages of
   six accounts: "bọn mình sx tập trung làm 6 kênh này"): 4, 6, 8, 12, 13, 14, matched by Claude from the videos on each
   page (the table is in the first section of `CLAUDE.md` of `japan-news-video-factory`; `python tools/video_issue.py
   --list` marks them ★). Account 8 is `user5522168588157` on TikTok; its page still shows the Sengoku and 「…てはいけない」
-  3選 videos of its kind before 8/12/2026, and no drawn video yet. Its kit is ready: the first script from the script
-  side is built at once.
-- **Since 9/12/2026 channel 8 also makes deep words (「深い言葉」), life lessons and money mindset** (owner, sending three
-  such videos: "chọn 1 trong 6 kênh đó làm nội dung này"; Claude chose 8: the same family as psychology, all drawn
-  pictures, and the account has no video of its new kind yet). Their words, copied from the captions on their pictures
-  (`tools/listen.py` made up lines over the loud music), how they are made and what the script side must mind are in
-  `doodle/nguon/` (in Vietnamese). The source videos are not kept in the repository. They are drawn by image
-  generators in a manga or storybook look with full-screen pictures; a channel-8 video stays in the look of this kit
-  (Claude has no image generator): a look like theirs would need pictures someone supplies and a trial the owner
-  approves first. A real person they show (Van Gogh, Jordan, Ichiro…) is drawn in the kit's 2D line, as 十河信二 and 早川徳次
-  were, never as an AI picture of that person.
-- **Searched pictures instead of drawings, on trial** (owner, 9/12/2026, after reading the line above: "m tìm ảnh phù
-  hợp dc ko?"). Claude answered yes, with the limits: the famous people of a story are found as real photographs (better
-  than drawing them, and what common rule 14 asks); for a story with one speaking character or abstract principles a
-  search finds a fitting picture for each sentence, but a different person and look in each, never one character
-  through the video as in the samples (AI pictures found by a search may be used, with the ※ note of the caption). So
-  **the first channel-8 script that arrives is built with searched pictures**, in a frame where the picture fills the
-  screen and the words stand in the middle (`full` of the photo engine of `japan-news-video-factory`, the closest to the
-  samples), and sent to the owner as a trial to set beside the drawn way; the drawn kit stays until the owner judges.
-  How the story moves into that engine (the issue stays in this repo) is worked out on that first script.
+  3選 videos of its kind before 8/12/2026.
+- **How it came to this** (9/12/2026): the owner first gave channel 8 psychology drawn in 2D with the kit of `doodle/`
+  (8/12), then the content of three sample videos of deep words, life lessons and money mindset ("chọn 1 trong 6 kênh đó
+  làm nội dung này"; their words and how they are made: `doodle/nguon/`, in Vietnamese; the videos are not in a
+  repository), then asked whether Claude could find fitting pictures instead of drawing ("m tìm ảnh phù hợp dc ko?":
+  yes), then found Claude's first two rounds of scripts on those samples not like them at all ("m thay co giong ko?",
+  "van k giong ti nao"), and chose jobs in Japan. **The drawn kit stays as the record** (`doodle/README.md`, the Remotion way, the drawn videos
+  of 26–29/11/2026); a channel-8 video is not drawn unless the owner asks for it again.
 - **The British royal family is stopped** (8/12/2026): accounts 2 and 12 are now "Review phim A" and "Truyện 2ch gia
   đình A", both made in `japan-news-video-factory`. No new k10 video is made. The engine (`news/`, `channels/k10.json`,
   `remix-video.yml`), the stories, the picture library `stories/media/library/` and the two tables of `DA-LAM.md` stay
@@ -47,9 +42,11 @@ channels, the story file of every frame and the rules of the video channels are 
 ### Who does what
 - **The script side** (another assistant working with the owner) writes the script, measures it at 63–64 s, sets the
   readings (`"say"`), writes the posting caption and opens the issue, and **pushes it all to `main`**.
-- **Claude** draws, voices, renders and delivers. **Claude writes no script and proposes none** (owner, 8/12/2026: "m
-  sẽ chỉ phụ trách dựng, m đéo biết viết kịch bản"): the script rules further down are the record of what the owner
-  asked of a script.
+- **Claude** finds the pictures, voices, renders and delivers. **Claude writes no script and proposes none** (owner,
+  8/12/2026: "m sẽ chỉ phụ trách dựng, m đéo biết viết kịch bản"), **unless the owner asks for one in the chat**: on
+  9/12/2026 the owner had Claude write the first job scripts of channel 8 itself (特殊清掃 #58, 夜の店, 探偵), and the
+  rules of "The script of a channel-8 video" below come from the owner's words on them. The older script rules
+  further down are the record of what the owner asked of a script.
 
 ### The coordination rules (owner, 8/12/2026: "để mọi chat sau đều tuân thủ")
 1. **An issue whose script and caption are on `main` is built as written.** Claude does not rewrite, shorten, lengthen
@@ -67,46 +64,108 @@ channels, the story file of every frame and the rules of the video channels are 
    person; **(d)** after the render the frames of every second are looked at: no half face of a stranger cut by the
    edge of the frame.
 
+### The script of a channel-8 video (owner, 9/12/2026, on the first three job scripts)
+Written by the script side, as on every channel, or by Claude when the owner asks in the chat. The model is
+`doodle/stories/kodokushi-genba/story.json` (issue #58, 64.3 s).
+1. **One job, one narrator, one video.** A job of Japan the viewer has heard of and never seen from inside, one that
+   writes itself into a story (the owner's own examples: the moneylender, the night trade, the cleaner after a death;
+   the first three: 特殊清掃, a night bar of Kabukichō, a detective of affairs).
+2. **The narrator says 私 and speaks in polite です/ます, the words polished** (owner: "dùng từ tôi thôi thôi, kiểu: tôi
+   làm nghề …", then "chau chuốt lại từ ngữ"): never a rough or vulgar voice, never a narrator who reports what
+   someone else said (「…が言った深い言葉」).
+3. **No title read aloud as the hook** (owner, of 「孤独死の部屋を片付けてきた特殊清掃員が言った、「心に刺さる」深い言葉。」: "bỏ
+   cái hook vớ vẩn đấy đi, m thử tự đọc xm có chấp nhận đc k"). Sentence 1 says who I am, the job and, when it helps,
+   a number (「私は、孤独死の現場を片付ける仕事をしています。」, 「私は探偵として、3000件の浮気調査を手がけてきました。」);
+   sentence 2 is the most striking thing the job has shown, a line heard again and again or a contrast (「ご遺族から一
+   番多く聞く言葉は、「関わりたくない」です。」).
+4. **Then what the job shows, in this order**: three or four concrete things the narrator sees, hears or touches (the
+   smell through the wall, the unopened mail, the calendar stopped at the month of the death, the cash at the back of
+   the closet); the turn (「けれど、亡くなった人が、冷たい人間だったわけではありません。」); one or two short lessons in plain
+   words, often 「AではなくBです」 (「人は、命が尽きた日ではなく、誰からも思い出されなくなった日に、本当に終わるのです。」); a
+   word to the viewer (「今日、電話してください。」); and a last sentence that comes back to the job with something new
+   (「「明日でいい」と思っていた人の部屋を、私は何度も片付けてきました。」).
+5. **The narrator is made up**: a composite of what people of that job say in interviews and books. What the narrator
+   tells is what such work really shows; never an event or a quote of a real, named person made up and told as a fact
+   (common rule 9). The caption's ※ note says so (「語り手の「私」は、…の仕事をもとにした人物で、実在の特定の人ではありま
+   せん。」), and a figure of the script is true, its source in the same note (内閣府の推計…).
+6. **63–64 s, measured** (`python tools/readings.py doodle/stories/<name>`), 14–17 sentences; read as a viewer
+   scrolling past before it is shown, and shown to the owner as one continuous text, then its Vietnamese meaning.
+
+### The pictures and the frame of a channel-8 video (the first video, #58, approved by the owner)
+1. **20–25 searched photographs that fill the screen**, a new one for every phrase or two (2–3 s each): the job at work
+   at 0.0 and at the end (the cleaner in a white protective suit; the masked worker among the bags), and in between
+   what each phrase names (the phone, the mail, the calendar, the cash, the hands, the empty room once the words say
+   the room). The four picture rules hold; a stranger's face is whole, or not seen (a back, hands, a profile turned
+   away); no watermark, logo or printed words over a picture; a group or family photograph that would be cut is shown
+   whole (`fit: 'contain'`, over its own blurred copy); no picture twice. AI pictures found by the search may be used
+   (common rule 14): the caption then carries 「※一部の画像はAIで生成したイメージです。」 (Claude adds that line after the
+   picks: the script side cannot know).
+2. **Searched on GitHub** (the session's proxy refuses the image search engines): a find-only story
+   `stories/k10-<date>-thu-<name>.json` (`"trial": true`, no `"issue"`, `"stage": "find"`, about 20 `web:` searches in
+   Japanese with an English wish ` => …`), as `stories/k10-2026-12-09-thu-kodokushi.json`; the k10 name is only the
+   engine's way to run a find. `bash tools/get_find.sh <story> <dir>` takes the sheets, `… <dir> 3-2.jpg …` the picks.
+3. **The owner sees the pictures before the render**: one sheet of every pick with the words it goes with (owner,
+   9/12/2026, before the first render: "gửi ảnh ln đây t duyt trc"; then "ok đc, dựng đi"). Claude's reading: so on
+   every video of this kind until the owner says it is not needed.
+4. **Sharpened**: every pick under about 2200 px high goes through `python3 -I tools/upscale.py <in> <out> --long <n>`
+   (Real-ESRGAN, about 6 s a picture here; at most 4 times the original); the pictures are kept as
+   `doodle/remotion/public/<name>/01.jpg`… in the order of the video.
+5. **The frame is `doodle/remotion/src/PhotoFrame.tsx`**: the picture moves (a slow push-in on its `focus`; `zoom`,
+   `pan`, `veil` when needed), pictures cross-fade, and the voice's words come phrase by phrase a little under the
+   middle of the screen (y 1150), white, bold, a dark outline, the keywords in yellow; nothing else on screen (no title,
+   no tag, no credits). `python -m doodle.rows doodle/stories/<name>` cuts the voice into phrases of one or two rows
+   (`src/timings/<name>.rows.json`); a phrase that reads badly is set by hand in `src/timings/<name>.fix.json`.
+6. **The sound**: the voice 青山龍星 at 1.25 (`"pace": {"speed": 1.25, "line_pause": 0.05, "scene_pause": 0.15}`), Satie's
+   Gnossienne No.1 under it (`"music": {"file": "doodle/stories/hitonome-sakkaku/gnossienne1.ogg", "title":
+   "サティ「グノシエンヌ第1番」", "volume": 0.7}`, a public-domain recording of Wikimedia Commons).
+
 ### A channel-8 video, from the script side's push to the delivery
 1. **The script side pushes** `doodle/stories/<name>/story.json` and `doodle/stories/<name>/caption.txt` to `main`
    (`<name>`: ASCII letters, digits and `-`), and opens the issue here: `python tools/video_issue.py 8 "<Japanese
    title>" "<the idea in Vietnamese>"` (title `[8. Tâm lý hoạt hình 2D] …`, labels `remix` and `remix-busy`).
    ```json
-   {"title": "人の目が気になる人に起きている3つの錯覚", "issue": 61,
+   {"title": "孤独死の現場を片付ける私が、遺族から一番多く聞く言葉", "issue": 58,
     "pace": {"speed": 1.25, "line_pause": 0.05, "scene_pause": 0.15},
     "lines": [
-      {"text": "会議で、一言だけ、言葉に詰まった。"},
-      {"text": "その夜、布団に入っても、そのときの沈黙が、頭の中で何度もよみがえる。", "end": true},
-      {"text": "1つ目は、スポットライト効果です。", "say": "ひとつめは、スポットライトこうかです。"}]}
+      {"text": "私は、孤独死の現場を片付ける仕事をしています。"},
+      {"text": "ご遺族から一番多く聞く言葉は、「関わりたくない」です。", "end": true},
+      {"text": "この国では毎年2万人以上が、…", "say": "このくにではまいねん…"}]}
    ```
    - Each line is `{"text": …}` with an optional `"say"` (the reading in kana) and `"end": true` on the last line of a
      part (the scene pause follows it). Nothing else is needed: the voice is 青山龍星 without a `"voice"` key
-     (`doodle/voice.py` since 8/12/2026), and Claude adds the music and the small sounds.
+     (`doodle/voice.py` since 8/12/2026), and Claude adds the `"music"`.
    - **The length**: `python tools/readings.py doodle/stories/<name>` (it reads a drawn story since 8/12/2026): aim
      at 63–64 s, as on every channel; `doodle/voice.py` refuses a voice under 61 s. The tool was measured again on
      8/12/2026 against the voice engine itself (0.3 s off on average for a whole story, 1.2 s at most: its notes),
      and with the engine of the session running (`bash tools/voicevox_session.sh`) it measures instead of
      estimating: 67.2, 92.0 and 121.9 s for the three drawn videos, whose real voices were 67.0, 92.0 and 121.9 s.
-   - **The caption** as `doodle/stories/tenji-block/caption.txt`: a title line, 2–4 short sentences, a ※ note when
-     something is unconfirmed, a line of hashtags with `#shorts`, and the last line `声：VOICEVOX:青山龍星　絵：すべて
-     描きおろしのイラスト（写真は使っていません）`. (`python -m news.captions` checks the captions of the engine's own
-     stories only: it refuses this file by its name.)
+   - **The caption** as `doodle/stories/kodokushi-genba/caption.txt`: a title line, 2–4 short sentences, the ※ notes
+     (the narrator made up, the source of a figure, the AI pictures), a line of hashtags with `#shorts`, and the last
+     line `声：VOICEVOX:青山龍星　画像：ウェブ上の写真（出典は credits.txt）`. (`python -m news.captions` checks the captions of
+     the engine's own stories only: it refuses this file by its name.)
    - A push of files under `doodle/` starts no workflow: nothing is made until a chat takes the issue.
 2. **Claude builds it in the session** (`bash tools/setup_session.sh doodle` starts the voice engine here):
-   `python -m doodle.voice doodle/stories/<name>` (the voice and the moment of every character), the drawings in
-   `doodle/remotion/src/<Story>.tsx` on the shared kit, every still looked at, the render, `python -m doodle.sound`,
-   then a frame every second of the finished video. A drawing shows what its sentence says with the labels off
-   (`doodle/README.md`).
-3. **Published as the other drawn videos**: `ve-<name>/` on the `renders` branch (`video.mp4`, `subtitles.srt`,
-   `cover.jpg`, `caption.txt`, `credits.txt`, `status.json`), its line in `renders/ve.md` and in the table "Kênh 8" of
+   - `python -m doodle.voice doodle/stories/<name>` (the voice and the moment of every character), and its
+     `out/timing.json` copied to `doodle/remotion/src/timings/<name>.json`;
+   - the find story and its run on GitHub, the picks, **the sheet to the owner**, the sharpening (the section above);
+   - `doodle/remotion/src/<Story>.tsx`: the list of pictures (`src`, the moment it comes in from `makeT(timing)`:
+     `T.s(i)` a line's start, `T.at(i, '<words>')` the moment those words are read; `focus`, `zoom`, `fit`) and the
+     keywords, on `PhotoVideo`; its `Composition` in `src/Root.tsx` (as `src/Kodokushi.tsx`);
+   - `python -m doodle.rows doodle/stories/<name>`; the stills of every picture looked at; the render
+     (`cd doodle/remotion && npx remotion render src/index.ts <Composition> ../stories/<name>/out/picture.mp4 --muted
+     --concurrency=3 --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`,
+     about 3 minutes for 66 s here); `python -m doodle.sound doodle/stories/<name>`; then a frame every second of the
+     finished video (rule (d): on #58 a face in a photograph held in the hands was cut in half by the edge, and the
+     picture was shown whole instead).
+3. **Published as the drawn videos were**: `ve-<name>/` on the `renders` branch (`video.mp4`, `subtitles.srt`,
+   `cover.jpg`, `caption.txt`, `credits.txt` — the voice, the music, and every picture in the order of the video with
+   its site, page and address — and `status.json`), its line in `renders/ve.md` and in the table "Kênh 8" of
    `DA-LAM.md`; the issue gets the links and ends on `remix-done`. Before that, `python tools/video_issue.py --story
    doodle/stories/<name>/story.json` checks the channel of the issue against the table, and `--deliver
    doodle/stories/<name>/story.json <folder>` takes the video and its caption out of `ve-<name>/` as
    `kenh8-<name>.mp4` and `kenh8-<name>-caption.txt` for the owner.
 - The psychology videos drawn before (`hitonome-sakkaku`, `uso-boro`, made for channel 14 of the news repo, stopped on
   4/12/2026) ran 92 and 122 s; a channel-8 video is 61–65 s like every other.
-- No trial of channel 8 was made on 8/12/2026: its way of drawing was approved on 27–29/11/2026 and its first script
-  comes from the script side.
 
 ## Iron rules (owner, 16/11/2026) — they come before everything else in this file
 1. **The video is in the channel's language: Japanese (tiếng Nhật).** The voice is **青山龍星 (ノーマル) for every video, held by the machine** (owner,

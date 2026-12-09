@@ -1,5 +1,13 @@
 # Video mẫu của kênh 8 — nội dung chủ kênh muốn làm
 
+> **Cập nhật cùng ngày 9/12/2026: kênh 8 làm "một nghề ở Nhật, người làm nghề tự kể"** (chủ kênh: *"Làm về chủ đề công
+> việc ở nhật đi, ví dụ cho vay nặng lãi, làm gái, dọn xác v...vv"*, rồi *"viết luật cho kênh m chọn đi, kênh đó sẽ làm
+> dạng này"*). Người kể xưng 私, nói những điều nghề đó dạy về con người, tiền bạc, cuộc đời — tức là "lời sâu sắc" và
+> bài học của ba video dưới đây, nhưng kể từ bên trong một nghề; hình là **ảnh tìm được** phủ kín màn hình, không vẽ.
+> Luật đầy đủ: mục đầu của `CLAUDE.md` (ba phần "The script…", "The pictures and the frame…", "A channel-8 video…");
+> video mẫu: `doodle/stories/kodokushi-genba` (phiếu #58). Ba video dưới đây vẫn là mẫu về giọng và ý, không phải khuôn
+> để chép; dòng "kênh 8 vẽ bằng bộ vẽ 2D" bên dưới là chuyện trước khi đổi.
+
 Ngày 9/12/2026 chủ kênh gửi 3 video và nói *"chọn 1 trong 6 kênh đó làm nội dung này"*. Claude chọn **kênh 8 (Tâm lý
 hoạt hình 2D)**: cả ba là "lời sâu sắc", bài học cuộc sống và tư duy tiền bạc — cùng họ với tâm lý — và toàn bằng tranh
 vẽ, không có cảnh quay; tài khoản 8 lại chưa có video nào của loại mới. Từ ngày này kênh 8 làm cả loại này, bên cạnh

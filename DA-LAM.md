@@ -8,12 +8,13 @@ của kênh khi video dựng xong. Cùng một người hay một đề tài th�
 gia Anh (2 và 12) đã dừng: tài khoản 2 nay là "Review phim A", tài khoản 12 nay là "Truyện 2ch gia đình A", cả hai dựng
 ở repo `japan-news-video-factory`. Hai bảng cũ giữ nguyên bên dưới để tra chống trùng.
 
-## Kênh 8 — Tâm lý hoạt hình 2D (từ 8/12/2026) (0 video)
+## Kênh 8 — Tâm lý hoạt hình 2D (từ 8/12/2026) (1 video)
 
-Kịch bản ở `doodle/stories/<tên>/story.json`, video ở `ve-<tên>/` trên nhánh `renders`.
+Kịch bản ở `doodle/stories/<tên>/story.json`, video ở `ve-<tên>/` trên nhánh `renders`. Từ 9/12/2026: một nghề ở Nhật, người làm nghề tự kể (xưng 私), trên ảnh tìm được.
 
 | Ngày | Chuyện (tiếng Nhật) | Ý chính | Phiếu | Tên kịch bản |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 | 孤独死の現場を片付ける私が、遺族から一番多く聞く言葉 (bản thử) | Người dọn phòng người chết cô độc kể: cuối đời còn lại không phải tiền mà là người đến thăm; hôm nay hãy gọi cho bố mẹ | #58 | `kodokushi-genba` |
 
 ## Video tâm lý vẽ trước 8/12/2026 (ĐÃ DỪNG — làm cho kênh 14 cũ của repo news; không ghi video mới vào đây)
 

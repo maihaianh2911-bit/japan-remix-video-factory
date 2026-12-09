@@ -33,7 +33,7 @@ const PHOTOS: Photo[] = [
   {a: T.s(11), src: P('17.jpg'), fit: 'contain'},                            // 20-7: an old man, from behind, holding a framed family photo
   {a: T.at(11, '忙しさ'), src: P('18.jpg'), focus: [0.6, 0.5]},                  // 14-2: busy hands on a smartphone
   {a: T.s(12), src: P('19.jpg'), focus: [0.45, 0.5]},                           // 15-1: an old photo album lying open
-  {a: T.at(12, '誰からも'), src: P('20.jpg'), focus: [0.5, 0.45]},               // 20-4: old hands holding photographs
+  {a: T.at(12, '誰からも'), src: P('20.jpg'), fit: 'contain'},                   // 20-4: old hands holding photographs (whole: framed it cut a face in half)
   {a: T.s(13), src: P('21.jpg'), focus: [0.5, 0.5]},                            // 10-3: an emptied tatami room
   {a: T.at(13, '会いに'), src: P('22.jpg'), fit: 'contain'},                 // 16-1: a young hand on an old hand
   {a: T.s(14), src: P('23.jpg'), focus: [0.5, 0.55]},                           // 14-10: hands holding a smartphone
