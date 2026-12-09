@@ -1,0 +1,40 @@
+{
+ "channel": "k10",
+ "stage": "find",
+ "trial": true,
+ "title": "【試し・画像検索のみ】孤独死の現場を片付ける私（remix doodle/stories/kodokushi-genba の写真さがし、kênh 8, #58）",
+ "date": "2026-12-09",
+ "scenes": [
+  {
+   "label": "写真さがし",
+   "headline": "写真さがし",
+   "lines": [
+    "画像検索のみ。"
+   ]
+  }
+ ],
+ "searches": [
+  "web:特殊清掃 防護服 作業員 => a cleaner in a white protective suit and mask working in a cluttered room",
+  "web:特殊清掃 現場 マスク 作業 => a worker in protective clothing cleaning a dirty apartment",
+  "web:孤独死 現場 部屋 散乱 => a messy cluttered small Japanese apartment room",
+  "web:古いアパート 夜 外観 => an old Japanese apartment building at night with a few lit windows",
+  "web:アパート 玄関ドア 郵便物 溜まる => newspapers and mail piled up at an apartment door",
+  "web:郵便受け 郵便物 溢れる => a mailbox overflowing with letters",
+  "web:古い家族写真 色あせた => a faded old family photograph",
+  "web:壁掛けカレンダー 古い 部屋 => an old paper calendar hanging on a wall",
+  "web:タンス預金 封筒 一万円札 => Japanese ten thousand yen banknotes in an envelope",
+  "web:遺品整理 空っぽの部屋 和室 => an empty Japanese room with tatami",
+  "web:固定電話 受話器 古い => an old telephone handset",
+  "web:スマホ 通話 女性 横顔 => a woman talking on a smartphone",
+  "web:高齢者 一人暮らし 後ろ姿 => an elderly person alone seen from behind",
+  "web:スマホ 電話をかける 手元 => a hand holding a smartphone making a call",
+  "web:古いアルバム 写真 => an old photo album with old photographs",
+  "web:高齢者 手を握る => a young hand holding an old person's hand",
+  "web:見積書 電卓 => a calculator on an estimate document",
+  "web:アパート 廊下 薄暗い => a dim corridor of an apartment building",
+  "web:ゴミ屋敷 コンビニ弁当 容器 => piles of empty food containers and trash in a room",
+  "web:遺品 写真 手に取る => hands holding an old photograph",
+  "music:Gymnopédie Satie piano",
+  "music:Chopin Nocturne piano"
+ ]
+}
