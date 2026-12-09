@@ -28,6 +28,15 @@ channels, the story file of every frame and the rules of the video channels are 
   (Claude has no image generator): a look like theirs would need pictures someone supplies and a trial the owner
   approves first. A real person they show (Van Gogh, Jordan, Ichiro…) is drawn in the kit's 2D line, as 十河信二 and 早川徳次
   were, never as an AI picture of that person.
+- **Searched pictures instead of drawings, on trial** (owner, 9/12/2026, after reading the line above: "m tìm ảnh phù
+  hợp dc ko?"). Claude answered yes, with the limits: the famous people of a story are found as real photographs (better
+  than drawing them, and what common rule 14 asks); for a story with one speaking character or abstract principles a
+  search finds a fitting picture for each sentence, but a different person and look in each, never one character
+  through the video as in the samples (AI pictures found by a search may be used, with the ※ note of the caption). So
+  **the first channel-8 script that arrives is built with searched pictures**, in a frame where the picture fills the
+  screen and the words stand in the middle (`full` of the photo engine of `japan-news-video-factory`, the closest to the
+  samples), and sent to the owner as a trial to set beside the drawn way; the drawn kit stays until the owner judges.
+  How the story moves into that engine (the issue stays in this repo) is worked out on that first script.
 - **The British royal family is stopped** (8/12/2026): accounts 2 and 12 are now "Review phim A" and "Truyện 2ch gia
   đình A", both made in `japan-news-video-factory`. No new k10 video is made. The engine (`news/`, `channels/k10.json`,
   `remix-video.yml`), the stories, the picture library `stories/media/library/` and the two tables of `DA-LAM.md` stay
