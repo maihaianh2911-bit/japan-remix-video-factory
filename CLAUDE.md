@@ -13,6 +13,12 @@ channels, the story file of every frame and the rules of the video channels are 
 - **Channel 8, `[8. Tâm lý hoạt hình 2D]`: psychology, drawn in 2D** (owner: "tự dựng bằng bộ vẽ 2D doodle"), with the
   kit of `doodle/` (its `README.md`: the Remotion way of `doodle/remotion/`, how a picture must say the idea, the
   finish). No photographs, no source video.
+- **Channel 8 is one of the six accounts production focuses on since 9/12/2026** (owner, sending the TikTok pages of
+  six accounts: "bọn mình sx tập trung làm 6 kênh này"): 4, 6, 8, 12, 13, 14, matched by Claude from the videos on each
+  page (the table is in the first section of `CLAUDE.md` of `japan-news-video-factory`; `python tools/video_issue.py
+  --list` marks them ★). Account 8 is `user5522168588157` on TikTok; its page still shows the Sengoku and 「…てはいけない」
+  3選 videos of its kind before 8/12/2026, and no drawn video yet. Its kit is ready: the first script from the script
+  side is built at once.
 - **The British royal family is stopped** (8/12/2026): accounts 2 and 12 are now "Review phim A" and "Truyện 2ch gia
   đình A", both made in `japan-news-video-factory`. No new k10 video is made. The engine (`news/`, `channels/k10.json`,
   `remix-video.yml`), the stories, the picture library `stories/media/library/` and the two tables of `DA-LAM.md` stay
