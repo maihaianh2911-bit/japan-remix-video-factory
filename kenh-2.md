@@ -1,4 +1,4 @@
-# Kênh 2 · Nét đẹp Hoàng gia Anh
+# Kênh 2 · Nét đẹp Hoàng gia Anh (dạng đã dừng 8/12/2026; tài khoản 2 nay là Review phim A, dựng ở repo news)
 
 Video của kênh, mới nhất ở trên. Bấm **video**, rồi nút tải về (Download raw file) để lưu video; **caption** là lời giới thiệu để đăng kèm video, **nguồn ảnh** để dán vào phần mô tả.
 
