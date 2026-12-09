@@ -31,7 +31,11 @@ channels, the story file of every frame and the rules of the video channels are 
 1. **An issue whose script and caption are on `main` is built as written.** Claude does not rewrite, shorten, lengthen
    or reword the approved script or its caption; the one thing Claude may add is a `"say"` (the reading in kana) where
    the voice reads a word wrongly. A fault of the script itself (a wrong name, a wrong character, a length outside
-   61–65 s) is said on the issue for the script side to fix; it is not fixed silently.
+   61–65 s) is said on the issue for the script side to fix; it is not fixed silently. **And the video is built all the
+   same, without waiting for an answer** (owner, 9/12/2026, when Claude held the render of issue 196 of
+   `japan-news-video-factory` for a sentence the law had overtaken: "Cứ dựng, lần sau đừng tự ý dừng"): the fault is
+   written on the issue and said in the delivery message, and the video is made as written. (Claude's reading: this
+   is about a fault of the script; the refusals of the machine, such as a voice under 61 s, still stop a render.)
 2. **The picture rules, all four mandatory** (written for photographs and cuts; for a drawn video read "picture" as
    "drawing"): **(a)** the first picture, at second 0.0, shows the main person clearly or the most striking scene, and
    fits the opening line; **(b)** no picture and no cut is used twice in one video (this replaces "a picture may be
