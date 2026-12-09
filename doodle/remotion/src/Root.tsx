@@ -9,6 +9,7 @@ import {MukadeVideo, MUKADE_SECONDS} from './Mukade';
 import {KokoroVideo, KOKORO_SECONDS} from './Kokoro';
 import {UsoVideo, USO_SECONDS} from './Uso';
 import {SetagayaVideo, SetagayaTrial, SETAGAYA_SECONDS, SETAGAYA_TRIAL_SECONDS} from './Setagaya';
+import {KodokushiVideo, KODOKUSHI_SECONDS} from './Kodokushi';
 
 export const Root: React.FC = () => (
   <>
@@ -20,5 +21,6 @@ export const Root: React.FC = () => (
     <Composition id="Uso" component={UsoVideo} durationInFrames={Math.round(USO_SECONDS * 30)} fps={30} width={1080} height={1920} />
     <Composition id="Setagaya" component={SetagayaVideo} durationInFrames={Math.round(SETAGAYA_SECONDS * 30)} fps={30} width={1080} height={1920} />
     <Composition id="SetagayaThu" component={SetagayaTrial} durationInFrames={Math.round(SETAGAYA_TRIAL_SECONDS * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="Kodokushi" component={KodokushiVideo} durationInFrames={Math.round(KODOKUSHI_SECONDS * 30)} fps={30} width={1080} height={1920} />
   </>
 );
