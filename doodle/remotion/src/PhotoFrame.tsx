@@ -14,6 +14,8 @@ export type Photo = {
   zoom?: [number, number];   // the scale at the start and at the end (default 1.04 → 1.16)
   pan?: [number, number];    // a slow sideways drift, in pixels of the frame, start → end (default none)
   veil?: number;             // how dark the whole picture is made, 0–1 (default 0.34)
+  fit?: 'contain';           // shown whole across the width, high on the screen, over a blurred copy of itself
+                             // (a family photo or a group that the tall crop would cut through)
 };
 export type Phrase = {a: number; b: number; s: string; rows: string[]};
 
@@ -29,6 +31,15 @@ const Shot: React.FC<{p: Photo; t: number; end: number}> = ({p, t, end}) => {
   const z = z0 + (z1 - z0) * k;
   const [f0, f1] = p.focus ?? [0.5, 0.5];
   const dx = p.pan ? p.pan[0] + (p.pan[1] - p.pan[0]) * k : 0;
+  if (p.fit === 'contain') return (
+    <AbsoluteFill style={{overflow: 'hidden'}}>
+      <Img src={staticFile(p.src)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(34px) brightness(0.5)', transform: 'scale(1.15)'}} />
+      <div style={{position: 'absolute', left: 0, top: 640, width: 1080, transform: `translateY(-50%) scale(${1 + 0.07 * k})`, transformOrigin: `${f0 * 100}% ${f1 * 100}%`}}>
+        <Img src={staticFile(p.src)} style={{width: 1080, display: 'block', boxShadow: '0 18px 60px rgba(0,0,0,0.6)'}} />
+      </div>
+      <AbsoluteFill style={{backgroundColor: `rgba(0,0,0,${(p.veil ?? 0.34) * 0.4})`}} />
+    </AbsoluteFill>
+  );
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <Img src={staticFile(p.src)} style={{
@@ -60,7 +71,7 @@ const Row: React.FC<{s: string; y: number; size: number; keys: string[]}> = ({s,
   );
 };
 
-export const PhotoVideo: React.FC<{photos: Photo[]; phrases: Phrase[]; total: number; keys: string[]; mid?: number}> = ({photos, phrases, total, keys, mid = 900}) => {
+export const PhotoVideo: React.FC<{photos: Photo[]; phrases: Phrase[]; total: number; keys: string[]; mid?: number}> = ({photos, phrases, total, keys, mid = 1150}) => {
   const t = useCurrentFrame() / 30;
   const [handle] = useState(() => delayRender('fonts and pictures'));
   useEffect(() => {
@@ -82,7 +93,7 @@ export const PhotoVideo: React.FC<{photos: Photo[]; phrases: Phrase[]; total: nu
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       {fadeIn < 1 && <Shot p={photos[i - 1]} t={t} end={endOf(i - 1)} />}
       <AbsoluteFill style={{opacity: fadeIn}}><Shot p={photos[i]} t={t} end={endOf(i)} /></AbsoluteFill>
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.38) 42%, rgba(0,0,0,0.38) 58%, rgba(0,0,0,0) 70%)'}} />
+      <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(0,0,0,0) ${(mid - 330) / 19.2}%, rgba(0,0,0,0.4) ${(mid - 160) / 19.2}%, rgba(0,0,0,0.4) ${(mid + 160) / 19.2}%, rgba(0,0,0,0) ${(mid + 330) / 19.2}%)`}} />
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
         {ph && (
           <g opacity={pop} transform={`translate(540 ${mid}) scale(${0.94 + 0.06 * ease(pop)}) translate(-540 ${-mid})`}>
