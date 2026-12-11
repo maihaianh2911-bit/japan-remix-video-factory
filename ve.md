@@ -1,9 +1,10 @@
 # Video vẽ (dựng bằng Remotion)
 
-Video vẽ hoàn toàn bằng code (không ảnh chụp, không ảnh AI), mới nhất ở trên. Từ 9/12/2026 kênh 8 làm "một nghề ở Nhật, người làm nghề tự kể" trên **ảnh tìm được** (không vẽ), vẫn đăng ở trang này. Bấm **video**, rồi nút tải về (Download raw file) để lưu video; **caption** là lời giới thiệu để đăng kèm video.
+Video vẽ hoàn toàn bằng code (không ảnh chụp, không ảnh AI), mới nhất ở trên. Từ 9/12/2026 kênh 8 làm "Chuyện người nổi tiếng thế giới": chuyện thật của một người nổi tiếng, trên **ảnh thật tìm được** (không vẽ), vẫn đăng ở trang này. Bấm **video**, rồi nút tải về (Download raw file) để lưu video; **caption** là lời giới thiệu để đăng kèm video.
 
 Video bị xoá khỏi đây sau 14 ngày: hãy tải về sớm.
 
+- 2026-12-11 · **ノーベル賞を2度取った天才が、特許を取らなかった「深くて切ない」理由** (1:12) · kênh 8 · phiếu #59 · [video](ve-curie-tokkyo/video.mp4) · [caption](ve-curie-tokkyo/caption.txt) · [phụ đề](ve-curie-tokkyo/subtitles.srt) · [nguồn ảnh](ve-curie-tokkyo/credits.txt)
 - 2026-12-09 · **孤独死の現場を片付ける私が、遺族から一番多く聞く言葉** (1:06) · kênh 8 · phiếu #58 (bản thử, ảnh tìm được) · [video](ve-kodokushi-genba/video.mp4) · [caption](ve-kodokushi-genba/caption.txt) · [phụ đề](ve-kodokushi-genba/subtitles.srt) · [nguồn ảnh](ve-kodokushi-genba/credits.txt)
 - 2026-11-29 · **「百足」なのに、百本足のムカデは一匹もいない** (1:09) · phiếu #28 — đã xoá video ngày 4/12 (chủ kênh cho xoá), chỉ giữ tên để không làm trùng
 - 2026-11-28 · **目が見えなくなっていく友のために、男は自腹で道にでこぼこを並べた** (1:08) · phiếu #22 — đã xoá video ngày 4/12 (chủ kênh cho xoá), chỉ giữ tên để không làm trùng
