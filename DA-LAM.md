@@ -13,7 +13,8 @@ gia Anh (2 và 12) đã dừng: tài khoản 2 nay là "Review phim A", tài kho
 
 Kịch bản ở `doodle/stories/<tên>/story.json`, video ở `ve-<tên>/` trên nhánh `renders`. Bản thử `feeney-thu` (Chuck
 Feeney, 13,8 giây, chưa duyệt) không ghi vào bảng: **đừng viết lại chuyện Feeney như một chuyện khác**, video thật của
-ông là video đầu tiên của bảng này khi có kịch bản.
+ông là video đầu tiên của bảng này khi có kịch bản. **Đã kể rồi, đừng gửi lại**: Edward VIII và Wallis Simpson (bảng
+Hoàng gia Anh bên dưới, 24/11/2026; chủ kênh 11/12/2026, khi có kịch bản Edward VIII cho kênh 8: *"Đổi người khác"*).
 
 | Ngày | Chuyện (tiếng Nhật) | Ý chính | Phiếu | Tên kịch bản |
 | --- | --- | --- | --- | --- |

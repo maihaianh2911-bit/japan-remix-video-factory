@@ -25,7 +25,8 @@ Needs `pip install pyopenjtalk` in the session (the render does not use it).
    starts one on 127.0.0.1:50021; `VOICEVOX_URL` names another): the tool asks it for the length of every sound of
    every line, as the voice step does, and prints `measured with the voice engine`. Without an engine it prints
    the estimate.
-   A drawn video is 61–65 s: aim at 63–64 s, the tool warns under 63 s and over 64 s.
+   A video of channel 8 (doodle/stories/<name>) is at least 60 s and has no upper limit (owner, 11/12/2026: "kịch
+   bản bao nhiêu thì dựng bấy nhiêu, tối thiểu 60s là đc"): the tool warns under 62 s (60 s when measured).
 """
 import json
 import os
@@ -44,8 +45,7 @@ VOICES = {"青山龍星": 1.0, "もち子さん": 1.08, "剣崎雌雄": 0.99, "�
 DEFAULT_VOICE = "青山龍星"
 DEFAULT_SPEED = 0.96          # news/custom.py: the speed of a story without "pace"
 MINIMUM, MARGIN = 61.0, 2.0   # iron rule 2, and a margin for the estimate
-MAXIMUM = 65.0                # a drawn video (channel 8) is 61–65 s like every other
-OVER = 64.0                   # the estimate warns from here: the real voice can come out a second longer
+MINIMUM_DRAWN = 60.0          # channel 8 (doodle/voice.py): at least 60 s, no upper limit (owner, 11/12/2026)
 MAXIMUM_K10 = 70.0            # the k10 stories (stopped on 8/12/2026) were written for about 63–70 s
 KANA = re.compile(r"[ァ-ヺー]")
 SMALL = "ャュョァィゥェォヮ"
@@ -167,24 +167,21 @@ def main(path):
         print(f'note: "speaker" is not read: every video is read by {DEFAULT_VOICE} (owner, 27/11/2026); leave the key out')
     if story.get("trial"):
         return
-    most = MAXIMUM if drawn else MAXIMUM_K10
+    least = MINIMUM_DRAWN if drawn else MINIMUM
+    most = None if drawn else MAXIMUM_K10
     if speaker is not None:   # measured: the length is known to a few tenths of a second
-        if seconds < MINIMUM + 0.5:
-            print(f"warning: under {MINIMUM:g} s, or too near it: the machine refuses a voice under {MINIMUM:g} s "
-                  f"(iron rule 2): the script is too short")
-        elif seconds > most:
-            print(f"warning: over {most:g} s: every video is a little over {MINIMUM:g} s (iron rule 3): the script "
+        if seconds < least + 0.5:
+            print(f"warning: under {least:g} s, or too near it: the machine refuses a voice under {least:g} s: the "
+                  f"script is too short")
+        elif most and seconds > most:
+            print(f"warning: over {most:g} s: every video is a little over {least:g} s (iron rule 3): the script "
                   f"is too long")
-    elif seconds < MINIMUM + MARGIN:
-        print(f"warning: under {MINIMUM + MARGIN:g} s: the machine refuses a voice under {MINIMUM:g} s (iron rule 2), "
-              f"and the estimate can be a second off: the script is too short")
-    elif seconds > most:
-        print(f"warning: over {most:g} s: every video is a little over {MINIMUM:g} s (iron rule 3): the script is "
+    elif seconds < least + MARGIN:
+        print(f"warning: under {least + MARGIN:g} s: the machine refuses a voice under {least:g} s, and the estimate "
+              f"can be a second off: the script is too short")
+    elif most and seconds > most:
+        print(f"warning: over {most:g} s: every video is a little over {least:g} s (iron rule 3): the script is "
               f"too long")
-    elif drawn and seconds > OVER:
-        print(f"warning: over {OVER:g} s: the real voice can come out a second longer than this estimate, and the "
-              f"video must stay under {MAXIMUM:g} s: aim at {MINIMUM + MARGIN:g}–{OVER:g} s")
-
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:

@@ -8,7 +8,8 @@ timing.json: {"duration", "lines": [{"text", "start", "end", "chars": [[begin, e
 the start of the line, one pair for every character of "text" (the real moments, from the lengths of the sounds
 VOICEVOX gives; an even share of the line when they cannot be laid side by side). The drawings are timed on them.
 The voice is made as in news/voice.py (same engine settings), so a drawn video sounds like the other videos.
-A story under 61 seconds is refused unless it carries "trial": true (the owner's rule for every video)."""
+A story under 60 seconds is refused unless it carries "trial": true (channel 8: at least 60 s, no upper limit;
+owner, 11/12/2026: "kịch bản bao nhiêu thì dựng bấy nhiêu, tối thiểu 60s là đc")."""
 import argparse
 from io import BytesIO
 import json
@@ -19,7 +20,7 @@ import wave
 from news.voice import request, speaker_id, spoken_times
 
 RATE = 24000
-MINIMUM = 61.0
+MINIMUM = 60.0
 
 
 def main():

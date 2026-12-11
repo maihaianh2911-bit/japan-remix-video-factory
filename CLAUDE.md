@@ -37,8 +37,8 @@ channels, the story file of every frame and the rules of the video channels are 
   and their issues is that record, not work to do.
 
 ### Who does what
-- **The script side** (another assistant working with the owner) writes the script, measures it at 63–64 s, sets the
-  readings (`"say"`), writes the posting caption and opens the issue, and **pushes it all to `main`**.
+- **The script side** (another assistant working with the owner) writes the script, measures it (channel 8: at least
+  60 s, below), sets the readings (`"say"`), writes the posting caption and opens the issue, and **pushes it all to `main`**.
 - **Claude** finds the pictures, voices, renders and delivers. **Claude writes no script and proposes none** (owner,
   8/12/2026: "m sẽ chỉ phụ trách dựng, m đéo biết viết kịch bản"), **unless the owner asks for one in the chat**. The older
   script rules further down are the record of what the owner asked of a script.
@@ -46,8 +46,8 @@ channels, the story file of every frame and the rules of the video channels are 
 ### The coordination rules (owner, 8/12/2026: "để mọi chat sau đều tuân thủ")
 1. **An issue whose script and caption are on `main` is built as written.** Claude does not rewrite, shorten, lengthen
    or reword the approved script or its caption; the one thing Claude may add is a `"say"` (the reading in kana) where
-   the voice reads a word wrongly. A fault of the script itself (a wrong name, a wrong character, a length outside
-   61–65 s) is said on the issue for the script side to fix; it is not fixed silently. **And the video is built all the
+   the voice reads a word wrongly. A fault of the script itself (a wrong name, a wrong character, a voice under 60 s)
+   is said on the issue for the script side to fix; it is not fixed silently. **And the video is built all the
    same, without waiting for an answer** (owner, 9/12/2026, when Claude held the render of issue 196 of
    `japan-news-video-factory` for a sentence the law had overtaken: "Cứ dựng, lần sau đừng tự ý dừng"): the fault is
    written on the issue and said in the delivery message, and the video is made as written. (Claude's reading: this
@@ -63,8 +63,11 @@ channels, the story file of every frame and the rules of the video channels are 
 The model is the owner's sample video of José Mujica (not in a repository) and the opening of the Feeney script,
 `doodle/stories/feeney-thu/story.json` (a trial of 13.8 s, not approved for its pictures).
 1. **One real person known around the world, one true story**: a name the viewer has heard, or a deed that strikes at
-   once (a president who will not take his salary, a billionaire with no house and no car). Japanese, 63–64 s
-   measured (`python tools/readings.py doodle/stories/<name>`), as on every channel.
+   once (a president who will not take his salary, a billionaire with no house and no car). Japanese.
+   **The length is the script's: at least 60 s, no upper limit** (owner, 11/12/2026, of a script measured at about
+   105 s when the rule was 63–64 s: "Ko quan trọng, kịch bản bao nhiêu thì dựng bấy nhiêu, tối thiểu 60s là đc"; the
+   sample of Mujica ran 93 s). Measured with `python tools/readings.py doodle/stories/<name>`; `doodle/voice.py`
+   refuses a voice under 60 s. A long script is built as it is, not cut.
 2. **The first line is the title, read while the white title card shows it**: one sentence with the contrast and the
    pull of a 「深すぎる」理由 (「一国の大統領が給料を受け取らない「深すぎる」理由。」, 「1兆円の大富豪が、家も車も持たない「深すぎる」
    理由。」), with `"end": true`. The rows of the card are the story's `"card"`: two to four rows of about ten characters,
@@ -74,9 +77,13 @@ The model is the owner's sample video of José Mujica (not in a repository) and 
    real line.
 4. **The words in red** are the story's `"keys"`: two to six short phrases copied word for word from the lines (the sum,
    the name, the real line in 「」).
-5. **True**: no event or saying of a real, named person made up or told wrong (common rule 9); what is not sure goes in
-   a ※ note of the caption. On the trial: Feeney died on 9/10/2023, not in 2020; his giving was secret until 1997, not
-   for 38 years; the watch was a Casio of about $15.
+5. **True**: no event or saying of a real, named person made up or told wrong by Claude (common rule 9); a date or a
+   figure that is plainly wrong is said on the issue (on the trial: Feeney died on 9/10/2023, not in 2020; his giving
+   was secret until 1997, not for 38 years; the watch was a Casio of about $15). **A line or a saying the script gives
+   that Claude finds no source for, or that a source contradicts, stays as written, and the caption carries a ※ note**
+   that it is not confirmed (owner, 11/12/2026, of a script on Edward VIII that ended on his 「あの時、本当に正しかったのか
+   分からない」, which Claude found no source for, while in the BBC interview of 1970 he said he had no regrets: "Giữ
+   nguyên, ghi ※"). Claude says on the issue which lines it could not confirm.
 6. **A person with few photographs** (Feeney): the script side may write on the issue the scene it sees for each line;
    a line no picture can show is better rewritten before it is sent.
 
@@ -137,8 +144,8 @@ nữa ảnh và cảnh cũng k đúng". So, on every video of channel 8:
      and `"end": true` on the last line of a part (the scene pause follows it). The voice is 青山龍星 without a
      `"voice"` key (`doodle/voice.py`), and Claude adds the `"music"`. `card` and `keys` are read by hand into the
      video's `.tsx`; no machine step needs them.
-   - **The length**: `python tools/readings.py doodle/stories/<name>`: aim at 63–64 s; `doodle/voice.py` refuses a voice
-     under 61 s. With the session's voice engine running (`bash tools/voicevox_session.sh`) it measures instead of
+   - **The length**: `python tools/readings.py doodle/stories/<name>`: at least 60 s, no upper limit; `doodle/voice.py`
+     refuses a voice under 60 s. With the session's voice engine running (`bash tools/voicevox_session.sh`) it measures instead of
      estimating.
    - **The caption**: a title line, 2–4 short sentences, the ※ notes (what is not sure), a line of hashtags with
      `#shorts`, and the last line `声：VOICEVOX:青山龍星　画像：ウェブ上の写真（出典は credits.txt）`. (`python -m news.captions`
