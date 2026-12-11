@@ -1,0 +1,42 @@
+{
+ "channel": "k10",
+ "stage": "find",
+ "trial": true,
+ "title": "【試し・画像検索のみ】キュリー夫人とラジウムの特許（remix doodle/stories/curie-tokkyo の写真さがし、kênh 8）",
+ "date": "2026-12-11",
+ "scenes": [
+  {
+   "label": "写真さがし",
+   "headline": "写真さがし",
+   "lines": [
+    "画像検索のみ。"
+   ]
+  }
+ ],
+ "searches": [
+  "wiki:マリー・キュリー",
+  "wiki:ピエール・キュリー",
+  "Marie Curie laboratory photograph",
+  "Pierre and Marie Curie laboratory 1904",
+  "wiki:ラジウム",
+  "wiki:Institut Curie",
+  "wiki:Marie Mattingly Meloney",
+  "Marie Curie Warren Harding White House 1921",
+  "Marie Curie 1921 visit United States",
+  "web:キュリー夫人 ハーディング大統領 ホワイトハウス 1921 => Marie Curie with President Harding at the White House in 1921",
+  "web:キュリー夫人 実験室 写真 => Marie Curie working in her laboratory",
+  "web:マリー・キュリー 肖像 写真 => a half-length portrait photograph of Marie Curie",
+  "web:Marie Curie colorized photo => a colorized photograph of Marie Curie",
+  "web:Marie Curie Nobel Prize diploma 1911 => a Nobel prize diploma",
+  "web:Nobel prize gold medal => a gold Nobel prize medal",
+  "web:radium vial glowing => a small glass vial of radium glowing in the dark",
+  "web:radium therapy 1920s cancer treatment => an early radiotherapy treatment of a patient in the 1920s",
+  "web:Marie Curie daughters Irene Eve photo => Marie Curie with her two daughters",
+  "web:Marie Curie Meloney ship New York 1921 => Marie Curie arriving by ship in New York in 1921",
+  "web:Marie Curie Radium Institute Paris laboratory 1920s => Marie Curie at the Radium Institute in Paris",
+  "web:キュリー夫人 晩年 写真 => a photograph of an elderly Marie Curie",
+  "web:1920s American women fundraising campaign => American women in the 1920s collecting donations",
+  "web:Marie Curie statue Warsaw => a statue of Marie Curie",
+  "web:Pierre Curie Marie Curie photo => Pierre and Marie Curie together"
+ ]
+}
