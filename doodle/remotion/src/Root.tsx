@@ -11,6 +11,7 @@ import {UsoVideo, USO_SECONDS} from './Uso';
 import {SetagayaVideo, SetagayaTrial, SETAGAYA_SECONDS, SETAGAYA_TRIAL_SECONDS} from './Setagaya';
 import {KodokushiVideo, KODOKUSHI_SECONDS} from './Kodokushi';
 import {FeeneyThuVideo, FEENEY_THU_SECONDS} from './FeeneyThu';
+import {CurieTokkyoVideo, CURIE_TOKKYO_SECONDS} from './CurieTokkyo';
 
 export const Root: React.FC = () => (
   <>
@@ -24,5 +25,6 @@ export const Root: React.FC = () => (
     <Composition id="SetagayaThu" component={SetagayaTrial} durationInFrames={Math.round(SETAGAYA_TRIAL_SECONDS * 30)} fps={30} width={1080} height={1920} />
     <Composition id="Kodokushi" component={KodokushiVideo} durationInFrames={Math.round(KODOKUSHI_SECONDS * 30)} fps={30} width={1080} height={1920} />
     <Composition id="FeeneyThu" component={FeeneyThuVideo} durationInFrames={Math.round(FEENEY_THU_SECONDS * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="CurieTokkyo" component={CurieTokkyoVideo} durationInFrames={Math.round(CURIE_TOKKYO_SECONDS * 30)} fps={30} width={1080} height={1920} />
   </>
 );

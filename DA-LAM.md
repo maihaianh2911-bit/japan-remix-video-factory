@@ -9,15 +9,16 @@ thế giới, kể ở ngôi thứ ba, trên ảnh thật của người đó; k
 gia Anh (2 và 12) đã dừng: tài khoản 2 nay là "Review phim A", tài khoản 12 nay là "Truyện 2ch gia đình A", cả hai dựng
 ở repo `japan-news-video-factory`. Hai bảng cũ giữ nguyên bên dưới để tra chống trùng.
 
-## Kênh 8 — Chuyện người nổi tiếng thế giới (từ 9/12/2026) (0 video)
+## Kênh 8 — Chuyện người nổi tiếng thế giới (từ 9/12/2026) (1 video)
 
 Kịch bản ở `doodle/stories/<tên>/story.json`, video ở `ve-<tên>/` trên nhánh `renders`. Bản thử `feeney-thu` (Chuck
 Feeney, 13,8 giây, chưa duyệt) không ghi vào bảng: **đừng viết lại chuyện Feeney như một chuyện khác**, video thật của
-ông là video đầu tiên của bảng này khi có kịch bản. **Đã kể rồi, đừng gửi lại**: Edward VIII và Wallis Simpson (bảng
+ông vào bảng này khi có kịch bản. **Đã kể rồi, đừng gửi lại**: Edward VIII và Wallis Simpson (bảng
 Hoàng gia Anh bên dưới, 24/11/2026; chủ kênh 11/12/2026, khi có kịch bản Edward VIII cho kênh 8: *"Đổi người khác"*).
 
 | Ngày | Chuyện (tiếng Nhật) | Ý chính | Phiếu | Tên kịch bản |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 | ノーベル賞を2度取った天才が、特許を取らなかった「深くて切ない」理由 | Marie Curie không lấy bằng sáng chế cách chiết radium để cả thế giới dùng miễn phí; về sau nghèo đến mức không mua nổi 1 gam radium, phụ nữ Mỹ góp 10 vạn đô tặng bà | #59 | `curie-tokkyo` |
 
 ## Kênh 8 cũ — một nghề ở Nhật, người làm nghề tự kể (ĐÃ DỪNG 9/12/2026 — phiếu ghi tên cũ `[8. Tâm lý hoạt hình 2D]`; không ghi video mới vào đây) (1 video)
 

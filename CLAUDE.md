@@ -97,8 +97,8 @@ nữa ảnh và cảnh cũng k đúng". So, on every video of channel 8:
 2. **Every phrase shows what it says**: "a 1,500-yen watch" shows a cheap watch on a wrist, "moves by train" the old man
    on a train (not an empty platform), and a sum of money is not a pile of notes while the words speak of the man. A new
    picture for every phrase or two (2–3 s each), about 20–25 in a video, the person himself in most of them (rule (c)).
-3. **Where no such picture is found, say which line lacks one, to the owner, before the render** (picture rule 10):
-   never a loose picture taken to be done.
+3. **Where no such picture is found, say which line lacks one, to the owner** (picture rule 10): never a loose picture
+   taken to be done. Since 11/12/2026 this is said in the delivery message, not asked before the render (point 6).
 4. The four picture rules hold: the person at 0.0, behind the title card with his face above it; no picture twice; no
    stranger's face cut by the edge; no watermark, logo or printed words over a picture. An AI picture never stands for
    the real person (common rule 14).
@@ -108,8 +108,11 @@ nữa ảnh và cảnh cũng k đúng". So, on every video of channel 8:
    `stories/k10-2026-12-09-thu-kodokushi.json`; the k10 name is only the engine's way to run a find. `bash
    tools/get_find.sh <story> <dir>` takes the sheets, `… <dir> 3-2.jpg …` the picks. The person's own or his
    foundation's site helps when free photographs are few (Feeney: atlanticphilanthropies.org).
-6. **The owner sees the pictures before the render**: one sheet of every pick with the words it goes with (asked on #58:
-   "gửi ảnh ln đây t duyt trc"; Claude's reading: so on every video of channel 8 until the owner says it is not needed).
+6. **No approval is asked before the render** (owner, 11/12/2026, when the sheet of the Curie video #59 was sent and
+   Claude asked whether to render: "lần sau đừng hỏi lại, làm đi"). Claude picks, checks every still itself (no word over
+   a face, no stranger's face cut, no printed words), renders and delivers without waiting; the delivery message names
+   the lines shown by an illustration and the pictures Claude was unsure of, and the owner asks for a change after.
+   (From #58 to that day the owner saw a sheet of every pick before the render: "gửi ảnh ln đây t duyt trc".)
 7. **Sharpened**: every pick under about 2200 px high through `python3 -I tools/upscale.py <in> <out> --long <n>`
    (Real-ESRGAN, at most 4 times the original); kept as `doodle/remotion/public/<name>/01.jpg`… in the order of the
    video.
@@ -155,7 +158,7 @@ nữa ảnh và cảnh cũng k đúng". So, on every video of channel 8:
    typeface in place):
    - `python -m doodle.voice doodle/stories/<name>` (the voice and the moment of every character), and its
      `out/timing.json` copied to `doodle/remotion/src/timings/<name>.json`;
-   - the find story and its run on GitHub, the picks, **the sheet to the owner**, the sharpening (the section above);
+   - the find story and its run on GitHub, the picks (no sheet waits for the owner since 11/12/2026), the sharpening (the section above);
    - `doodle/remotion/src/<Story>.tsx` on `PersonVideo`: the shots (`src`, the moment each comes in from
      `makeT(timing)`: `T.s(i)` a line's start, `T.at(i, '<words>')` the moment those words are read; `focus`, `zoom`,
      `pan`, `bw`, `flash`; no `textY`), the title `{a: 0, b: T.e(0) + 0.1, rows: <card>}`, the keys `<keys>`, the
