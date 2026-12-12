@@ -127,6 +127,31 @@ nữa ảnh và cảnh cũng k đúng". So, on every video of channel 8:
    Gnossienne No.1 under it (`"music": {"file": "doodle/stories/hitonome-sakkaku/gnossienne1.ogg", "title":
    "サティ「グノシエンヌ第1番」", "volume": 0.7}`, a public-domain recording of Wikimedia Commons), as on the trial.
 
+### What each picture must be (owner, 12/12/2026, after a look at the pictures of #59)
+Asked to go over channel 8 again, the owner: "m k cần xem kịch bản , chỉ cần cải thiện phần hình ảnh thôi". Claude
+looked at the 27 pictures of #59 (Marie Curie) and proposed six rules from what was wrong there; the owner: "bỏ luật 4".
+The fourth, that a picture which looks rendered or made by AI is not used in place of a photograph, is therefore **not**
+a rule. The five others hold for every video of channel 8, beside the section above:
+1. **A line about the person shows the person.** While the words speak of him or her (彼, 彼女, この老人, the name), the
+   picture is that person; another person is shown only on a line that names or speaks of that other person. (#59:
+   「彼女は、がん治療など…」 stood for 5 s on a photograph of 1949 of another woman under radiotherapy.)
+2. **A photograph of a group of real people shows only those very people.** A known group is never made to stand for
+   other people the words speak of. (#59: a sorority of the University of Pennsylvania in 1921 for 「全米の女性たちから
+   寄付を募りました」.) Where no photograph of those people is found, the line is shown by the person or by the thing
+   done (a letter, a newspaper of the time).
+3. **A thing is the right thing, of the right country and the right time.** (#59: Swiss gold coins of 20 francs for the
+   money of a French scientist; a replica of Jimmy Carter's Nobel Peace Prize medal for Curie's Nobel prizes.) The page
+   of every pick is read for what the picture is (common rule 19), not only its look.
+4. **The people of the old days in colour where a colourised copy exists**: at least the first picture and the last
+   one in colour (`web:… colorized`, `web:… カラー化`; a colourised copy of a real photograph is a real picture, owner,
+   26/11/2026). (#59 was black and white nearly from end to end; the owner's sample of Mujica is in colour.)
+5. **The move fits each picture and its line**, as on channel 1 of `japan-news-video-factory` (owner, 9/12/2026: "nó
+   phải phù hợp với từng ảnh chứ"), with the keys of `PersonFrame.tsx`: `pan` along a row of people or a walk; `zoom`
+   drawing back (`[1.2, 1.03]`) to show where the person stands; `zoom` closing in (`[1.03, 1.3]`) with `focus` on the
+   face on a real line of the person, the face kept in the upper half (point 1 of the section above); `flash` and a
+   quicker close-in on the turn (the name, who he really is); a picture barely moving (`[1.03, 1.06]`) on a quiet line.
+   Not the same slow push-in on every picture (#59: all 27 closed in slowly, none panned or drew back).
+
 ### A channel-8 video, from the script side's push to the delivery
 1. **The script side pushes** `doodle/stories/<name>/story.json` and `doodle/stories/<name>/caption.txt` to `main`
    (`<name>`: ASCII letters, digits and `-`), and opens the issue here: `python tools/video_issue.py 8 "<Japanese
