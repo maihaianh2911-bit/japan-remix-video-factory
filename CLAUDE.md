@@ -150,7 +150,17 @@ a rule. The five others hold for every video of channel 8, beside the section ab
    drawing back (`[1.2, 1.03]`) to show where the person stands; `zoom` closing in (`[1.03, 1.3]`) with `focus` on the
    face on a real line of the person, the face kept in the upper half (point 1 of the section above); `flash` and a
    quicker close-in on the turn (the name, who he really is); a picture barely moving (`[1.03, 1.06]`) on a quiet line.
-   Not the same slow push-in on every picture (#59: all 27 closed in slowly, none panned or drew back).
+   Not the same slow push-in on every picture (#59: all 27 closed in slowly, none panned or drew back). **A true pan
+   along a wide picture** is `travel: [[x0, y0], [x1, y1]]` (added on 12/12/2026: `pan` only drifts a picture cut to
+   9:16): the picture is kept wide (sharpened, not cut), and the point in view moves from the first to the second; keep
+   the face whole all the way (start where the face is already inside the frame).
+
+**The model: the 15-second trial `Kenh8Thu15`** (12/12/2026; owner, "dựng thử 15s kênh 8", then "ok ổn"): the first
+three lines of #59 with its voice and words, the pictures chosen again by these rules: `src/Kenh8Thu15.tsx`, its
+pictures and their sources in `public/kenh8-thu15/` (`credits.txt`). Five of six in colour; Curie's own Nobel diploma of
+1911 for 「ノーベル賞を2度」; a push-in under the title, a `travel` along the bench to her face, a close-in, a near hold,
+a `flash` and a quick close-in on the diploma, a pull-back on 「キュリー夫人」. Rendered in the session (the sound cut
+from `ve-curie-tokkyo`), not published on `renders`.
 
 ### A channel-8 video, from the script side's push to the delivery
 1. **The script side pushes** `doodle/stories/<name>/story.json` and `doodle/stories/<name>/caption.txt` to `main`

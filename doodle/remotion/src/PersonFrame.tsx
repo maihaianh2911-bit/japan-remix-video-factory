@@ -14,6 +14,9 @@ export type Shot = {
   focus?: [number, number];  // the point kept in view, 0–1 of the picture (default the middle)
   zoom?: [number, number];   // the scale at the start and at the end (default 1.03 → 1.12)
   pan?: [number, number];    // a slow sideways drift, in pixels of the frame, start → end
+  travel?: [[number, number], [number, number]];  // the point kept in view moves from the first to the second (in
+                             // place of focus): a pan along a wide picture, kept wide (not cut to 9:16), or a rise
+                             // or fall along a tall one (12/12/2026, channel 8's picture rule 5)
   veil?: number;             // how dark the picture is made, 0–1 (default 0.06)
   bw?: boolean;              // black and white
   flash?: boolean;           // comes in through a white flash
@@ -35,7 +38,9 @@ const Picture: React.FC<{p: Shot; t: number; end: number}> = ({p, t, end}) => {
   const k = ease(clamp((t - p.a) / Math.max(0.5, end - p.a)));
   const [z0, z1] = p.zoom ?? [1.03, 1.12];
   const z = z0 + (z1 - z0) * k;
-  const [f0, f1] = p.focus ?? [0.5, 0.5];
+  const [f0, f1] = p.travel
+    ? [0, 1].map(j => p.travel![0][j] + (p.travel![1][j] - p.travel![0][j]) * k)
+    : p.focus ?? [0.5, 0.5];
   const dx = p.pan ? p.pan[0] + (p.pan[1] - p.pan[0]) * k : 0;
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
