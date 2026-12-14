@@ -1,0 +1,388 @@
+{
+  "channel": "k10",
+  "trial": false,
+  "duration_seconds": 65.23,
+  "release": {
+    "url": "",
+    "published": "2026-12-03",
+    "publisher": "",
+    "title": "18歳の誕生日の子犬 エリザベス女王とコーギー"
+  },
+  "photos": [
+    {
+      "page": "https://time.com/4299810/see-colorized-photos-of-a-young-queen-elizabeth-ii/",
+      "title": "Queen Elizabeth II: See Colorized Photos of a Young Queen",
+      "creator": "time.com",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "",
+      "title": "s-20-3.jpg",
+      "creator": "元動画",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "https://www.vanityfair.com/style/2022/11/queen-elizabeth-corgi-susan-secret-part-1947-wedding-prince-philip-the-corgi-and-the-queen",
+      "title": "Queen Elizabeth Found a Way to Include Her Beloved Corgi in ...",
+      "creator": "vanityfair.com",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "",
+      "title": "s-9-1.jpg",
+      "creator": "元動画",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "",
+      "title": "s-9-3.jpg",
+      "creator": "元動画",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "",
+      "title": "s-9-11.jpg",
+      "creator": "元動画",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "",
+      "title": "s-11-1.jpg",
+      "creator": "元動画",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "https://www.vanityfair.com/style/2021/06/queen-elizabeth-corgi-puppy-birthday-gift-trooping-the-color-fergus-unexpected-death",
+      "title": "Queen Elizabeth Reportedly Got a New Corgi Puppy for Her ...",
+      "creator": "vanityfair.com",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "",
+      "title": "s-15-9.jpg",
+      "creator": "元動画",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "https://www.vogue.com/article/its-the-end-of-an-era-queen-elizabeths-last-corgi-has-died",
+      "title": "It's the End of an Era: Queen Elizabeth's Last Corgi Has ...",
+      "creator": "vogue.com",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "",
+      "title": "s-15-17.jpg",
+      "creator": "元動画",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "https://www.reuters.com/article/world/uk/uks-prince-philip-remains-in-hospital-after-two-weeks-idUSKBN2AU116/",
+      "title": "UK's Prince Philip remains in hospital after two weeks | Reuters",
+      "creator": "reuters.com",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "",
+      "title": "s-23-3.jpg",
+      "creator": "元動画",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "",
+      "title": "s-19-10.jpg",
+      "creator": "元動画",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "",
+      "title": "s-15-13.jpg",
+      "creator": "元動画",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "https://www.independent.co.uk/news/uk/windsor-union-chapel-david-people-b2170612.html",
+      "title": "Mourners in Windsor say Queen's coffin procession marks 'end ...",
+      "creator": "independent.co.uk",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "https://www.washingtonpost.com/world/2022/09/19/queen-funeral-corgis-pony/",
+      "title": "imrs.php?src=https:// ...",
+      "creator": "washingtonpost.com",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    },
+    {
+      "page": "https://time.com/4299810/see-colorized-photos-of-a-young-queen-elizabeth-ii/",
+      "title": "Queen Elizabeth II: See Colorized Photos of a Young Queen",
+      "creator": "time.com",
+      "license": "",
+      "license_url": "",
+      "edits": "Cropped and animated for the vertical frame"
+    }
+  ],
+  "voice_credit": "VOICEVOX:青山龍星",
+  "voice": {
+    "speaker": "青山龍星",
+    "style": "ノーマル"
+  },
+  "music": {
+    "title": "竹笛",
+    "page": "",
+    "creator": "",
+    "license": ""
+  },
+  "scenes": [
+    {
+      "label": "棺を待つ",
+      "headline": "女王を\n待つ2匹",
+      "lines": [
+        "18歳から78年、コーギーと生きたエリザベス女王の棺を、城の前で待っていたのは、2匹のコーギーでした。"
+      ],
+      "visual": "photo",
+      "value": "",
+      "evidence": "",
+      "say": [],
+      "cut": "",
+      "why": "Mở đầu: Elizabeth hồi trẻ ôm corgi (ảnh tô màu, lớn, nét), mặt ở nửa trên; rồi chú corgi đợi ở Windsor năm 2022 (đã làm nét). Câu mở in to.",
+      "era": "2022年9月",
+      "quotes": [
+        0
+      ],
+      "image_url": "https://time.com/4299810/see-colorized-photos-of-a-young-queen-elizabeth-ii/",
+      "image_urls": [
+        "https://time.com/4299810/see-colorized-photos-of-a-young-queen-elizabeth-ii/",
+        ""
+      ]
+    },
+    {
+      "label": "スーザン",
+      "headline": "18歳の\n誕生日",
+      "lines": [
+        "1944年、18歳の誕生日に、王女は父から1匹の子犬を贈られます。名前は、スーザン。"
+      ],
+      "visual": "photo",
+      "value": "",
+      "evidence": "",
+      "say": [],
+      "cut": "page",
+      "why": "Công chúa tuổi đôi mươi ôm chú corgi (ảnh lớn), rồi cô cười với chú chó (đã làm nét).",
+      "era": "1944年",
+      "quotes": [],
+      "image_url": "https://www.vanityfair.com/style/2022/11/queen-elizabeth-corgi-susan-secret-part-1947-wedding-prince-philip-the-corgi-and-the-queen",
+      "image_urls": [
+        "https://www.vanityfair.com/style/2022/11/queen-elizabeth-corgi-susan-secret-part-1947-wedding-prince-philip-the-corgi-and-the-queen",
+        ""
+      ]
+    },
+    {
+      "label": "新婚旅行",
+      "headline": "新婚旅行も\n一緒に",
+      "lines": [
+        "3年後の新婚旅行にも、王女はスーザンを馬車の毛布の下に隠して連れて行ったといいます。"
+      ],
+      "visual": "photo",
+      "value": "",
+      "evidence": "",
+      "say": [],
+      "cut": "fade",
+      "why": "Tuần trăng mật 1947 ở Broadlands: hai người tươi cười, rồi đi dạo cùng chú corgi (đều đã làm nét).",
+      "era": "1947年",
+      "quotes": [],
+      "image_url": "",
+      "image_urls": [
+        "",
+        ""
+      ]
+    },
+    {
+      "label": "墓石",
+      "headline": "忠実な\n友",
+      "lines": [
+        "1959年、スーザンが亡くなると、女王は自ら墓石の言葉を考えました。「ほぼ15年、女王の忠実な友」。"
+      ],
+      "visual": "photo",
+      "value": "",
+      "evidence": "",
+      "say": [],
+      "cut": "dip",
+      "why": "Bia mộ thật của Susan với dòng chữ Nữ hoàng tự nghĩ (đã làm nét), rồi Nữ hoàng trẻ bên chú corgi (ảnh màu).",
+      "era": "1959年",
+      "quotes": [],
+      "image_url": "",
+      "image_urls": [
+        "",
+        "https://www.vanityfair.com/style/2021/06/queen-elizabeth-corgi-puppy-birthday-gift-trooping-the-color-fergus-unexpected-death"
+      ]
+    },
+    {
+      "label": "14代",
+      "headline": "14代の\nコーギー",
+      "lines": [
+        "スーザンの子どもや孫たちは、14代にわたって、女王のそばで暮らします。"
+      ],
+      "visual": "photo",
+      "value": "",
+      "evidence": "",
+      "say": [],
+      "cut": "fade",
+      "why": "Nữ hoàng giữa cả đàn corgi (ảnh màu, đã làm nét).",
+      "era": "1959〜2018年",
+      "quotes": [],
+      "image_url": "",
+      "image_urls": [
+        ""
+      ]
+    },
+    {
+      "label": "残したくない",
+      "headline": "残したく\nない",
+      "lines": [
+        "けれど女王は、やがて新しい子犬を迎えるのをやめました。自分がいなくなったあと、若い犬を残したくなかったといいます。"
+      ],
+      "visual": "photo",
+      "value": "",
+      "evidence": "",
+      "say": [],
+      "cut": "fade",
+      "why": "Nữ hoàng tuổi già đi dạo bãi biển với corgi, rồi áp má vào chú chó (đã làm nét): bà không muốn để lại chó nhỏ.",
+      "era": "2010年代",
+      "quotes": [],
+      "image_url": "https://www.vogue.com/article/its-the-end-of-an-era-queen-elizabeths-last-corgi-has-died",
+      "image_urls": [
+        "https://www.vogue.com/article/its-the-end-of-an-era-queen-elizabeths-last-corgi-has-died",
+        ""
+      ]
+    },
+    {
+      "label": "子犬",
+      "headline": "息子からの\n贈り物",
+      "lines": [
+        "2021年、夫フィリップ殿下が入院すると、息子のアンドルー王子が、母に2匹の子犬を贈ります。"
+      ],
+      "visual": "photo",
+      "value": "",
+      "evidence": "",
+      "say": [],
+      "cut": "page",
+      "why": "Philip trên xe vào viện năm 2021, rồi Nữ hoàng với chú chó bên bàn (đã làm nét).",
+      "era": "2021年",
+      "quotes": [],
+      "image_url": "https://www.reuters.com/article/world/uk/uks-prince-philip-remains-in-hospital-after-two-weeks-idUSKBN2AU116/",
+      "image_urls": [
+        "https://www.reuters.com/article/world/uk/uks-prince-philip-remains-in-hospital-after-two-weeks-idUSKBN2AU116/",
+        ""
+      ]
+    },
+    {
+      "label": "夫の死",
+      "headline": "夫との\n別れ",
+      "lines": [
+        "2か月後、夫は99歳で亡くなります。"
+      ],
+      "visual": "photo",
+      "value": "",
+      "evidence": "",
+      "say": [],
+      "cut": "dip",
+      "why": "Nữ hoàng ngồi một mình ở đám tang Philip (đã làm nét): chuyển tối vì là cái chết.",
+      "era": "2021年4月",
+      "quotes": [],
+      "image_url": "",
+      "image_urls": [
+        ""
+      ]
+    },
+    {
+      "label": "足音",
+      "headline": "小さな\n足音",
+      "lines": [
+        "ひとりになった女王のそばには、いつも、小さな足音がありました。"
+      ],
+      "visual": "photo",
+      "value": "",
+      "evidence": "",
+      "say": [],
+      "cut": "fade",
+      "why": "Nữ hoàng đi dạo cùng chó ở Windsor (đã làm nét): những bước chân nhỏ bên bà.",
+      "era": "2021年",
+      "quotes": [],
+      "image_url": "",
+      "image_urls": [
+        ""
+      ]
+    },
+    {
+      "label": "帰還",
+      "headline": "ウィンザー城\nの門",
+      "lines": [
+        "2022年9月、女王の棺がウィンザー城に帰ってきた日、門の前では、2匹のコーギーが静かに待っていました。"
+      ],
+      "visual": "photo",
+      "value": "",
+      "evidence": "",
+      "say": [],
+      "cut": "dip",
+      "why": "Ngày đưa tang 2022: đoàn xe đi giữa biển người về Windsor, rồi hai chú corgi đợi trước cổng.",
+      "era": "2022年9月",
+      "quotes": [],
+      "image_url": "https://www.independent.co.uk/news/uk/windsor-union-chapel-david-people-b2170612.html",
+      "image_urls": [
+        "https://www.independent.co.uk/news/uk/windsor-union-chapel-david-people-b2170612.html",
+        "https://www.washingtonpost.com/world/2022/09/19/queen-funeral-corgis-pony/"
+      ]
+    },
+    {
+      "label": "最後の日",
+      "headline": "最後の\n日まで",
+      "lines": [
+        "18歳の誕生日に始まった女王とコーギーの物語は、最後の日まで、続いていたのです。"
+      ],
+      "visual": "photo",
+      "value": "",
+      "evidence": "",
+      "say": [],
+      "cut": "fade",
+      "why": "Kết, quay về câu mở: cô gái ôm chú corgi đầu tiên, kéo rộng ra.",
+      "era": "2022年9月",
+      "quotes": [],
+      "image_url": "https://time.com/4299810/see-colorized-photos-of-a-young-queen-elizabeth-ii/",
+      "image_urls": [
+        "https://time.com/4299810/see-colorized-photos-of-a-young-queen-elizabeth-ii/"
+      ]
+    }
+  ]
+}
