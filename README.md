@@ -1,4 +1,13 @@
-# Japan Remix Video Factory
+# Japan Remix Video Factory (Kho Lưu Trữ Lịch Sử — Từ 14/12/2026)
+
+> **Cập nhật 14/12/2026 (Chốt chính thức):**
+> - Toàn bộ **12 kênh Nhật đang chạy** (`1, 2, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14`) đã được gộp về vận hành tập trung 100% tại kho **[`maihaianh2911-bit/japan-news-video-factory`](https://github.com/maihaianh2911-bit/japan-news-video-factory)** (xem bảng đặc tả tổng tại `docs/KENH-NHAT.md` của `japan-video-factory` và `CLAUDE.md` của `japan-news-video-factory`).
+> - Hai kênh **`3`** (ngoài Beta) và **`11`** đã nghỉ hẳn (`ĐÃ NGHỈ`).
+> - Kho `japan-remix-video-factory` này đã được dọn sạch ~670 MB thư mục thử nghiệm cũ (`doodle/`, `trials/`, `tin-tuc/`, `car-tips/`, `health-sign5/`, `anim/`), chỉ giữ lại lịch sử video đã làm trong [`DA-LAM.md`](DA-LAM.md) để tra cứu chống trùng chủ đề. **Không mở phiếu video mới tại kho này.**
+
+---
+
+*(Nội dung bên dưới là tài liệu lịch sử của giai đoạn cũ trước 14/12/2026)*
 
 Máy làm video dọc tiếng Nhật (1080 × 1920, dài hơn 61 giây một chút) cho kênh 10 (hoàng gia thế giới; kênh 8, 9 và 11 đã bỏ từ 26/11/2026). Cách làm: mày gửi video
 của kênh khác, Claude kể lại câu chuyện đó bằng lời của mình bằng tiếng Nhật (giữ đúng sự thật, không bịa, không chép

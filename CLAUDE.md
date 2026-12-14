@@ -1,6 +1,14 @@
-# japan-remix-video-factory — notes for Claude
+# japan-remix-video-factory — Kho Lưu Trữ Lịch Sử (Đã gộp toàn bộ 12 kênh sang `japan-news-video-factory` từ 14/12/2026)
 
-## 8/12/2026, the fixed division of labour and the 14 channels of today — read this first, it wins over everything below
+## 14/12/2026 — Chốt 12 kênh vận hành tại `japan-news-video-factory`, nghỉ Kênh 3 & 11, lưu trữ kho này
+Từ ngày **14/12/2026**:
+- Toàn bộ **12 kênh Nhật đang hoạt động** (`1, 2, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14`) đều do **Antigravity** viết kịch bản + tự tìm tư liệu + tự dựng trọn gói tại kho duy nhất **`maihaianh2911-bit/japan-news-video-factory`** (Claude đã nghỉ hẳn).
+- Hai kênh **`3`** và **`11`** đã nghỉ vĩnh viễn (`RETIRED = {3, 11}`).
+- Kho `japan-remix-video-factory` này chỉ còn giữ `DA-LAM.md` (lịch sử video Hoàng gia Anh & danh nhân cũ để tra chống trùng) và bộ kiểm tra `tools/video_issue.py` đồng bộ để chặn mở nhầm phiếu ở kho này. Đã dọn ~670 MB thư mục thử nghiệm cũ (`doodle/`, `trials/`, `tin-tuc/`, `car-tips/`, `health-sign5/`, `anim/`).
+
+---
+
+## (Lịch sử cũ) 8/12/2026, the fixed division of labour and the 14 channels of today
 On 8/12/2026 the owner fixed who does what and what each of the 14 accounts makes ("Bây giờ phân công cố định như sau:
 phần kịch bản, đo độ dài 63–64 giây, sửa phát âm tiếng Nhật, viết caption và mở phiếu trên GitHub sẽ do bên viết kịch
 bản làm sẵn và đẩy lên main. Mày phụ trách toàn bộ phần kỹ thuật kho mã nguồn, xây khung hiển thị, cắt đoạn video nguồn,
