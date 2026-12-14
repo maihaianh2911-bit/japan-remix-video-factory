@@ -36,15 +36,16 @@ What the check reads since 8/12/2026 (owner: "gỡ bỏ các khóa SEALS, REQUIR
 trên các kênh đã đổi nội dung … để khi bên kịch bản mở phiếu mới không bị máy chặn lỗi WRONG CHANNEL"):
   - the seal of channel 1 (unchanged): a channel-1 story carries 皇室の物語, 皇室の話題 or 皇室秘話, and those seals are
     channel 1's alone;
-  - the frames that belong to one kind: showa is channel 9's, bbs channel 7's, 2ch channel 12's, xpost channel 13's
-    (since 9/12/2026; 2ch was 12's and 13's until then), countdown channel 14's (a story in one of them under another
-    channel's issue was opened under the wrong number);
+  - the frames that belong to one kind: showa is channel 9's, bbs channel 7's, 2ch channel 12's, ikimono channel 13's
+    (since 12/12/2026; xpost from 9/12/2026, still taken for its issues; 2ch was 12's and 13's until then), kiroku channel 6's, uchu channel 4's, meiga channel 14's
+    (since 12/12/2026; fushi from 9/12/2026, still taken for its issues; countdown, its kind of 8/12/2026, stopped) (a story in one of them under another channel's issue
+    was opened under the wrong number);
   - the table of DA-LAM.md that lists the story (each heading says "kênh <N>"), and a new story is not listed in a
     table of a stopped kind (its heading says ĐÃ DỪNG);
   - the repo: a channel's issue and story stand in the repo that makes it.
 The pairs that make the same kind on two accounts (2 and 11, 3 and 4, 5 and 10) cannot be told apart by
 their content, and are not: the number in the issue's title decides. An issue whose title carries an older name of its
-channel ("[7. Hậu trường Hoàng gia Nhật]", "[14. Người hùng giữa lằn sinh tử]", "[8. Tâm lý hoạt hình 2D]") is a video of the kind that channel
+channel ("[1. Hoàng gia Nhật trước Reiwa]", "[7. Hậu trường Hoàng gia Nhật]", "[14. Người hùng giữa lằn sinh tử]", "[8. Tâm lý hoạt hình 2D]") is a video of the kind that channel
 made then: only its table of DA-LAM.md is compared, so the old videos still pass.
 """
 import json
@@ -58,61 +59,52 @@ from urllib.parse import quote
 
 NEWS, REMIX = "maihaianh2911-bit/japan-news-video-factory", "maihaianh2911-bit/japan-remix-video-factory"
 # number: (name, repo, colour of its label, what it makes) — the table the owner locked in on 8/12/2026 (CLAUDE.md,
-# "The 14 channels since 8/12/2026"). Channel 1 is as it was. The issues opened before keep their old titles and labels.
+# "The 14 channels since 8/12/2026"). Channel 1 was "Hoàng gia Nhật trước Reiwa" until 11/12/2026, when the owner made it
+# 昭和の物語 ("gộp cả hai, làm 昭和の物語 đi"). The issues opened before keep their old titles and labels.
 CHANNELS = {
-    1: ("Hoàng gia Nhật trước Reiwa", NEWS, "b60205", "Hoàng gia Nhật: không ép một loại — tranh cãi, hậu trường (皇室秘話) và loại cũ đã có view (皇室の物語)"),
+    1: ("昭和の物語", NEWS, "b60205", "Chuyện Shōwa (từ 11/12/2026): vợ chồng, gia đình của sao Shōwa và chuyện thật của người Nhật nổi tiếng thời Minh Trị–Shōwa; thỉnh thoảng hoàng gia (皇室の物語, 皇室秘話)"),
     2: ("Review phim A", NEWS, "1d76db", "Review phim tình cảm, phim truyền hình — cắt từ video chủ kênh gửi"),
     3: ("Sao Nhật A", NEWS, "e99695", "Sao Nhật: cắt video YouTube (kênh đã ra khỏi beta) — từ video chủ kênh gửi"),
-    4: ("Sao Nhật B", NEWS, "f9d0c4", "Khoa học vũ trụ: hành tinh, bão, con số so với Trái Đất — khung uchu (chốt 9/12/2026), ảnh NASA/ESA và ảnh thật máy tìm, hoạt hình Claude vẽ bằng code"),
+    4: ("Hoàng gia Nhật Reiwa", NEWS, "f9d0c4", "Hoàng gia Nhật thời hiện đại (Masako, Aiko, Akishino) — cắt đoạn ≤ 5s tắt tiếng từ hộp nguon-kenh-04 xen ảnh báo chí thật, hoặc tự dựng từ ảnh thật; dấu 皇室秘話 / 令和の皇室"),
     5: ("Review hoạt hình A", NEWS, "8b4513", "Review hoạt hình — cắt từ video chủ kênh gửi"),
-    6: ("Thế chiến 2", NEWS, "c5a572", "Tài liệu lịch sử trầm tĩnh, nhiều số liệu, 90–100 giây — khung kiroku, ảnh tư liệu thật (từ 9/12/2026)"),
+    6: ("Thế chiến 2", NEWS, "c5a572", "Hồ sơ góc khuất Thế chiến 2 & Thời Shōwa (1930–1975) — phim tư liệu Public Domain (Commons/NARA) xen bản đồ chiến sự kiroku_zu và ảnh tư liệu thật mở ngay từ 0.0s, khung kiroku"),
     7: ("Truyện bảng tin", NEWS, "0e8a16", "Truyện bảng tin: từng bài viết hiện lần lượt — tự dựng, khung bbs"),
-    8: ("Chuyện người nổi tiếng thế giới", REMIX, "3a3a3a", "Chuyện thật của một người nổi tiếng thế giới, kể ở ngôi thứ ba, trên ảnh thật của người đó — khung PersonFrame (từ 9/12/2026)"),
+    8: ("Giai thoại Edo – Chiến Quốc", NEWS, "3a3a3a", "Sự thật rùng mình & luật lệ thời Edo – Chiến Quốc — tranh khắc gỗ ukiyo-e thật, ảnh di tích/bảo tàng, bản đồ kiroku_zu và tranh AI cùng nét ukiyo-e bù cảnh thiếu; khung edo"),
     9: ("Chuyện thật ít người biết 3選", NEWS, "fbca04", "Chuyện thật ít người biết ở Nhật …3選 — tự dựng, khung showa, ảnh thật"),
     10: ("Review hoạt hình B", NEWS, "0052cc", "Review hoạt hình (so với kênh 5) — cắt từ video chủ kênh gửi"),
     11: ("Review phim B", NEWS, "5319e7", "Review phim hình sự, chuyện thật — cắt từ video chủ kênh gửi"),
-    12: ("Truyện 2ch gia đình A", NEWS, "006b75", "Truyện 2ch gia đình (kênh ở lại beta) — tự dựng, khung 2ch"),
-    13: ("Truyện 2ch gia đình B", NEWS, "d11f1f", "Từ 9/12/2026: truyện tự kể (私) như một bài đăng dài trên mạng xã hội — chữ trên nền trắng, khung xpost"),
-    14: ("Tình huống 60 giây", NEWS, "4b0082", "Tình huống 60 giây có đồng hồ đếm ngược — tự dựng, khung countdown"),
+    12: ("Truyện 2ch gia đình A", NEWS, "006b75", "Truyện bảng tin 2ch gia đình – điều dưỡng cha mẹ già – thừa kế lật kèo (kênh ở lại beta) — tự dựng, khung 2ch"),
+    13: ("Tâm lý người trưởng thành", NEWS, "d11f1f", "Tâm lý & câu nói cấm kỵ tuổi 35–75+ — sân khấu bầu trời sao & ẩn dụ người que phát sáng Neon, phụ đề trượt theo từng chữ đọc; khung neon"),
+    14: ("Bí ẩn Bản đồ & Địa lý", NEWS, "4b0082", "Bí ẩn bản đồ & địa lý Nhật Bản / Châu Á — bản đồ vệ tinh 国土地理院 + vùng sáng ranh giới tỉnh/vùng lõm + mũi tên động xen ảnh thực địa thật; khung chiri"),
 }
-# The six accounts production focuses on (owner, 9/12/2026, sending their TikTok pages: "bọn mình sx tập trung làm 6
-# kênh này"; CLAUDE.md, "9/12/2026: production focuses on six accounts"): marked ★ by --list, nothing else.
+# The six accounts production focuses on: marked ★ by --list.
 FOCUS = {4, 6, 8, 12, 13, 14}
-# number: (the frame a story of the channel carries as "style", what its pictures are made of) — for --list and for
-# the script side; only FRAMES below is checked
 MAKES = {
-    1: ("story · album · magazine · band", "ảnh thật máy tìm; video chủ kênh gửi nếu có"),
+    1: ("magazine (hoặc story · album · band)", "ảnh thật máy tìm; video chủ kênh gửi nếu có"),
     2: ("band (hoặc full)", "đoạn cắt ≤ 5 giây từ video chủ kênh gửi"),
     3: ("band · magazine (hoặc full)", "đoạn cắt ≤ 5 giây từ video chủ kênh gửi"),
-    4: ("uchu", "ảnh NASA/ESA và ảnh thật máy tìm, hành tinh đặt trên nền sao, ảnh so sánh Claude ghép; mỗi ảnh tối đa 5 giây"),
+    4: ("magazine · full · band", "đoạn cắt ≤ 5 giây tắt tiếng từ hộp nguon-kenh-04 xen ảnh báo chí thật (hoặc ảnh thật máy tìm)"),
     5: ("band (hoặc full)", "đoạn cắt ≤ 5 giây từ video chủ kênh gửi"),
-    6: ("kiroku", "ảnh tư liệu thật máy tìm (ảnh, tranh khắc gỗ, bản đồ), mỗi ảnh tối đa 5 giây, khớp với ý câu đọc; 90–100 giây"),
+    6: ("kiroku", "phim tư liệu Public Domain (video: Commons/NARA) + bản đồ chiến sự (tools/kiroku_zu.py) + ảnh tư liệu thật mở ngay từ 0.0s; 62–66 giây"),
     7: ("bbs", "không cần ảnh: các bài viết vẽ bằng máy"),
-    8: ("PersonFrame của doodle/ (doodle/stories/<tên>/story.json)", "ảnh thật của người đó máy tìm: nửa người hoặc cả người, mặt ở nửa trên màn hình; mỗi câu một ảnh đúng điều câu nói"),
+    8: ("edo", "tranh khắc gỗ ukiyo-e / emaki thật (jps:, wiki:) + ảnh di tích/bảo tàng + bản đồ kiroku_zu + tranh AI cùng phong cách bù cảnh thiếu"),
     9: ("showa", "ảnh thật máy tìm"),
     10: ("band (hoặc full)", "đoạn cắt ≤ 5 giây từ video chủ kênh gửi"),
     11: ("band (hoặc full)", "đoạn cắt ≤ 5 giây từ video chủ kênh gửi"),
-    12: ("2ch", "thẻ thoại vẽ bằng máy; tranh minh hoạ nếu có (stories/media/<tên>/)"),
-    13: ("xpost", "bài đăng chữ đen trên nền trắng máy tự vẽ, tranh minh hoạ nhảy ra theo câu (Claude tìm)"),
-    14: ("countdown", "tranh/ảnh tràn màn hình (stories/media/<tên>/ hoặc máy tìm)"),
+    12: ("2ch", "thẻ thoại bảng tin vẽ bằng máy (news/talk.py); tranh minh hoạ nếu có"),
+    13: ("neon", "sân khấu sao + người que phát sáng Neon 2x + phụ đề trượt theo từng chữ đọc (news/neon.py)"),
+    14: ("chiri", "bản đồ vệ tinh 国土地理院 + polygon phát sáng + mũi tên động + ảnh thực địa thật (news/chiri.py)"),
 }
 
-# The seals (kicker) that belong to one channel. Channel 1 is as it was on 8/12/2026 ("giữ nguyên tuyệt đối Kênh 1"):
-# its story carries one of its three seals. The seals of the star kinds are channels 3 and 4's together (the two make
-# the same kind) and are not required. The seals of the kinds that stopped on 8/12/2026 (令和の皇室, 球界秘話, 戦国の物語,
-# 英国王室の物語 …) are no longer read.
-SEALS = {"皇室の物語": {1}, "皇室の話題": {1}, "皇室秘話": {1},
+# Channel 1 stays strictly sealed (昭和の物語, 皇室の物語, 皇室の話題, 皇室秘話); Channel 4 shares 皇室秘話 and 令和の皇室.
+SEALS = {"昭和の物語": {1}, "皇室の物語": {1}, "皇室の話題": {1}, "皇室秘話": {1, 4}, "令和の皇室": {4},
          "夫婦の物語": {3, 4}, "家族の物語": {3, 4}, "昭和のスター": {3, 4}, "あの人の今": {3, 4}, "人物伝": {3, 4}}
 SEALED_CHANNELS = {1}   # the channels whose story must carry one of their seals
-# The frames made for one kind (news/render.py). The frames of the kinds that stopped on 8/12/2026 (sengoku, shinen,
-# dagashi, omotenashi, mochi) stay in the engine and belong to no channel: any channel may use them.
-# Channel 13 (owner, 9/12/2026, sending the sample 「亡くなった同級生を41人目の卒業生にした話」: "chọn 1 trong 2 kênh 4 và
-# 13"; Claude chose 13): xpost from that day, the account keeps its name; 2ch is channel 12's alone.
-FRAMES = {"showa": {9}, "bbs": {7}, "2ch": {12}, "xpost": {13}, "countdown": {14}, "kiroku": {6}, "uchu": {4}}
+FRAMES = {"showa": {9}, "bbs": {7}, "2ch": {12}, "neon": {13}, "chiri": {14}, "kiroku": {6}, "edo": {8}}
 SPLIT = "2026-12-04"    # the seal of channel 1 is asked for since that day
 BUSY = {NEWS: "jnews-busy", REMIX: "remix-busy"}
 EXTRA = {NEWS: ["jnews"], REMIX: ["remix"]}   # the kind label of each repo's issues
-FOOTER = "\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_"
+FOOTER = ""
 TITLE = re.compile(r"^\[(\d{1,2})\. ([^\]]*)\]")
 
 

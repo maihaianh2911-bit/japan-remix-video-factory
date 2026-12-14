@@ -1,16 +1,6 @@
 name: Japan Remix Video
 
-# One issue "[K10] …" = one video of that channel (channels/<id>.json; k8, k9 and k11 were dropped on 26/11/2026). The owner
-# sends someone else's video; Claude retells it in its own words. The owner opens the issue → Claude writes
-# stories/<channel>-<YYYY-MM-DD>-<short>.json with "issue": N → this workflow finds pictures → Claude picks them →
-# this workflow makes the voice (the channel's VOICEVOX voice) and the video → Claude checks every scene → done. An
-# owner comment → Claude fixes. Claude's side: AGENT_REMIX.md. GitHub calls Claude after every step (secrets
-# CLAUDE_TASK_URL / CLAUDE_TASK_TOKEN); no hourly run.
 on:
-  issues:
-    types: [opened]
-  issue_comment:
-    types: [created]
   workflow_dispatch:
     inputs:
       mode:
@@ -33,139 +23,10 @@ on:
       - 'requirements.txt'
       - '.github/workflows/remix-video.yml'
 
-# Each job asks for what it needs (the video job alone may write to the renders branch).
 permissions:
   contents: read
 
-# No concurrency group for the whole workflow: a group keeps only one pending run and cancels the others, which
-# silently dropped the pushes of other stories. The video job has one group per story instead (below): two runs
-# of the same story never work at the same time, and of several waiting runs only the newest is kept, which is
-# the one with the newest story file. Different stories may overlap; tools/publish.sh rebuilds on the newest
-# renders tip, so none is lost.
-
 jobs:
-  # 1) The owner opens an issue whose title starts with a channel's tag → labels, a comment, and Claude is called
-  start:
-    if: >-
-      github.event_name == 'issues' && startsWith(github.event.issue.title, '[K')
-      && github.event.issue.user.login == github.repository_owner
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions: { contents: read, issues: write }
-    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', N: '${{ github.event.issue.number }}' }
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            channels
-            news
-            tools
-      - name: Kênh của phiếu
-        id: channel
-        env:
-          TITLE: ${{ github.event.issue.title }}
-        run: |
-          # the channel whose tag ("tag" in channels/<id>.json, any case) starts the title: "[K8] …" → k8
-          CH= NUM= NAME=
-          IFS=$'\t' read -r CH NUM NAME < <(python3 -m news.channels --title "$TITLE") || true
-          if [[ -z "$CH" ]]; then
-            TAGS=$(python3 -c 'from news import channels; print(", ".join(c["tag"] for c in channels.channels().values()))')
-            gh issue comment "$N" --body "🤖 Không nhận ra kênh của phiếu này: tiêu đề phải bắt đầu bằng một trong các nhãn $TAGS. Hãy mở phiếu mới bằng mẫu của kênh (nút New issue), hoặc nhờ Claude trong chat."
-            echo "found=no" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          { echo "found=yes"; echo "id=$CH"; echo "number=$NUM"; echo "name=$NAME"; } >> "$GITHUB_OUTPUT"
-      - name: Gắn nhãn
-        if: steps.channel.outputs.found == 'yes'
-        env: { CH: '${{ steps.channel.outputs.id }}' }
-        run: gh issue edit "$N" --add-label "remix,$CH,remix-plan"
-      - name: Gọi Claude
-        id: wake
-        if: steps.channel.outputs.found == 'yes'
-        env:
-          CLAUDE_TASK_URL: ${{ secrets.CLAUDE_TASK_URL }}
-          CLAUDE_TASK_TOKEN: ${{ secrets.CLAUDE_TASK_TOKEN }}
-          WAKE_COMMENT: 'no'   # the next step writes the one comment
-          KENH: ${{ steps.channel.outputs.number }}
-        run: bash tools/wake_claude.sh "Phiếu kênh $KENH mới số $N." "$N"
-      - name: Nhận phiếu
-        if: steps.channel.outputs.found == 'yes'
-        env:
-          WAKE: ${{ steps.wake.outputs.wake }}
-          NOTE: ${{ steps.wake.outputs.note }}
-          KENH: ${{ steps.channel.outputs.number }}
-          NAME: ${{ steps.channel.outputs.name }}
-        run: |
-          # promise the next steps only when Claude was really called (or is already on it in a chat: busy)
-          if [[ "$WAKE" == ok || "$WAKE" == busy ]]; then
-            gh issue comment "$N" --body "🤖 Đã nhận phiếu kênh $KENH ($NAME). Claude sẽ đọc video gốc, viết lại bằng lời của mình bằng tiếng Nhật và chia cảnh, máy tìm ảnh, Claude chọn ảnh cho từng cảnh, máy tạo giọng và dựng video, Claude kiểm tra lại từng cảnh. Mỗi bước xong sẽ báo ở đây."
-          else
-            gh issue comment "$N" --body "🤖 Đã nhận phiếu kênh $KENH ($NAME), nhưng Claude chưa bắt đầu làm. ${NOTE#🤖 }"
-          fi
-
-  # 2) The owner comments on a video issue → Claude reads it and fixes
-  fix:
-    if: >-
-      github.event_name == 'issue_comment' && github.event.issue.state == 'open'
-      && !github.event.issue.pull_request
-      && contains(github.event.issue.labels.*.name, 'remix')
-      && github.event.comment.user.login == github.repository_owner
-      && !startsWith(github.event.comment.body, '🤖')
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions: { contents: read, issues: write }
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
-      N: ${{ github.event.issue.number }}
-      LABELS: ${{ join(github.event.issue.labels.*.name, ' ') }}
-    steps:
-      - uses: actions/checkout@v4
-        with: { persist-credentials: false, sparse-checkout: tools }
-      - name: Gắn nhãn
-        run: |
-          gh issue edit "$N" --add-label remix-fix || true
-          gh issue edit "$N" --remove-label remix-done || true
-      - name: Gọi Claude
-        id: wake
-        env:
-          CLAUDE_TASK_URL: ${{ secrets.CLAUDE_TASK_URL }}
-          CLAUDE_TASK_TOKEN: ${{ secrets.CLAUDE_TASK_TOKEN }}
-          WAKE_COMMENT: 'no'   # the next step writes the one comment
-        run: |
-          KENH=   # the channel label of the issue: k8 → 8
-          for label in $LABELS; do if [[ $label =~ ^k([0-9]+)$ ]]; then KENH=${BASH_REMATCH[1]}; fi; done
-          bash tools/wake_claude.sh "Chủ kênh yêu cầu sửa phiếu ${KENH:+kênh $KENH }số $N." "$N"
-      - name: Nhận yêu cầu sửa
-        env:
-          WAKE: ${{ steps.wake.outputs.wake }}
-          NOTE: ${{ steps.wake.outputs.note }}
-        run: |
-          if [[ "$WAKE" == ok || "$WAKE" == busy ]]; then
-            gh issue comment "$N" --body "🤖 Đã nhận yêu cầu. Claude sẽ sửa và máy dựng lại."
-          else
-            gh issue comment "$N" --body "🤖 Đã nhận yêu cầu sửa, nhưng Claude chưa bắt đầu làm. ${NOTE#🤖 }"
-          fi
-
-  # 2b) The owner comments on a closed video issue → a short note instead of silence
-  closed:
-    if: >-
-      github.event_name == 'issue_comment' && github.event.issue.state == 'closed'
-      && !github.event.issue.pull_request
-      && contains(github.event.issue.labels.*.name, 'remix')
-      && github.event.comment.user.login == github.repository_owner
-      && !startsWith(github.event.comment.body, '🤖')
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions: { issues: write }
-    steps:
-      - name: Báo phiếu đã đóng
-        env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', N: '${{ github.event.issue.number }}' }
-        run: |
-          gh issue comment "$N" --body "🤖 Phiếu này đã đóng nên Claude không nhận yêu cầu ở đây. Muốn sửa video này: bấm nút Reopen issue (mở lại phiếu) ở cuối trang, rồi viết lại yêu cầu trong một bình luận mới."
-
-  # 3) A pushed story (or a manual run) → pictures, or the voice and the video; a push of code → the offline check
   plan:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
@@ -186,12 +47,6 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
         run: |
-          # A push makes every story file it adds, changes or renames (one job each); a push that only deletes
-          # stories makes nothing. A push that changes code (or a channel, the fixture, a sample story
-          # stories/mau-*.json or its caption) runs the offline check, next to the stories of the same push: the
-          # samples are drawn there from tests/fixtures/pictures, never voiced. A posting caption
-          # (captions/<name>.txt) changed without its story only publishes the caption beside the finished video:
-          # no voice, no search, no render.
           if [[ "$EVENT_NAME" == "push" ]]; then
             git cat-file -e "$BEFORE^{commit}" 2>/dev/null || BEFORE=HEAD~1
             git -c core.quotePath=false diff -z --name-only --no-renames --diff-filter=AM "$BEFORE" HEAD -- 'stories/*.json' > /tmp/stories
@@ -236,8 +91,6 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      CLAUDE_TASK_URL: ${{ secrets.CLAUDE_TASK_URL }}
-      CLAUDE_TASK_TOKEN: ${{ secrets.CLAUDE_TASK_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -464,9 +317,8 @@ jobs:
           gh issue edit "$ISSUE" --add-label remix-pick || true
           gh issue edit "$ISSUE" --remove-label remix-find || true
           COUNT=$(python -c "import json; print(sum(len(q.get('results', [])) for q in json.load(open('pictures/index.json', encoding='utf-8'))))" 2>/dev/null || echo "?")
-          NOTE=""; [[ -n "${UNUSABLE:-}" ]] && NOTE=" Có nguồn ảnh không dùng được (số $UNUSABLE, lý do ghi trong index.json): máy không thử lại, Claude sẽ tìm nguồn khác nếu cảnh đó thiếu ảnh."
-          gh issue comment "$ISSUE" --body "🤖 Ảnh đã tìm xong ($COUNT ảnh). Claude sẽ chọn ảnh cho từng cảnh.$NOTE" || true
-          bash tools/wake_claude.sh "Phiếu ${KENH:+kênh $KENH }số $ISSUE: ảnh đã tìm xong, chờ chọn ảnh." "$ISSUE" || true
+          NOTE=""; [[ -n "${UNUSABLE:-}" ]] && NOTE=" Nguồn ảnh không dùng được: số $UNUSABLE (xem index.json)."
+          gh issue comment "$ISSUE" --body "🤖 Đã tìm xong ảnh ($COUNT ảnh).$NOTE" || true
       - name: 'Phiếu: đang dựng video'
         if: steps.plan.outputs.stage == 'render' && env.ISSUE != ''
         run: |
@@ -475,7 +327,6 @@ jobs:
       - name: Start Japanese voice engine
         if: steps.plan.outputs.stage == 'render'
         run: |
-          # Pinned (cpu-latest was this version on 14/11/2026): a new engine can change the voice or its timing.
           IMAGE=voicevox/voicevox_engine:cpu-0.26.1
           for attempt in 1 2 3; do docker pull --quiet "$IMAGE" && break; echo "docker pull failed (attempt $attempt)"; sleep $((attempt * 15)); done
           docker run --detach --name voicevox --publish 127.0.0.1:50021:50021 "$IMAGE"
@@ -493,7 +344,6 @@ jobs:
         env:
           STORY: ${{ matrix.story }}
         run: |
-          # the voice of the story's channel (channels/<id>.json); a voice under 61 s stops here (iron rule 2)
           python -m news --story "stories/$STORY.json" --pictures pictures --stills dist/stills
           python -m news --story "stories/$STORY.json" --pictures pictures
       - name: Verify video and audio
@@ -510,7 +360,6 @@ jobs:
           assert audio['codec_name'] == 'aac'
           assert 10 < float(probe['format']['duration']) <= 600
           print(probe)
-          # GitHub refuses a file over 100 MB on the renders branch (news/render.py aims at 88 MB at most)
           size = Path('dist/video.mp4').stat().st_size / 1e6
           print(f'video.mp4: {size:.1f} MB')
           if size > 98:
@@ -524,10 +373,7 @@ jobs:
         env:
           STORY: ${{ matrix.story }}
         run: |
-          # Replaces renders/<story>/ as a whole (old video, stills, subtitles), keeping the pictures in find/, and
-          # writes the channel lists kenh-<n>.md again.
           python tools/credits.py dist/sources.json dist/credits.txt
-          # The posting caption, as it is on main now (a caption pushed while this video was made is not lost)
           URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           if git fetch -q --depth 1 "$URL" "+refs/heads/main:refs/remotes/origin/main" \
               && git cat-file -e "origin/main:captions/$STORY.txt" 2>/dev/null; then
@@ -546,12 +392,11 @@ jobs:
           gh issue edit "$ISSUE" --remove-label remix-render || true
           LEN=$(python -c "import json; d = round(json.load(open('dist/sources.json', encoding='utf-8'))['duration_seconds']); print(f'{d // 60} phút {d % 60:02d} giây')" 2>/dev/null || echo "?")
           B="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/renders/$STORY"
-          gh issue comment "$ISSUE" --body "🤖 Đã dựng xong bản video ($LEN). Claude đang kiểm tra lại từng cảnh trước khi giao.
+          gh issue comment "$ISSUE" --body "🤖 Đã dựng xong bản video ($LEN).
 
           - Video: $B/video.mp4
           - Ảnh các cảnh: $B/stills/sheet.jpg
           - Cách edit từng cảnh: $B/stills/edits.md$([[ -f dist/caption.txt ]] && printf '\n- Caption để đăng: %s/caption.txt' "$B")$([[ -n "$KENH" ]] && printf '\n- Mọi video của kênh %s: %s/blob/renders/kenh-%s.md' "$KENH" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$KENH")" || true
-          bash tools/wake_claude.sh "Phiếu ${KENH:+kênh $KENH }số $ISSUE: video đã dựng, chờ kiểm tra." "$ISSUE" || true
       - name: Upload the video and sources
         if: steps.render.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
@@ -561,12 +406,10 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: 'Phiếu: báo lỗi'
-        # any failure or cancel of a story run is reported on its issue, so it never waits silently
         if: (failure() || cancelled()) && env.ISSUE != ''
         env:
           STORY: ${{ matrix.story }}
         run: |
           gh issue edit "$ISSUE" --add-label remix-failed || true
           for l in remix-find remix-render; do gh issue edit "$ISSUE" --remove-label "$l" || true; done
-          gh issue comment "$ISSUE" --body "🤖 Máy gặp lỗi khi làm \`$STORY\`${WHY:+: $WHY} — xem nhật ký: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID . Claude sẽ xem và sửa." || true
-          bash tools/wake_claude.sh "Phiếu ${KENH:+kênh $KENH }số $ISSUE bị lỗi." "$ISSUE" || true
+          gh issue comment "$ISSUE" --body "🤖 Máy gặp lỗi khi làm \`$STORY\`${WHY:+: $WHY} — xem nhật ký: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || true

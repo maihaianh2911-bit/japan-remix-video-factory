@@ -4,12 +4,9 @@ Trang này để **không làm trùng một chuyện hai lần**. Video trên Gi
 nhưng danh sách này luôn được giữ. Bên viết kịch bản đọc trang này trước khi viết; Claude thêm một dòng vào cuối bảng
 của kênh khi video dựng xong. Cùng một người hay một đề tài thì được làm tiếp, cùng một chuyện thì không.
 
-**Từ 9/12/2026** repo này chỉ dựng **kênh 8 — Chuyện người nổi tiếng thế giới** (chuyện thật của một người nổi tiếng
-thế giới, kể ở ngôi thứ ba, trên ảnh thật của người đó; khung `PersonFrame` của bộ `doodle/`). Hai kênh Hoàng
-gia Anh (2 và 12) đã dừng: tài khoản 2 nay là "Review phim A", tài khoản 12 nay là "Truyện 2ch gia đình A", cả hai dựng
-ở repo `japan-news-video-factory`. Hai bảng cũ giữ nguyên bên dưới để tra chống trùng.
+**Từ 14/12/2026** kênh 8 (`Giai thoại Edo – Chiến Quốc`, khung `edo`) đã chuyển hẳn về `japan-news-video-factory` để toàn bộ 14 kênh chạy chung một máy dựng. Các bảng bên dưới giữ nguyên để tra chống trùng.
 
-## Kênh 8 — Chuyện người nổi tiếng thế giới (từ 9/12/2026) (2 video)
+## Kênh 8 cũ — Chuyện người nổi tiếng thế giới (ĐÃ DỪNG 14/12/2026 — không ghi video mới vào đây) (2 video)
 
 Kịch bản ở `doodle/stories/<tên>/story.json`, video ở `ve-<tên>/` trên nhánh `renders`. Bản thử `feeney-thu` (Chuck
 Feeney, 13,8 giây, chưa duyệt) không ghi vào bảng: **đừng viết lại chuyện Feeney như một chuyện khác**, video thật của

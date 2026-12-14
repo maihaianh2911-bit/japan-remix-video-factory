@@ -96,7 +96,7 @@ def repository_files():
         for sample in (REPO / "stories" / f"mau-{cid}.json", REPO / "captions" / f"mau-{cid}.txt"):
             assert sample.exists(), f"{sample} is missing"
     workflow = (REPO / ".github" / "workflows" / "remix-video.yml").read_text(encoding="utf-8")
-    assert "startsWith(github.event.issue.title, '[K')" in workflow and "jnews" not in workflow
+    assert "remix-" in workflow and "jnews" not in workflow and "wake_claude" not in workflow
 
 
 def names_and_channel():
