@@ -1,0 +1,50 @@
+{
+ "channel": "k10",
+ "stage": "find",
+ "trial": true,
+ "title": "【試し・画像検索のみ】オードリー・ヘプバーンとユニセフ（remix doodle/stories/hepburn-unicef の写真さがし、kênh 8）",
+ "date": "2026-12-14",
+ "scenes": [
+  {
+   "label": "写真さがし",
+   "headline": "写真さがし",
+   "lines": [
+    "画像検索のみ。"
+   ]
+  }
+ ],
+ "searches": [
+  "wiki:オードリー・ヘプバーン",
+  "web:Audrey Hepburn colorized photo => a colorized photograph of Audrey Hepburn",
+  "web:オードリー・ヘプバーン カラー化 写真 => a colorized photograph of Audrey Hepburn",
+  "web:Audrey Hepburn UNICEF Ethiopia 1988 => Audrey Hepburn with children in Ethiopia",
+  "web:Audrey Hepburn UNICEF Africa children => Audrey Hepburn holding a child in Africa",
+  "web:Audrey Hepburn Somalia 1992 UNICEF => Audrey Hepburn with a starving child in Somalia",
+  "web:Audrey Hepburn Roman Holiday 1953 => Audrey Hepburn in Roman Holiday",
+  "web:Audrey Hepburn Oscar 1954 best actress => Audrey Hepburn holding her Oscar statue",
+  "web:Audrey Hepburn UNICEF goodwill ambassador => Audrey Hepburn as UNICEF goodwill ambassador",
+  "web:young Audrey Hepburn girl Netherlands 1940s => Audrey Hepburn as a young girl",
+  "web:Audrey Hepburn ballet Arnhem young dancer => Audrey Hepburn as a girl ballet dancer",
+  "wiki:Dutch famine of 1944–1945",
+  "web:Dutch hunger winter 1945 children photo => starving Dutch children in the hunger winter of 1945",
+  "web:tulip bulbs food hunger winter 1944 => tulip bulbs eaten as food in the Dutch famine",
+  "web:German occupation Arnhem 1944 photo => German soldiers in occupied Arnhem",
+  "web:UNRRA food relief children 1945 => UNRRA food aid for children after the war",
+  "web:liberation Netherlands 1945 food relief => food relief after the liberation of the Netherlands in 1945",
+  "web:Audrey Hepburn speech UNICEF 1989 => Audrey Hepburn giving a speech for UNICEF",
+  "web:Audrey Hepburn Bangladesh UNICEF 1989 => Audrey Hepburn with children in Bangladesh",
+  "web:Audrey Hepburn Vietnam UNICEF 1990 => Audrey Hepburn with children in Vietnam",
+  "web:Audrey Hepburn Sudan UNICEF 1989 => Audrey Hepburn in Sudan",
+  "web:Audrey Hepburn sons Sean Luca => Audrey Hepburn with her sons",
+  "web:Audrey Hepburn 1992 last photos => Audrey Hepburn in 1992",
+  "web:Audrey Hepburn home Tolochenaz La Paisible => Audrey Hepburn's house in Tolochenaz, Switzerland",
+  "web:Audrey Hepburn grave Tolochenaz => Audrey Hepburn's grave in Tolochenaz",
+  "web:Spirit of Audrey statue UNICEF => the Spirit of Audrey statue",
+  "web:Audrey Hepburn holding child hand UNICEF => Audrey Hepburn holding a child's hand",
+  "web:オードリー・ヘプバーン ユニセフ 子ども => Audrey Hepburn with children for UNICEF",
+  "web:Audrey Hepburn 1950s portrait colorized => a colorized portrait of Audrey Hepburn in the 1950s",
+  "web:Audrey Hepburn Breakfast at Tiffany's => Audrey Hepburn in Breakfast at Tiffany's",
+  "web:Audrey Hepburn 1980s portrait => Audrey Hepburn in the 1980s",
+  "web:Audrey Hepburn UNICEF field trip photo => Audrey Hepburn visiting a village for UNICEF"
+ ]
+}
