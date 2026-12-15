@@ -65,8 +65,8 @@ CHANNELS = {
     1: ("Hoàng gia Nhật & Thiên hoàng", NEWS, "b60205", "Hoàng gia Nhật (Shōwa & Reiwa) & những cuộc đối đầu/quyết định lịch sử xoay quanh Thiên hoàng thời Thế chiến 2 (ưu tiên xoay quanh Thiên hoàng & Hoàng thất, xung đột gắt); dấu 皇室の物語 / 皇室秘話 / 令和の皇室"),
     2: ("Khoa học Vũ trụ & Trái Đất", NEWS, "1d76db", "Vũ trụ, Hành tinh & Thiên văn kỳ thú (宇宙と地球の衝撃科学) — video .mp4 & ảnh 4K Public Domain NASA/ESO + vòng tâm điểm & thước đo mảnh không che ảnh; khung kagaku"),
     3: ("Sao Nhật A (ĐÃ NGHỈ)", NEWS, "e99695", "ĐÃ NGHỈ từ 14/12/2026 (kênh ngoài Beta) — giữ bảng lịch sử cũ để tra chống trùng"),
-    4: ("昭和の物語", NEWS, "f9d0c4", "Chuyện đời Sao giải trí & Danh nhân dân sự Minh Trị – Shōwa (tình nghĩa vợ chồng, gia đình, vượt nghịch cảnh — 昭和の物語)"),
-    5: ("Cổ tích & Truyền thuyết", NEWS, "8b4513", "Góc khuất Đồng dao, Cổ tích Nhật/Grimm bản gốc & Quái đàm dân gian (昔ばなし裏録) — ~70% tranh màu nước mực Tàu giấy Washi cổ + ~30% tranh khắc/sách cổ bảo tàng không khung che; khung mukashi"),
+    4: ("Động vật & Sinh vật Biển sâu", NEWS, "0f5132", "Tập tính sinh tồn không tưởng của Động vật hoang dã & Sinh vật biển sâu (野生と深海の謎) — ~50-60% video .mp4 quay thật Public Domain/CC (NOAA/Commons) + ảnh thiên nhiên 4K cận mặt không khung che + dải thông số sinh học sát đáy; khung yasei"),
+    5: ("Quy luật ngầm Xã hội & Tiền bạc", NEWS, "b8860b", "Châm biếm phân hóa giàu nghèo, tư duy tài sản & quy luật ngầm xã hội Nhật (社会の裏ルール) — tranh manga châm biếm 2D Nhật Bản full 9:16 khóa nhân vật + chữ Mincho trắng/đỏ/hộp đen phát sáng giữa ngực; khung ura"),
     6: ("Thế chiến 2", NEWS, "c5a572", "Hồ sơ góc khuất Thế chiến 2 & Thời Shōwa (1930–1975) — phim tư liệu Public Domain (Commons/NARA) xen bản đồ chiến sự kiroku_zu và ảnh tư liệu thật mở ngay từ 0.0s, khung kiroku"),
     7: ("Tiền bạc & Chế độ", NEWS, "0e8a16", "Lương hưu 年金, Trợ cấp nhà nước không tự nộp là mất & Luật giấy tờ Nhật (損しないお金と制度) — ảnh giấy tờ/tiền yên thật + Video B-roll không khung che + 2 dải tóm tắt mảnh; khung okane"),
     8: ("Giai thoại Edo – Chiến Quốc", NEWS, "3a3a3a", "Sự thật rùng mình & luật lệ thời Edo – Chiến Quốc — tranh khắc gỗ ukiyo-e thật, ảnh di tích/bảo tàng, bản đồ kiroku_zu và tranh AI cùng nét ukiyo-e bù cảnh thiếu; khung edo"),
@@ -74,8 +74,8 @@ CHANNELS = {
     10: ("Đền chùa & Lễ nghi Nhật", NEWS, "0052cc", "Bí ẩn Đền chùa, Tâm linh Thần đạo & Phép tắc truyền thống (神社・風習と日本の禁忌) — ảnh 4K & Video B-roll đền Thần đạo Nhật lộ 100% không khung che + chữ Mincho sơn son thếp vàng; khung jinja"),
     11: ("Review phim B (ĐÃ NGHỈ)", NEWS, "5319e7", "ĐÃ NGHỈ từ 14/12/2026 — giữ bảng lịch sử cũ để tra chống trùng"),
     12: ("Truyện 2ch gia đình A", NEWS, "006b75", "Truyện bảng tin 2ch gia đình – điều dưỡng cha mẹ già – thừa kế lật kèo (kênh ở lại beta) — tự dựng, khung 2ch"),
-    13: ("Tâm lý người trưởng thành", NEWS, "d11f1f", "Tâm lý & câu nói cấm kỵ tuổi 35–75+ — sân khấu bầu trời sao & ẩn dụ người que phát sáng Neon, phụ đề trượt theo từng chữ đọc; khung neon"),
-    14: ("Bí ẩn Bản đồ & Địa lý", NEWS, "4b0082", "Bí ẩn bản đồ & địa lý Nhật Bản — bản đồ vệ tinh 国土地理院 + vùng sáng ranh giới tỉnh/vùng lõm + mũi tên động xen ảnh thực địa thật; khung chiri"),
+    13: ("Tâm lý người trưởng thành", NEWS, "d11f1f", "Tâm lý & mối quan hệ tuổi 35–75+ — bố cục 3 tầng thẻ trắng Mincho + sân khấu 16:9 hoạt hình cắt giấy 2D ẩn dụ theo từng câu + phụ đề trượt theo từng chữ đọc; khung neon"),
+    14: ("Bí ẩn Bản đồ & Địa lý", NEWS, "4b0082", "Bản đồ sốc / sinh tồn thiên tai / nghịch lý địa lý Nhật — mở 0.0s bằng mảng màu tỉnh tương phản cao viền trắng trên biển xanh cô-ban + vòng tâm chấn/con số to + slam-zoom; khung chiri"),
 }
 # The 12 active production accounts locked on 14/12/2026 (channels 3 and 11 are retired).
 RETIRED = {3, 11}
@@ -84,8 +84,8 @@ MAKES = {
     1: ("magazine (hoặc story · album · band)", "ảnh tư liệu/báo chí thật máy tìm (hoặc cắt ≤ 4-5s tắt tiếng từ hộp nguon-kenh-01 xen ≥ 60% ảnh thật); nhạc sáo owner-flute-1-long.mp3"),
     2: ("kagaku", "video .mp4 & ảnh 4K Public Domain NASA/ESO + vòng khoanh tâm điểm & thước đo mảnh không che ảnh"),
     3: ("(đã nghỉ)", "không mở phiếu mới"),
-    4: ("magazine (hoặc band · full)", "ảnh tư liệu/báo chí thật máy tìm; nhạc sáo chủ kênh owner-flute-1-long.mp3"),
-    5: ("mukashi", "~70% tranh màu nước mực Tàu giấy Washi cổ (depth 3D) + ~30% tranh khắc/sách cổ bảo tàng không khung che"),
+    4: ("yasei", "~50-60% video .mp4 thiên nhiên & tàu lặn biển sâu (video:noaa:..., video: Commons) + ảnh động vật 4K cận mặt lộ 100% không khung che + dải thông số sinh học sát đáy"),
+    5: ("ura", "tranh manga châm biếm 2D Nhật Bản full 9:16 khóa nhân vật (stories/media/library/ura-style/) + chữ Mincho trắng/đỏ/hộp đen phát sáng giữa màn hình (news/ura.py)"),
     6: ("kiroku", "phim tư liệu Public Domain (video: Commons/NARA) + bản đồ chiến sự (tools/kiroku_zu.py) + ảnh tư liệu thật mở ngay từ 0.0s"),
     7: ("okane", "ảnh giấy tờ/sổ hưu trí/tiền yên thật + Video B-roll không khung che + 2 dải tóm tắt số tiền/hạn chót"),
     8: ("edo", "tranh khắc gỗ ukiyo-e / emaki thật (jps:, wiki:) + ảnh di tích/bảo tàng + bản đồ kiroku_zu + tranh AI cùng phong cách bù cảnh thiếu"),
@@ -93,17 +93,17 @@ MAKES = {
     10: ("jinja", "ảnh 4K & Video B-roll đền Thần đạo Nhật lộ 100% không khung che + chữ Shippori Mincho sơn son thếp vàng"),
     11: ("(đã nghỉ)", "không mở phiếu mới"),
     12: ("2ch", "thẻ thoại bảng tin vẽ bằng máy (news/talk.py); tranh minh hoạ nếu có"),
-    13: ("neon", "sân khấu sao + người que phát sáng Neon 2x + phụ đề trượt theo từng chữ đọc (news/neon.py)"),
-    14: ("chiri", "bản đồ vệ tinh 国土地理院 + polygon phát sáng + mũi tên động + ảnh thực địa thật (news/chiri.py)"),
+    13: ("neon", "3 tầng thẻ trắng Mincho + sân khấu 16:9 hoạt hình cắt giấy 2D 25 ẩn dụ + phụ đề trượt (news/neon.py)"),
+    14: ("chiri", "bản đồ 0.0s tô mảng màu tương phản cao viền trắng + vòng tâm chấn/con số lớn + slam-zoom + phụ đề trượt không hộp (news/chiri.py)"),
 }
 
-# Channel 1 is pure Imperial & Shōwa Emperor decisions (皇室の物語, 皇室の話題, 皇室秘話, 令和の皇室); Channel 4 is 昭和の物語 (Shōwa stars & figures).
+# Channel 1 is pure Imperial & Shōwa Emperor decisions; Channel 4 is 4K wildlife & deep-sea creatures (yasei).
 SEALS = {"皇室の物語": {1}, "皇室の話題": {1}, "皇室秘話": {1}, "令和の皇室": {1},
-         "昭和の物語": {4},
-         "昔ばなし裏録": {5}, "江戸秘録": {8},
+         "野生と深海の謎": {4}, "生き物の衝撃科学": {4}, "昭和の物語": {4},
+         "社会の裏ルール": {5}, "昔ばなし裏録": {5}, "江戸秘録": {8},
          "夫婦の物語": {3, 4}, "家族の物語": {3, 4}, "昭和のスター": {3, 4}, "あの人の今": {3, 4}, "人物伝": {3, 4}}
-SEALED_CHANNELS = {1, 4}   # the channels whose story must carry one of their seals
-FRAMES = {"kagaku": {2}, "mukashi": {5}, "kiroku": {6}, "okane": {7}, "bbs": {7}, "edo": {8},
+SEALED_CHANNELS = {1}   # channel 1 requires an Imperial seal; channels 2,4,5,6,7,8,9,10,12,13,14 each have dedicated FRAMES
+FRAMES = {"kagaku": {2}, "yasei": {4}, "ura": {5}, "mukashi": {5}, "kiroku": {6}, "okane": {7}, "bbs": {7}, "edo": {8},
           "shoku": {9}, "showa": {9}, "jinja": {10}, "2ch": {12}, "neon": {13}, "chiri": {14}}
 SPLIT = "2026-12-04"    # the seal of channel 1 is asked for since that day
 BUSY = {NEWS: "jnews-busy", REMIX: "remix-busy"}
